@@ -1479,13 +1479,14 @@ body::before {
 
 .scramble-word-hint {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 13.5px;
   font-weight: 800;
   color: var(--text-sub);
+  text-align: center;
 }
 
 .scramble-word-hint .script-badge {

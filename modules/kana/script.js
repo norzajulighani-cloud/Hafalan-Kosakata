@@ -2590,7 +2590,7 @@ const KanaApp = {
     return `
       <div class="scramble-arena ${q.isHira ? 'is-hira' : 'is-kata'}">
         <div class="scramble-word-hint">
-          "<b>${q.wordRo.toUpperCase()}</b>" • ${q.meaning}
+          <span>"<b>${q.wordRo.toUpperCase()}</b>" • ${q.meaning}</span>
           <span class="script-badge ${q.isHira ? 'hira-badge' : 'kata-badge'}">
             ${q.isHira ? '🔵 HIRAGANA' : '🟡 KATAKANA'}
           </span>
