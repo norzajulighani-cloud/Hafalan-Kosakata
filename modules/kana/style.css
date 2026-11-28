@@ -967,19 +967,37 @@ body::before {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.exam-meta-bar {
+.exam-header-group {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   max-width: 420px;
+}
+
+.exam-meta-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
   font-size: 11.5px;
   font-weight: 800;
   gap: 8px;
-  flex-wrap: wrap;
+}
+
+.exam-meta-left {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.exam-meta-right {
+  justify-self: end;
+  white-space: nowrap;
 }
 
 .exam-model-badge {
+  justify-self: center;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--text-sub);

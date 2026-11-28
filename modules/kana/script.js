@@ -2250,25 +2250,28 @@ const KanaApp = {
     // HEADER PROGRESS UMUM
     const headerHtml = `
       <div class="exam-active-panel">
-        <div class="exam-progress-bar-wrap">
-          <div class="exam-progress-fill ${isGold ? 'gold' : ''}" style="width: ${progressPercent}%;"></div>
-        </div>
+        <div class="exam-header-group">
+          <div class="exam-progress-bar-wrap">
+            <div class="exam-progress-fill ${isGold ? 'gold' : ''}" style="width: ${progressPercent}%;"></div>
+          </div>
 
-        <div class="exam-meta-bar">
-          <span style="color: ${isGold ? 'var(--kata-color)' : 'var(--hira-color)'};">
-            SOAL ${this.examIdx + 1} / ${totalQ}
-          </span>
-          <span class="exam-model-badge">
-            ${this.getModelName(q.modelType)}
-          </span>
+          <div class="exam-meta-bar">
+            <span class="exam-meta-left" style="color: ${isGold ? 'var(--kata-color)' : 'var(--hira-color)'};">
+              SOAL ${this.examIdx + 1} / ${totalQ}
+            </span>
+            <span class="exam-model-badge">
+              ${this.getModelName(q.modelType)}
+            </span>
+            <span class="exam-meta-right" style="color: var(--text-dim); font-size: 11px;">
+              Lulus: ≥ ${this.examRequiredScore}
+            </span>
+          </div>
+
           ${this.examStreak >= 2 ? `
             <span class="exam-streak-pill">
               🔥 ${this.examStreak} COMBO
             </span>
           ` : ''}
-          <span style="color: var(--text-dim); font-size: 11px;">
-            Lulus: ≥ ${this.examRequiredScore}
-          </span>
         </div>
 
         ${q.instruction ? `
