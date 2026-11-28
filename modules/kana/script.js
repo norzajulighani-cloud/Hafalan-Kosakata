@@ -2753,7 +2753,7 @@ const KanaApp = {
         </div>
 
         <div style="font-size:14px; font-weight:900; color:var(--kata-color);">
-          ⚡ KETUK 3 HURUF: <b>"${q.targetRo.toUpperCase()}"</b> (${q.targetHira} / ${q.targetKata})
+          ⚡ KETUK 3 HURUF: <b>"${q.targetRo.toUpperCase()}"</b>
         </div>
 
         <div class="time-attack-grid" id="time-attack-grid">
