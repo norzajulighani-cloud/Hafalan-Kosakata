@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>YOMIKATA V10.6</title>
-  <link rel="stylesheet" href="style.css?v=10.7">
+  <link rel="stylesheet" href="style.css?v=10.8">
 </head>
 
 <body>
@@ -744,10 +744,10 @@
     </div>
   </div>
 
-  <div id="tips-modal" class="hidden">
-    <h2 style="color:var(--warning); margin-bottom:15px;">💡 INFO PENYANGKALAN</h2>
+  <div id="tips-modal" class="hidden" onclick="if(event.target === this) UI.closeModal('tips-modal')">
+    <h2 style="color:var(--warning);">💡 INFO PENYANGKALAN</h2>
     <div
-      style="background:#1e293b; padding:20px; border-radius:12px; border:1px solid #334155; margin-bottom:20px; font-size:15px; color:var(--text-main); line-height: 1.6; text-align: left; max-width: 400px; max-height: 65vh; overflow-y: auto;">
+      style="background:#1e293b; padding:20px; border-radius:12px; border:1px solid #334155; font-size:15px; color:var(--text-main); line-height: 1.6; text-align: left;">
       Dalam bahasa Jepang, ada 3 tingkat kesopanan untuk mengatakan <b>"Bukan"</b>:<br><br>
 
       <span style="color:var(--primary); font-weight:bold;">1. ... dewa arimasen (ではありません)</span><br>
@@ -1165,7 +1165,7 @@
     };
     firebase.initializeApp(firebaseConfig);
   </script>
-  <script src="script.js?v=10.7"></script>
+  <script src="script.js?v=10.8"></script>
 </body>
 
 </html>

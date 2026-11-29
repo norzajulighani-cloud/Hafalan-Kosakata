@@ -6148,21 +6148,6 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
 
         let sentenceHtml = Engine.renderSentence(itm.jp, false, false, false, false);
 
-        // Periksa apakah ada tips materi untuk langkah/hari ini
-        let hasTip = false;
-        const curDayData = ManualDB['day' + Game.currentDay];
-        if (curDayData && curDayData.tips && curDayData.tips.length > 0) hasTip = true;
-        else if (Game.currentDay === 2 && (i === 7 || i === 11 || i === 14)) hasTip = true;
-        else if (Game.currentDay === 3) hasTip = true;
-        else if (Game.currentDay === 4 && i < 9) hasTip = true;
-
-        let tipBtnHtml = hasTip ? `
-          <button type="button" class="pola-tip-btn" onclick="UI.openModal('tips-modal')">
-            <span class="pola-tip-icon">💡</span>
-            <span class="pola-tip-text">Buka Catatan & Tips Materi</span>
-          </button>
-        ` : '';
-
         document.getElementById('ui-jp').innerHTML = `
           <div class="pola-showcase animate-slide">
             <div class="pola-header">
@@ -6189,8 +6174,6 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
               <span class="pola-meaning-label">TERJEMAHAN BAHASA INDONESIA</span>
               <div class="pola-meaning-text" onclick="this.classList.toggle('revealed')">${itm.a}</div>
             </div>
-
-            ${tipBtnHtml}
           </div>
         `;
 
