@@ -35,7 +35,8 @@ const SYLLABUS = [
     "Kakujoshi: Edisi Partikel ga (が) (penunjuk subjek dan penunjuk objek)", // Day 27
     "Bunpo N5: Edisi KK (bentuk kamus) + koto/no", // Day 28
     "Bunpo N5: Edisi KK (bentuk kamus) + koto + ga dekimasu", // Day 29
-    "Ajakan KK (bentuk Masu) + masen ka (Bagaimana kalau kita... / Pertanyaan sopan)" // Day 30
+    "Ajakan KK (bentuk Masu) + masen ka (Bagaimana kalau kita... / Pertanyaan sopan)", // Day 30
+    "Ajakan & Tawaran KK (bentuk Masu) + mashoo / mashoo ka (Ayo / Mari / Bagaimana kalau...)" // Day 31
 ];
 
 const getMissionCategory = (day) => {
