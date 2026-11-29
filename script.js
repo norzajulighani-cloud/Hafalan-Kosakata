@@ -36,7 +36,8 @@ const SYLLABUS = [
     "Bunpo N5: Edisi KK (bentuk kamus) + koto/no", // Day 28
     "Bunpo N5: Edisi KK (bentuk kamus) + koto + ga dekimasu", // Day 29
     "Ajakan KK (bentuk Masu) + masen ka (Bagaimana kalau kita... / Pertanyaan sopan)", // Day 30
-    "Ajakan & Tawaran KK (bentuk Masu) + mashoo / mashoo ka (Ayo / Mari / Bagaimana kalau...)" // Day 31
+    "Ajakan & Tawaran KK (bentuk Masu) + mashoo / mashoo ka (Ayo / Mari / Bagaimana kalau...)", // Day 31
+    "Keinginan KK (bentuk Masu) + tai desu (Ingin/mau melakukan KK & konjugasi kata sifat-i)" // Day 32
 ];
 
 const getMissionCategory = (day) => {
