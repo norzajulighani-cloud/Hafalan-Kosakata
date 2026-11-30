@@ -40,7 +40,8 @@ const SYLLABUS = [
     "Keinginan KK (bentuk Masu) + tai desu (Ingin/mau melakukan KK & konjugasi kata sifat-i)", // Day 32
     "KK (Bentuk Te) + kudasai & i-masu (Tolong/Silakan KK & Sedang melakukan KK)", // Day 33
     "KK (Bentuk Te) + mo ii desu ka & wa ikemasen (Meminta Izin & Larangan)", // Day 34
-    "KK (Bentuk Nai) + nai de kudasai (Memohon untuk tidak melakukan sesuatu secara sopan)" // Day 35
+    "KK (Bentuk Nai) + nai de kudasai (Memohon untuk tidak melakukan sesuatu secara sopan)", // Day 35
+    "KK (Bentuk Nai) + nakereba narimasen / ikemasen (Keharusan)" // Day 36
 ];
 
 const getMissionCategory = (day) => {
