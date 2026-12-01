@@ -43,7 +43,8 @@ const SYLLABUS = [
     "KK (Bentuk Nai) + nai de kudasai (Memohon untuk tidak melakukan sesuatu secara sopan)", // Day 35
     "KK (Bentuk Nai) + nakereba narimasen / ikemasen (Keharusan)", // Day 36
     "KK (Bentuk Nai) + nakute mo ii desu (Tidak perlu melakukan KK)", // Day 37
-    "Introduksi Bentuk Biasa (Futsuu-tai: KK, KS-i, KS-na, KB, Tanya no/nano & un/iya)" // Day 38
+    "Introduksi Bentuk Biasa (Futsuu-tai: KK, KS-i, KS-na, KB, Tanya no/nano & un/iya)", // Day 38
+    "Introduksi Kata Keterangan (Fukushi: Keadaan, Tingkat & Frekuensi)" // Day 39
 ];
 
 const getMissionCategory = (day) => {
