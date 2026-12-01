@@ -42,7 +42,8 @@ const SYLLABUS = [
     "KK (Bentuk Te) + mo ii desu ka & wa ikemasen (Meminta Izin & Larangan)", // Day 34
     "KK (Bentuk Nai) + nai de kudasai (Memohon untuk tidak melakukan sesuatu secara sopan)", // Day 35
     "KK (Bentuk Nai) + nakereba narimasen / ikemasen (Keharusan)", // Day 36
-    "KK (Bentuk Nai) + nakute mo ii desu (Tidak perlu melakukan KK)" // Day 37
+    "KK (Bentuk Nai) + nakute mo ii desu (Tidak perlu melakukan KK)", // Day 37
+    "Introduksi Bentuk Biasa (Futsuu-tai: KK, KS-i, KS-na, KB, Tanya no/nano & un/iya)" // Day 38
 ];
 
 const getMissionCategory = (day) => {
@@ -3506,16 +3507,44 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
                   };
                   if (curDayData.tips.length === 1) {
                       const tip = curDayData.tips[0];
-                      tipsH2.innerHTML = tip.title || "💡 TIPS MATERI";
+                      tipsH2.textContent = tip.title || "💡 TIPS MATERI";
                       tipsContent.innerHTML = formatTipText(tip.content);
                   } else {
-                      tipsH2.innerHTML = "💡 TIPS MATERI HARI INI";
-                      tipsContent.innerHTML = curDayData.tips.map((tip, idx) => `
-                          <div style="${idx > 0 ? 'margin-top:16px; padding-top:16px; border-top:1px dashed rgba(255,255,255,0.2);' : ''}">
-                              <div style="color:var(--warning); font-weight:bold; font-size:15px; margin-bottom:8px;">${tip.title || `Tips #${idx + 1}`}</div>
-                              <div style="font-size:14px; line-height:1.6; color:var(--text-main);">${formatTipText(tip.content)}</div>
-                          </div>
-                      `).join('');
+                      let tipIdx = 0;
+                      const renderTipPage = () => {
+                          const tip = curDayData.tips[tipIdx];
+                          const total = curDayData.tips.length;
+                          tipsH2.textContent = tip.title || `💡 TIPS MATERI (${tipIdx + 1}/${total})`;
+                          tipsContent.innerHTML = `
+                              <div class="slide-page">
+                                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px dashed rgba(255,255,255,0.15);">
+                                      <span style="font-size:11px; font-weight:bold; color:var(--primary); letter-spacing:0.6px;">HALAMAN ${tipIdx + 1} / ${total}</span>
+                                      <div style="display:flex; gap:5px; align-items:center;">
+                                          ${curDayData.tips.map((_, dIdx) => `<span data-tip-dot="${dIdx}" title="Halaman ${dIdx + 1}" style="width:8px; height:8px; border-radius:50%; cursor:pointer; background:${dIdx === tipIdx ? 'var(--gold)' : '#334155'}; display:inline-block;"></span>`).join('')}
+                                      </div>
+                                  </div>
+                                  <div style="font-size:14px; line-height:1.65; color:var(--text-main);">${formatTipText(tip.content)}</div>
+                                  <div style="display:flex; gap:10px; margin-top:18px;">
+                                      ${tipIdx > 0 ? `<button type="button" class="btn btn-alt" data-tip-nav="prev" style="padding:8px 12px; font-size:13px; flex:1; margin:0;">⬅️ Kembali</button>` : ''}
+                                      ${tipIdx < total - 1
+                                          ? `<button type="button" class="btn" data-tip-nav="next" style="padding:8px 12px; font-size:13px; background:var(--gold); color:#000; flex:1; margin:0;">Lanjut (${tipIdx + 2}/${total}) ➡️</button>`
+                                          : `<button type="button" class="btn" data-tip-nav="close" style="padding:8px 12px; font-size:13px; background:var(--success); color:#000; flex:1; margin:0;">Paham Sekali! ✅</button>`
+                                      }
+                                  </div>
+                              </div>
+                          `;
+                          tipsContent.scrollTop = 0;
+                          const prevBtn = tipsContent.querySelector('[data-tip-nav="prev"]');
+                          const nextBtn = tipsContent.querySelector('[data-tip-nav="next"]');
+                          const closeBtn = tipsContent.querySelector('[data-tip-nav="close"]');
+                          if (prevBtn) prevBtn.onclick = () => { tipIdx--; renderTipPage(); };
+                          if (nextBtn) nextBtn.onclick = () => { tipIdx++; renderTipPage(); };
+                          if (closeBtn) closeBtn.onclick = () => UI.closeModal('tips-modal');
+                          tipsContent.querySelectorAll('[data-tip-dot]').forEach(dot => {
+                              dot.onclick = () => { tipIdx = parseInt(dot.getAttribute('data-tip-dot'), 10); renderTipPage(); };
+                          });
+                      };
+                      renderTipPage();
                   }
                   UI.openModal('tips-modal');
               };
