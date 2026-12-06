@@ -45,7 +45,9 @@ const SYLLABUS = [
     "KK (Bentuk Nai) + nakute mo ii desu (Tidak perlu melakukan KK)", // Day 37
     "Introduksi Bentuk Biasa (Futsuu-tai: KK, KS-i, KS-na, KB, Tanya no/nano & un/iya)", // Day 38
     "Introduksi Kata Keterangan (Fukushi: Keadaan, Tingkat & Frekuensi)", // Day 39
-    "KS-i ku / KS-na & KB ni + narimasu (Perubahan Kondisi menjadi KS / KB)" // Day 40
+    "KS-i ku / KS-na & KB ni + narimasu (Perubahan Kondisi menjadi KS / KB)", // Day 40
+    "KS-i ku / KS-na & KB ni + shimasu (Mengubah Kondisi Objek secara Sengaja)", // Day 41
+    "KS-i ku / KS-na ni + KK & KS (Kata Sifat sebagai Kata Keterangan)" // Day 42
 ];
 
 const getMissionCategory = (day) => {
