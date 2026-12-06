@@ -47,7 +47,8 @@ const SYLLABUS = [
     "Introduksi Kata Keterangan (Fukushi: Keadaan, Tingkat & Frekuensi)", // Day 39
     "KS-i ku / KS-na & KB ni + narimasu (Perubahan Kondisi menjadi KS / KB)", // Day 40
     "KS-i ku / KS-na & KB ni + shimasu (Mengubah Kondisi Objek secara Sengaja)", // Day 41
-    "KS-i ku / KS-na ni + KK & KS (Kata Sifat sebagai Kata Keterangan)" // Day 42
+    "KS-i ku / KS-na ni + KK & KS (Kata Sifat sebagai Kata Keterangan)", // Day 42
+    "Perbandingan dalam Kalimat Kata Kerja (KB yori / dochira / ichiban + KS-ku/ni + KK)" // Day 43
 ];
 
 const getMissionCategory = (day) => {
