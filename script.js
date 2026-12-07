@@ -48,7 +48,9 @@ const SYLLABUS = [
     "KS-i ku / KS-na & KB ni + narimasu (Perubahan Kondisi menjadi KS / KB)", // Day 40
     "KS-i ku / KS-na & KB ni + shimasu (Mengubah Kondisi Objek secara Sengaja)", // Day 41
     "KS-i ku / KS-na ni + KK & KS (Kata Sifat sebagai Kata Keterangan)", // Day 42
-    "Perbandingan dalam Kalimat Kata Kerja (KB yori / dochira / ichiban + KS-ku/ni + KK)" // Day 43
+    "Perbandingan dalam Kalimat Kata Kerja (KB yori / dochira / ichiban + KS-ku/ni + KK)", // Day 43
+    "Me-nomina-kan Kata Sifat (KS-i / KS-na + sa & KS-na sebagai KB)", // Day 44
+    "KS-i kute / KS-na & KB de ～ (Menghubungkan Sifat & Atribut Setara)" // Day 45
 ];
 
 const getMissionCategory = (day) => {
