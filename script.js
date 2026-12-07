@@ -779,19 +779,36 @@ const RPG = {
   },
 
   buyUnlock: function(cost) {
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+    if (Game.unlockedDay >= maxDays) {
+      UI.showToast(`Seluruh modul Hari 1–${maxDays} sudah terbuka!`, "warning");
+      return;
+    }
     if(this.coins >= cost || Game.adminMode) {
-      if(!Game.adminMode) this.coins -= cost; 
-      Game.unlockedDay++; localStorage.setItem('yk_unlocked', Game.unlockedDay);
+      if(!Game.adminMode) {
+        this.coins -= cost;
+        Game.unlockedDay = Math.min(Game.unlockedDay + 1, maxDays);
+        localStorage.setItem('yk_unlocked', Game.unlockedDay);
+      } else {
+        Game.unlockedDay = maxDays;
+      }
       UI.renderMap(); UI.showToast("Peta Baru Terbuka! Akses Hari " + Game.unlockedDay, "success");
       this.save(); this.updateUI();
     } else { UI.showToast("Kredit tidak memadai.", "error"); }
   },
 
   adminUnlock: function() {
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
     if (Game.adminMode) {
         Game.adminMode = false;
-        Game.unlockedDay = parseInt(localStorage.getItem('yk_unlocked')) || 1;
-        if (Game.currentDay > Game.unlockedDay) Game.currentDay = Game.unlockedDay;
+        let savedUnlocked = parseInt(localStorage.getItem('yk_unlocked')) || 1;
+        if (savedUnlocked > maxDays + 1) {
+          savedUnlocked = maxDays;
+          localStorage.setItem('yk_unlocked', savedUnlocked);
+        }
+        Game.unlockedDay = savedUnlocked;
+        const maxSelectable = Math.min(Game.unlockedDay, maxDays);
+        if (Game.currentDay > maxSelectable) Game.currentDay = maxSelectable;
         UI.closeModal('shop-modal');
         UI.showToast("Mode Admin Dinonaktifkan.", "warning");
         RPG.updateUI(); 
@@ -803,9 +820,10 @@ const RPG = {
     let pwd = prompt("Sandi Otorisasi Dev:");
     if(pwd === "Gozaru") {
       Game.adminMode = true;
-      Game.unlockedDay = 99; 
+      Game.unlockedDay = maxDays;
+      if (Game.currentDay > maxDays) Game.currentDay = maxDays;
       UI.closeModal('shop-modal');
-      UI.showToast("Override Diterima. Koin Tak Terbatas Aktif!", "success");
+      UI.showToast(`Override Diterima. Akses Hari 1–${maxDays} & Koin Tak Terbatas Aktif!`, "success");
       RPG.updateUI(); 
       UI.renderMap();
       UI.loadStep(); 
@@ -1562,6 +1580,9 @@ const Cloud = {
     }
 
     const rank = RPG.getTitleParts();
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+    let persistedUnlocked = Game.adminMode ? (parseInt(localStorage.getItem('yk_unlocked')) || 1) : (Game.unlockedDay || 1);
+    if (persistedUnlocked > maxDays + 1) persistedUnlocked = maxDays;
     const payload = {
       kenseiCode: this.profile.kenseiCode,
       nickname: this.profile.nickname || 'Pendekar Kensei',
@@ -1570,8 +1591,8 @@ const Cloud = {
       titleIcon: rank.icon,
       exp: RPG.exp,
       coins: RPG.coins,
-      unlockedDay: Game.unlockedDay,
-      currentDay: Game.currentDay,
+      unlockedDay: persistedUnlocked,
+      currentDay: Math.min(Game.currentDay || 1, maxDays),
       maxCombo: RPG.combo || 0,
       streak: (typeof Streak !== 'undefined') ? Streak.data.count : 1,
       freezes: (typeof Streak !== 'undefined') ? Streak.data.freezes : 0,
@@ -1639,8 +1660,9 @@ const Cloud = {
       RPG.relics = d.relics || {};
       RPG.save();
 
-      Game.unlockedDay = d.unlockedDay || 1;
-      Game.currentDay = Math.min(Game.unlockedDay, d.currentDay || 1);
+      const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+      Game.unlockedDay = Math.min(d.unlockedDay || 1, maxDays + 1);
+      Game.currentDay = Math.min(Game.unlockedDay, d.currentDay || 1, maxDays);
       Game.saveGame();
 
       if (typeof Streak !== 'undefined') {
@@ -1790,6 +1812,7 @@ const Leaderboard = {
       `;
     }
 
+    const lbMaxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
     const streamEl = document.getElementById('lb-list-stream');
     if (streamEl) {
       const rest = list.slice(3, 50);
@@ -1809,7 +1832,7 @@ const Leaderboard = {
               <div class="lb-avatar">${p.titleIcon || '🥷'}</div>
               <div class="lb-info">
                 <div class="lb-name">${p.nickname} ${p.isMe ? '<span class="lb-me-tag">ANDA</span>' : ''}</div>
-                <div class="lb-sub">Lv.${p.level || 1} ${p.title || ''} • Hari ${p.unlockedDay || 1}</div>
+                <div class="lb-sub">Lv.${p.level || 1} ${p.title || ''} • Hari ${Math.min(p.unlockedDay || 1, lbMaxDays)}</div>
               </div>
               <div class="lb-score">${valText}</div>
             </div>
@@ -1843,7 +1866,7 @@ const Leaderboard = {
           <div class="lb-avatar">${me.titleIcon || '🥷'}</div>
           <div class="lb-info">
             <div class="lb-name">${me.nickname} <span class="lb-me-tag">STATUS ANDA</span></div>
-            <div class="lb-sub">Lv.${me.level} • Sektor Hari ${Game.unlockedDay}</div>
+            <div class="lb-sub">Lv.${me.level} • Sektor Hari ${Math.min(Game.unlockedDay || 1, lbMaxDays)}</div>
           </div>
           <div class="lb-score" style="color:var(--gold); font-size:13px;">${valText}</div>
         </div>
@@ -2500,7 +2523,8 @@ const Game = {
     UI.toggleSidebar();
     
     let pool = [];
-    for(let i=1; i<=Game.unlockedDay; i++) {
+    const maxDungeonDays = Math.min(Game.unlockedDay || 1, typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45);
+    for(let i=1; i<=maxDungeonDays; i++) {
         if(ManualDB['day'+i] && ManualDB['day'+i].hafalan) pool = pool.concat(ManualDB['day'+i].hafalan);
     }
     if(pool.length < 4) { UI.showToast("Kosakata belum cukup untuk masuk Dungeon!", "error"); return; }
@@ -2527,7 +2551,7 @@ const Game = {
   dailyStats: { exp: 0, coin: 0, maxCombo: 0 },
 
   getMaxCurriculumDays: () => {
-    let maxD = 30;
+    let maxD = (typeof SYLLABUS !== 'undefined' && Array.isArray(SYLLABUS) && SYLLABUS.length > 0) ? SYLLABUS.length : 30;
     if (typeof ManualDB === 'object') {
       Object.keys(ManualDB).forEach(k => {
         let m = k.match(/^day(\d+)$/);
@@ -2537,10 +2561,7 @@ const Game = {
         }
       });
     }
-    if (typeof SYLLABUS !== 'undefined' && SYLLABUS.length > maxD) {
-      maxD = SYLLABUS.length;
-    }
-    return Math.max(maxD, Game.unlockedDay || 1);
+    return maxD;
   },
 
   checkStoredMode: () => {
@@ -2564,8 +2585,13 @@ const Game = {
     document.getElementById('tab-partikel').classList.add('locked'); document.getElementById('tab-arti').classList.add('locked');
 
     Game.hp = parseInt(localStorage.getItem('yk_hp')) || 3; if(Game.hp<=0) Game.hp=3; 
+    const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+    if (!Game.adminMode && Game.unlockedDay > maxDays + 1) {
+      Game.unlockedDay = maxDays;
+      localStorage.setItem('yk_unlocked', Game.unlockedDay);
+    }
     document.getElementById('main-app').classList.remove('hidden'); 
-    Game.currentDay = Game.unlockedDay > 1 ? Game.unlockedDay : 1; 
+    Game.currentDay = Math.min(Game.unlockedDay > 1 ? Game.unlockedDay : 1, maxDays); 
     RPG.updateUI(); UI.renderHP(); Game.loadDayData(); UI.renderMap(); Dojo.updateBadge();
   },
     loadDayData: () => {
@@ -2622,10 +2648,12 @@ const Game = {
     if(Game.hp <= 0) setTimeout(() => Cooldown.triggerDeath(Game.mode), 1000);
   },
   completeDay: () => {
-    if(Game.currentDay === Game.unlockedDay) { 
-        Game.unlockedDay++; localStorage.setItem('yk_unlocked', Game.unlockedDay); 
+    const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+    if (!Game.adminMode && Game.currentDay === Game.unlockedDay && Game.unlockedDay <= maxDays) {
+        Game.unlockedDay = Math.min(Game.unlockedDay + 1, maxDays + 1);
+        localStorage.setItem('yk_unlocked', Game.unlockedDay);
         RPG.addReward(50, 20, null); // Bonus First Clear
-        UI.showToast(`Infiltrasi Hari Selesai!`, 'success'); 
+        UI.showToast(Game.currentDay === maxDays ? `Selamat! Seluruh materi N5 (Hari 1–${maxDays}) telah tuntas!` : `Infiltrasi Hari Selesai!`, 'success');
     }
     
     document.getElementById('res-day').innerText = Game.currentDay;
@@ -2946,7 +2974,8 @@ nextDayFromResult: () => {
   document.getElementById('result-box').classList.remove('show');
   setTimeout(() => {
       UI.closeModal('result-screen');
-      if (Game.currentDay < Game.unlockedDay) {
+      const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+      if (Game.currentDay < Math.min(Game.unlockedDay, maxDays)) {
           Game.currentDay++; 
       }
       Game.loadDayData();
