@@ -16,7 +16,11 @@ const KanaApp = {
   // Audio Engine & Speed
   speechSynth: null,
   speechVoice: null,
-  speechRate: 0.82, // Default: 0.82 (Normal), 0.65 (Lambat)
+  speechRate: 1.0, // Default: 1.0 (Normal), 0.75 (Lambat)
+  drillPlaybackToken: 0,
+  drillStepTimer: null,
+  drillWatchdogTimer: null,
+  activeUtterance: null,
 
   // Auto-Play Read-Along State
   isAutoPlaying: false,
@@ -34,6 +38,7 @@ const KanaApp = {
   examRequiredScore: 4,
   examActiveModels: [],
   lastPenguatanModel: null,
+  lastPenguatanModels: [],
 
   // Audio FX (Synthesizer Web Audio) & Canvas Particle States
   audioCtx: null,
@@ -45,9 +50,12 @@ const KanaApp = {
 
   // Sub-game States for Interactive Models
   matchFirstCardIdx: null,
+  matchLocked: false,
   scrambleSlots: [],
+  lastScrambleIsHira: null,
   timeAttackTimer: null,
   timeAttackSeconds: 7,
+  isPlacementMode: false,
 
   // -------------------------------------------------------------------------
   // 1. INISIALISASI UTAMA
@@ -57,6 +65,23 @@ const KanaApp = {
     this.loadProgress();
     this.loadSpeedPreference();
     this.renderCustomDropdown();
+
+    let isPlacement = false;
+    try {
+      if (typeof window !== 'undefined' && window.location && window.location.search) {
+        const urlParams = new URLSearchParams(window.location.search);
+        isPlacement = urlParams.get('mode') === 'placement' || urlParams.has('placement');
+      }
+    } catch(e) {}
+
+    if (isPlacement) {
+      this.isPlacementMode = true;
+      this.setupPlacementModeUI();
+      this.startPlacementExam();
+      this.setupKeyboardEvents();
+      return;
+    }
+
     this.loadCurrentView();
     this.setupKeyboardEvents();
   },
@@ -83,9 +108,10 @@ const KanaApp = {
     try {
       const savedRate = localStorage.getItem('YOMIKATA_KANA_SPEED_RATE');
       if (savedRate) {
-        const parsed = parseFloat(savedRate);
-        if (parsed === 0.82 || parsed === 0.65) {
-          this.speechRate = parsed;
+        if (savedRate === 'lambat' || parseFloat(savedRate) === 0.65 || parseFloat(savedRate) === 0.75) {
+          this.speechRate = 0.75;
+        } else {
+          this.speechRate = 1.0;
         }
       }
       this.updateSpeedUI();
@@ -93,9 +119,9 @@ const KanaApp = {
   },
 
   toggleSpeed: function () {
-    this.speechRate = this.speechRate === 0.82 ? 0.65 : 0.82;
+    this.speechRate = this.speechRate >= 0.9 ? 0.75 : 1.0;
     try {
-      localStorage.setItem('YOMIKATA_KANA_SPEED_RATE', this.speechRate.toString());
+      localStorage.setItem('YOMIKATA_KANA_SPEED_RATE', this.speechRate < 0.9 ? 'lambat' : 'normal');
     } catch (e) {}
     this.updateSpeedUI();
   },
@@ -103,12 +129,50 @@ const KanaApp = {
   updateSpeedUI: function () {
     const label = document.getElementById('speed-label');
     if (label) {
-      label.textContent = this.speechRate === 0.82 ? 'Normal (0.8x)' : 'Lambat (0.65x)';
+      const isNormal = this.speechRate >= 0.9;
+      const mode = isNormal ? 'Normal' : 'Lambat';
+      const rate = isNormal ? '1.0x' : '0.75x';
+      label.innerHTML = `<span class="speed-text-full">${mode} </span>(${rate})`;
     }
+  },
+
+  /** Menghentikan antrean audio & timer lafal drill yang sedang berjalan. Mengembalikan true jika synth aktif dibatalkan. */
+  abortAudioQueue: function () {
+    this.drillPlaybackToken++;
+    if (typeof window !== 'undefined' && window.clearTimeout) {
+      if (this.drillStepTimer) {
+        window.clearTimeout(this.drillStepTimer);
+        this.drillStepTimer = null;
+      }
+      if (this.drillWatchdogTimer) {
+        window.clearTimeout(this.drillWatchdogTimer);
+        this.drillWatchdogTimer = null;
+      }
+      if (this.autoPlayTimer) {
+        window.clearTimeout(this.autoPlayTimer);
+        this.autoPlayTimer = null;
+      }
+    }
+    this.activeUtterance = null;
+
+    let wasActive = false;
+    if (this.speechSynth) {
+      wasActive = !!(this.speechSynth.speaking || this.speechSynth.pending);
+      if (this.speechSynth.cancel) this.speechSynth.cancel();
+    }
+
+    if (typeof document !== 'undefined' && document.querySelectorAll) {
+      document.querySelectorAll('.iqra-3char-box.sounding').forEach(box => box.classList.remove('sounding'));
+      document.querySelectorAll('.iqra-3char-box span.char-speaking').forEach(sp => sp.classList.remove('char-speaking'));
+    }
+
+    return wasActive;
   },
 
   speakSingle: function (text, el) {
     if (!text || !this.speechSynth || typeof window === 'undefined' || !window.SpeechSynthesisUtterance) return;
+
+    this.abortAudioQueue();
 
     if (el) {
       el.classList.add('sounding');
@@ -116,11 +180,17 @@ const KanaApp = {
     }
 
     try {
-      this.speechSynth.cancel();
       const utter = new window.SpeechSynthesisUtterance(text.trim());
       utter.lang = 'ja-JP';
       utter.rate = this.speechRate;
       if (this.speechVoice) utter.voice = this.speechVoice;
+      this.activeUtterance = utter;
+      utter.onend = () => {
+        if (this.activeUtterance === utter) this.activeUtterance = null;
+      };
+      utter.onerror = () => {
+        if (this.activeUtterance === utter) this.activeUtterance = null;
+      };
       this.speechSynth.speak(utter);
     } catch (e) {
       console.warn('Speech error:', e);
@@ -128,30 +198,95 @@ const KanaApp = {
   },
 
   speakDrill: function (parts, el, onEndCallback) {
-    if (!parts || !this.speechSynth || typeof window === 'undefined' || !window.SpeechSynthesisUtterance) return;
+    const cleanParts = Array.isArray(parts)
+      ? parts.map(p => String(p || '').trim()).filter(Boolean)
+      : [];
+
+    if (cleanParts.length === 0 || !this.speechSynth || typeof window === 'undefined' || !window.SpeechSynthesisUtterance) {
+      if (onEndCallback) onEndCallback();
+      return;
+    }
+
+    // Jika user mengetuk kotak manual saat Putar Otomatis sedang aktif, hentikan dulu mode otomatisnya
+    if (!onEndCallback && this.isAutoPlaying) {
+      this.isAutoPlaying = false;
+      this.updateAutoPlayUI(false);
+    }
+
+    const wasActive = this.abortAudioQueue();
+    const token = this.drillPlaybackToken;
 
     if (el) {
       el.classList.add('sounding');
-      window.setTimeout(() => el.classList.remove('sounding'), 500);
     }
 
-    try {
-      this.speechSynth.cancel();
-      const textToSpeak = parts.join('、 ') + '。';
-      const utter = new window.SpeechSynthesisUtterance(textToSpeak);
-      utter.lang = 'ja-JP';
-      utter.rate = this.speechRate;
-      if (this.speechVoice) utter.voice = this.speechVoice;
+    const setActiveCharHighlight = (idx) => {
+      if (!el || !el.querySelectorAll) return;
+      const spans = el.querySelectorAll('span');
+      spans.forEach((sp, sIdx) => {
+        if (sIdx === idx) sp.classList.add('char-speaking');
+        else sp.classList.remove('char-speaking');
+      });
+    };
 
-      if (onEndCallback) {
-        utter.onend = onEndCallback;
-        utter.onerror = onEndCallback;
+    const playPart = (idx) => {
+      if (token !== this.drillPlaybackToken) return;
+
+      if (idx >= cleanParts.length) {
+        setActiveCharHighlight(-1);
+        if (el) el.classList.remove('sounding');
+        this.activeUtterance = null;
+        if (onEndCallback) onEndCallback();
+        return;
       }
 
-      this.speechSynth.speak(utter);
-    } catch (e) {
-      console.warn('Speech error:', e);
-      if (onEndCallback) onEndCallback();
+      setActiveCharHighlight(idx);
+
+      try {
+        // Ucapkan 1 huruf/suku kata per utterance agar TTS Jepang tidak pernah menggabungkan 2 huruf menjadi kata/vokal panjang (misal こ+お+い -> kooi)
+        const utter = new window.SpeechSynthesisUtterance(cleanParts[idx]);
+        utter.lang = 'ja-JP';
+        utter.rate = this.speechRate;
+        if (this.speechVoice) utter.voice = this.speechVoice;
+        this.activeUtterance = utter;
+
+        let settled = false;
+        const proceedNext = () => {
+          if (settled) return;
+          settled = true;
+          if (this.drillWatchdogTimer) {
+            window.clearTimeout(this.drillWatchdogTimer);
+            this.drillWatchdogTimer = null;
+          }
+          if (token !== this.drillPlaybackToken) return;
+
+          const gapMs = this.speechRate < 0.9 ? 150 : 50;
+          if (idx + 1 < cleanParts.length) {
+            this.drillStepTimer = window.setTimeout(() => playPart(idx + 1), gapMs);
+          } else {
+            playPart(idx + 1);
+          }
+        };
+
+        utter.onend = proceedNext;
+        utter.onerror = proceedNext;
+
+        // Pengaman jika engine TTS browser gagal memicu onend pada 1 suku kata
+        this.drillWatchdogTimer = window.setTimeout(proceedNext, 2400);
+        this.speechSynth.speak(utter);
+      } catch (e) {
+        console.warn('Speech error:', e);
+        setActiveCharHighlight(-1);
+        if (el) el.classList.remove('sounding');
+        if (onEndCallback) onEndCallback();
+      }
+    };
+
+    // Beri jeda micro 25ms bila sebelumnya baru membatalkan audio aktif untuk menghindari race condition cancel()+speak() Chromium
+    if (wasActive) {
+      this.drillStepTimer = window.setTimeout(() => playPart(0), 25);
+    } else {
+      playPart(0);
     }
   },
 
@@ -177,17 +312,7 @@ const KanaApp = {
 
   stopAutoPlay: function () {
     this.isAutoPlaying = false;
-    if (typeof window !== 'undefined' && window.clearTimeout) {
-      window.clearTimeout(this.autoPlayTimer);
-    }
-    if (this.speechSynth) this.speechSynth.cancel();
-
-    if (typeof document !== 'undefined' && document.querySelectorAll) {
-      document.querySelectorAll('.iqra-3char-box.sounding').forEach(el => {
-        el.classList.remove('sounding');
-      });
-    }
-
+    this.abortAudioQueue();
     this.updateAutoPlayUI(false);
   },
 
@@ -219,20 +344,16 @@ const KanaApp = {
 
     const currentItem = this.activeDrillData[this.autoPlayIdx];
     const el = document.getElementById(`drill-tile-${this.autoPlayIdx}`);
+    const tokenAfterStart = this.drillPlaybackToken + 1;
 
-    document.querySelectorAll('.iqra-3char-box.sounding').forEach(box => box.classList.remove('sounding'));
-
-    if (el) {
-      el.classList.add('sounding');
-    }
-
-    this.speakDrill(currentItem.ttsParts, null, () => {
+    this.speakDrill(currentItem.ttsParts, el, () => {
+      if (!this.isAutoPlaying || tokenAfterStart !== this.drillPlaybackToken) return;
+      const boxGapMs = this.speechRate < 0.9 ? 520 : 360;
       this.autoPlayTimer = window.setTimeout(() => {
         if (!this.isAutoPlaying) return;
-        if (el) el.classList.remove('sounding');
         this.autoPlayIdx++;
         this.playNextDrillStep();
-      }, 700);
+      }, boxGapMs);
     });
   },
 
@@ -258,6 +379,25 @@ const KanaApp = {
 
     if (!this.progress.unlocked.includes("1-1")) {
       this.progress.unlocked.push("1-1");
+    }
+
+    // Migrasi aman pengguna lama (tahap 3-8 dari 2 halaman menjadi 3 halaman):
+    // Jika pengguna sudah menuntaskan tahap tertentu (halaman pada tahap lebih tinggi sudah terbuka),
+    // pastikan halaman 3 tahap tersebut ikut terbuka agar tidak tertinggal terkunci.
+    let migrated = false;
+    const unlockedStageIds = this.progress.unlocked
+      .map(key => parseInt(String(key).split('-')[0], 10))
+      .filter(n => !isNaN(n));
+    const maxUnlockedStage = unlockedStageIds.length > 0 ? Math.max(...unlockedStageIds) : 1;
+
+    for (let stId = 3; stId <= 8; stId++) {
+      if (maxUnlockedStage > stId && this.progress.unlocked.includes(`${stId}-2`) && !this.progress.unlocked.includes(`${stId}-3`)) {
+        this.progress.unlocked.push(`${stId}-3`);
+        migrated = true;
+      }
+    }
+    if (migrated) {
+      this.saveProgress();
     }
   },
 
@@ -287,12 +427,19 @@ const KanaApp = {
   },
 
   getTotalPagesCount: function () {
-    if (typeof KANA_STAGES === 'undefined') return 25;
+    if (typeof KANA_STAGES === 'undefined') return 31;
     return KANA_STAGES.reduce((acc, st) => acc + (st.pages ? st.pages.length : 0), 0);
   },
 
   getTotalUnlockedCount: function () {
-    return this.progress.unlocked.length;
+    if (typeof KANA_STAGES === 'undefined') return this.progress.unlocked.length;
+    let count = 0;
+    KANA_STAGES.forEach(st => {
+      (st.pages || []).forEach(pg => {
+        if (this.isPageUnlocked(st.stageId, pg.pageId)) count++;
+      });
+    });
+    return count;
   },
 
   getCurrentStage: function () {
@@ -523,24 +670,125 @@ const KanaApp = {
     container.innerHTML = html;
   },
 
+  /** Mengumpulkan pool huruf tahap/halaman aktif serta huruf kumulatif tahap sebelumnya untuk penguatan. */
+  getCumulativePools: function () {
+    const stage = this.getCurrentStage();
+    const page = this.getCurrentPage();
+    const isModifierToken = l => l.h === 'っ' || l.h === 'ー';
+
+    const dedupeByRo = (list) => {
+      const map = new Map();
+      (list || []).forEach(l => {
+        if (l && l.ro && !map.has(l.ro)) map.set(l.ro, l);
+      });
+      return Array.from(map.values());
+    };
+
+    const sameStageSoFar = [];
+    if (stage && Array.isArray(stage.pages)) {
+      for (const p of stage.pages) {
+        (p.letters || []).forEach(l => sameStageSoFar.push(l));
+        if (p.pageId === page.pageId) break;
+      }
+    }
+
+    const currentStageFull = dedupeByRo([
+      ...(stage && stage.allLetters ? stage.allLetters : []),
+      ...((stage && Array.isArray(stage.pages)) ? stage.pages.flatMap(p => p.letters || []) : [])
+    ]);
+
+    const priorStages = [];
+    if (typeof KANA_STAGES !== 'undefined' && Array.isArray(KANA_STAGES)) {
+      KANA_STAGES.forEach(s => {
+        if (s.stageId < this.currentStageId) {
+          (s.allLetters || []).forEach(l => {
+            if (!isModifierToken(l)) priorStages.push(l);
+          });
+          (s.pages || []).forEach(p => {
+            (p.letters || []).forEach(l => {
+              if (!isModifierToken(l)) priorStages.push(l);
+            });
+          });
+        }
+      });
+    }
+
+    const activeSet = new Set((page.letters || []).map(l => l.ro));
+    const sameStagePrior = dedupeByRo(sameStageSoFar.filter(l => !activeSet.has(l.ro) && !isModifierToken(l)));
+    const priorStageReview = dedupeByRo(priorStages);
+
+    const isStage11 = this.currentStageId === 11;
+    const pageFocusPool = isStage11
+      ? dedupeByRo(page.availablePool || page.letters)
+      : dedupeByRo(page.letters);
+
+    const stageFocusPool = isStage11
+      ? dedupeByRo((stage.pages || []).flatMap(p => p.availablePool || []))
+      : currentStageFull;
+
+    return {
+      pageLetters: pageFocusPool,
+      sameStageSoFar: isStage11 ? pageFocusPool : dedupeByRo(sameStageSoFar),
+      sameStagePrior: sameStagePrior,
+      stageAll: stageFocusPool,
+      priorStages: priorStageReview,
+      allPriorLearned: dedupeByRo([...sameStagePrior, ...priorStageReview])
+    };
+  },
+
   renderDrills: function () {
     const container = document.getElementById('drills-iqra-grid');
     if (!container) return;
 
     this.stopAutoPlay();
     const page = this.getCurrentPage();
-    const pool = page.availablePool && page.availablePool.length > 0 ? page.availablePool : page.letters;
+    const pools = this.getCumulativePools();
 
     const TOTAL_BOXES = 15;
+    const hasPriorStages = pools.priorStages.length > 0;
+    const focusStagePool = (this.currentStageId === 11)
+      ? (page.availablePool && page.availablePool.length > 0 ? page.availablePool : pools.pageLetters)
+      : (pools.sameStageSoFar.length > 0 ? pools.sameStageSoFar : pools.pageLetters);
+    const newLetters = pools.pageLetters;
+
+    // Tidak setiap kotak memuat tahap lalu: ~10 kotak fokus materi aktif, ~5 kotak menyelipkan penguatan
+    const reviewBoxFlags = new Array(TOTAL_BOXES).fill(false);
+    if (hasPriorStages) {
+      for (let i = 0; i < 5; i++) reviewBoxFlags[i] = true;
+    } else if (pools.sameStagePrior.length > 0 && newLetters.length >= 2) {
+      for (let i = 0; i < 6; i++) reviewBoxFlags[i] = true;
+    }
+    const shuffledReviewFlags = this.shuffleArray(reviewBoxFlags);
+
+    const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const pickStageChar = () => {
+      const bias = newLetters.length >= 2 ? 0.65 : 0.45;
+      if (newLetters.length > 0 && (Math.random() < bias || focusStagePool.length === 0)) {
+        return pickFrom(newLetters);
+      }
+      return pickFrom(focusStagePool);
+    };
+
+    const reviewSource = hasPriorStages ? pools.priorStages : pools.sameStagePrior;
+
     this.activeDrillData = [];
     let html = '';
 
     for (let b = 0; b < TOTAL_BOXES; b++) {
       const chars = [];
       const ttsParts = [];
+      const includeReview = shuffledReviewFlags[b] && reviewSource.length > 0;
+      const reviewCharPositions = new Set();
+
+      if (includeReview) {
+        const count = Math.random() < 0.6 ? 1 : 2;
+        while (reviewCharPositions.size < count) {
+          reviewCharPositions.add(Math.floor(Math.random() * 3));
+        }
+      }
 
       for (let c = 0; c < 3; c++) {
-        const randLetter = pool[Math.floor(Math.random() * pool.length)];
+        const randLetter = reviewCharPositions.has(c) ? pickFrom(reviewSource) : pickStageChar();
         const isHira = Math.random() >= 0.5;
         const glyph = isHira ? randLetter.h : randLetter.k;
         const cssClass = isHira ? 'k-char-hira' : 'k-char-kata';
@@ -808,7 +1056,7 @@ const KanaApp = {
     }
   },
 
-  showPraiseToast: function (isCorrect, targetEl) {
+  showPraiseToast: function (isCorrect, targetEl, customText) {
     if (typeof document === 'undefined' || !document.createElement) return;
     const praises = [
       "Sugoi! (すごい) 🌟",
@@ -825,9 +1073,9 @@ const KanaApp = {
       "Ayo lanjut, pasti bisa! 💪"
     ];
 
-    const text = isCorrect 
+    const text = customText || (isCorrect
       ? praises[Math.floor(Math.random() * praises.length)]
-      : corrections[Math.floor(Math.random() * corrections.length)];
+      : corrections[Math.floor(Math.random() * corrections.length)]);
 
     const toast = document.createElement('div');
     toast.className = `praise-toast ${isCorrect ? 'toast-correct' : 'toast-wrong'}`;
@@ -854,9 +1102,50 @@ const KanaApp = {
 
   /**
    * Mengatur jumlah soal, syarat kelulusan, dan daftar model soal yang aktif:
-   * - Tahap 1 & 2: Penguatan = 5 soal (min 4), Ujian = 10 soal (min 8). Menggunakan 3 model awal.
-   * - Tahap 3+: Penguatan = 10 soal (min 8) dengan 3 model acak dari 8 model. Ujian = 20 soal dengan 8 model komprehensif.
+   * - Tahap 1 & 2: Penguatan = 5 soal (1 model dari 3 model awal), Ujian = 10 soal (3 model awal).
+   * - Tahap 3+: Penguatan = 10 soal (2 model acak bergantian dari 8 model), Ujian = 20 soal (seluruh 8 model).
    */
+  loadLastPenguatanModels: function (isEarly) {
+    if (isEarly) {
+      if (this.lastPenguatanModel) return [this.lastPenguatanModel];
+      try {
+        const saved = localStorage.getItem('YOMIKATA_KANA_LAST_PENGUATAN_EARLY');
+        const parsed = saved ? parseInt(saved, 10) : null;
+        if (parsed) {
+          this.lastPenguatanModel = parsed;
+          return [parsed];
+        }
+      } catch (e) {}
+      return [];
+    }
+    if (Array.isArray(this.lastPenguatanModels) && this.lastPenguatanModels.length > 0) {
+      return this.lastPenguatanModels;
+    }
+    try {
+      const saved = localStorage.getItem('YOMIKATA_KANA_LAST_PENGUATAN_PAIR');
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        this.lastPenguatanModels = parsed.map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= 8);
+        return this.lastPenguatanModels;
+      }
+    } catch (e) {}
+    return [];
+  },
+
+  saveLastPenguatanModels: function (isEarly, models) {
+    if (isEarly) {
+      this.lastPenguatanModel = models[0] || null;
+      try {
+        localStorage.setItem('YOMIKATA_KANA_LAST_PENGUATAN_EARLY', String(this.lastPenguatanModel || ''));
+      } catch (e) {}
+    } else {
+      this.lastPenguatanModels = [...models];
+      try {
+        localStorage.setItem('YOMIKATA_KANA_LAST_PENGUATAN_PAIR', JSON.stringify(this.lastPenguatanModels));
+      } catch (e) {}
+    }
+  },
+
   getExamConfig: function (isFinal) {
     const isEarlyStage = this.currentStageId <= 2;
 
@@ -871,10 +1160,11 @@ const KanaApp = {
         // Tahap 1 & 2: Menggunakan 3 model awal
         activeModels = [1, 2, 3];
       } else {
-        // Tahap 3+: Ambil 3 model acak dari 8 model yang ada
-        const all8 = [1, 2, 3, 4, 5, 6, 7, 8];
-        const shuffled = this.shuffleArray(all8);
-        activeModels = shuffled.slice(0, 3);
+        // Tahap 3+: Ambil 2 model acak dari 8 model (hindari 2 model sesi sebelumnya agar selalu berganti)
+        const prevSet = new Set(this.loadLastPenguatanModels(false));
+        const freshPool = [1, 2, 3, 4, 5, 6, 7, 8].filter(m => !prevSet.has(m));
+        const sourcePool = freshPool.length >= 2 ? freshPool : [1, 2, 3, 4, 5, 6, 7, 8];
+        activeModels = this.shuffleArray(sourcePool).slice(0, 2);
       }
 
       return {
@@ -955,6 +1245,35 @@ const KanaApp = {
   // GENERATOR 8 MODEL SOAL
   // -------------------------------------------------------------------------
 
+  hasHiraganaChar: function (str) {
+    return /[\u3041-\u3096]/.test(String(str || ''));
+  },
+
+  hasKatakanaChar: function (str) {
+    return /[\u30A1-\u30FA]/.test(String(str || ''));
+  },
+
+  /** Memeriksa apakah terdapat campuran aksara Hiragana dan Katakana pada teks soal/jawaban. */
+  hasMixedKanaScript: function (texts) {
+    let foundHira = false;
+    let foundKata = false;
+    (texts || []).forEach(t => {
+      if (this.hasHiraganaChar(t)) foundHira = true;
+      if (this.hasKatakanaChar(t)) foundKata = true;
+    });
+    return foundHira && foundKata;
+  },
+
+  buildScriptBadgeHtml: function (isHira) {
+    return `
+      <div style="margin-top:8px;">
+        <span class="script-badge ${isHira ? 'hira-badge' : 'kata-badge'}">
+          ${isHira ? '🔵 HIRAGANA' : '🟡 KATAKANA'}
+        </span>
+      </div>
+    `;
+  },
+
   /** MODEL 1: Refleks Tebak Cepat (Kana ↔ Romaji) */
   generateQ1_Reflex: function (primaryPool, secondaryPool) {
     const isKanaToRo = Math.random() >= 0.5; // 50% Kana -> Romaji, 50% Romaji -> Kana
@@ -978,7 +1297,7 @@ const KanaApp = {
       return {
         modelType: 1,
         subType: 'kana2ro',
-        instruction: 'TEBAK BACAAN ROMAJI:',
+        instruction: 'BACAAN ROMAJI:',
         displayHtml: `
           <div class="exam-combo-row">
             <span class="${isHira1 ? 'k-char-hira' : 'k-char-kata'}">${g1}</span>
@@ -991,26 +1310,45 @@ const KanaApp = {
       };
     } else {
       // Romaji -> Kana: Pengguna melihat Romaji, memilih aksara Kana yang tepat
-      // Tentukan secara tegas aksara mana yang dicari: Hiragana atau Katakana murni
-      const targetScript = Math.random() < 0.5 ? 'hira' : 'kata';
-      const isHira = targetScript === 'hira';
+      const isHira = Math.random() < 0.5;
+      const canBeDistinctScript = (l1.h !== l1.k) || (l2.h !== l2.k);
+      // Variasikan 50% opsi campuran Hiragana+Katakana vs 50% murni 1 jenis aksara
+      const wantMixedOptions = canBeDistinctScript && (Math.random() < 0.5);
 
       const targetGlyph1 = isHira ? l1.h : l1.k;
       const targetGlyph2 = isHira ? l2.h : l2.k;
-      const correctKana = `${targetGlyph1} ${targetGlyph2}`;
+      const oppGlyph1 = isHira ? l1.k : l1.h;
+      const oppGlyph2 = isHira ? l2.k : l2.h;
 
-      // Buat 4 opsi pengecoh murni dalam alfabet target yang sama agar 100% tidak ambigu
+      const correctKana = `${targetGlyph1} ${targetGlyph2}`;
+      const oppKana = `${oppGlyph1} ${oppGlyph2}`;
+
       const pool = (secondaryPool && secondaryPool.length > 0) ? secondaryPool : primaryPool;
       const optionsSet = new Set([correctKana]);
 
+      if (wantMixedOptions && oppKana !== correctKana) {
+        optionsSet.add(oppKana);
+      }
+
       // Pengecoh 1: Posisi dibalik jika l1 != l2
       if (l1.ro !== l2.ro) {
-        optionsSet.add(`${targetGlyph2} ${targetGlyph1}`);
+        const useOppSwap = wantMixedOptions && Math.random() < 0.5;
+        const swapCand = useOppSwap ? `${oppGlyph2} ${oppGlyph1}` : `${targetGlyph2} ${targetGlyph1}`;
+        if (swapCand !== correctKana) {
+          optionsSet.add(swapCand);
+        }
       }
 
       // Pengecoh 2 & 3: Kombinasi kembar
-      optionsSet.add(`${targetGlyph1} ${targetGlyph1}`);
-      optionsSet.add(`${targetGlyph2} ${targetGlyph2}`);
+      if (wantMixedOptions) {
+        if (`${oppGlyph1} ${oppGlyph1}` !== correctKana) optionsSet.add(`${oppGlyph1} ${oppGlyph1}`);
+        if (`${targetGlyph1} ${targetGlyph1}` !== correctKana && optionsSet.size < 4) {
+          optionsSet.add(`${targetGlyph1} ${targetGlyph1}`);
+        }
+      } else {
+        optionsSet.add(`${targetGlyph1} ${targetGlyph1}`);
+        optionsSet.add(`${targetGlyph2} ${targetGlyph2}`);
+      }
 
       // Lengkapi hingga 4 opsi unik menggunakan huruf-huruf dari pool yang sama
       let attempts = 0;
@@ -1018,44 +1356,47 @@ const KanaApp = {
         attempts++;
         const r1 = pool[Math.floor(Math.random() * pool.length)];
         const r2 = pool[Math.floor(Math.random() * pool.length)];
-        const cand = isHira ? `${r1.h} ${r2.h}` : `${r1.k} ${r2.k}`;
-        if (cand !== correctKana) {
+        const useHiraOpt = wantMixedOptions ? (optionsSet.size % 2 === 1 ? !isHira : isHira) : isHira;
+        const cand = useHiraOpt ? `${r1.h} ${r2.h}` : `${r1.k} ${r2.k}`;
+        const sameTargetSound = (r1.ro === l1.ro && r2.ro === l2.ro);
+        if (cand !== correctKana && !(sameTargetSound && useHiraOpt === isHira)) {
           optionsSet.add(cand);
         }
       }
 
       // Fallback jika huruf unik di tahap awal masih terbatas (misal Halaman 1 cuma 'a' dan 'i')
       const fallbackLetters = [
-        { h: 'あ', k: 'ア' }, { h: 'い', k: 'イ' }, { h: 'う', k: 'ウ' }, 
-        { h: 'え', k: 'エ' }, { h: 'お', k: 'オ' }
+        { h: 'あ', k: 'ア', ro: 'a' }, { h: 'い', k: 'イ', ro: 'i' }, { h: 'う', k: 'ウ', ro: 'u' },
+        { h: 'え', k: 'エ', ro: 'e' }, { h: 'お', k: 'オ', ro: 'o' }
       ];
       while (optionsSet.size < 4) {
         const r1 = fallbackLetters[Math.floor(Math.random() * fallbackLetters.length)];
         const r2 = fallbackLetters[Math.floor(Math.random() * fallbackLetters.length)];
-        const cand = isHira ? `${r1.h} ${r2.h}` : `${r1.k} ${r2.k}`;
-        optionsSet.add(cand);
+        const useHiraOpt = wantMixedOptions ? (optionsSet.size % 2 === 1 ? !isHira : isHira) : isHira;
+        const cand = useHiraOpt ? `${r1.h} ${r2.h}` : `${r1.k} ${r2.k}`;
+        const sameTargetSound = (r1.ro === l1.ro && r2.ro === l2.ro);
+        if (cand !== correctKana && !(sameTargetSound && useHiraOpt === isHira)) {
+          optionsSet.add(cand);
+        }
       }
 
-      const options = Array.from(optionsSet).slice(0, 4);
+      const options = this.shuffleArray(Array.from(optionsSet).slice(0, 4));
+      // Hanya tampilkan perintah Hiragana/Katakana jika soal atau jawaban memuat campuran keduanya
+      const showScriptDirective = canBeDistinctScript && this.hasMixedKanaScript([correctRo, ...options]);
 
       return {
         modelType: 1,
         subType: 'ro2kana',
-        instruction: isHira 
-          ? 'PILIH KARTU HIRAGANA YANG TEPAT:' 
-          : 'PILIH KARTU KATAKANA YANG TEPAT:',
+        instruction: 'PILIH KARTU KANA:',
         displayHtml: `
           <div class="exam-combo-row" style="font-size:32px; font-weight:900; color:#fff; letter-spacing:1.5px;">
             ( ${correctRo} )
           </div>
-          <div style="margin-top:8px;">
-            <span class="script-badge ${isHira ? 'hira-badge' : 'kata-badge'}">
-              ${isHira ? '🔵 CARI: AKSARA HIRAGANA' : '🟡 CARI: AKSARA KATAKANA'}
-            </span>
-          </div>
+          ${showScriptDirective ? this.buildScriptBadgeHtml(isHira) : ''}
         `,
-        options: this.shuffleArray(options),
-        correctAnswer: correctKana
+        options: options,
+        correctAnswer: correctKana,
+        showScriptDirective: showScriptDirective
       };
     }
   },
@@ -1085,7 +1426,7 @@ const KanaApp = {
 
     return {
       modelType: 2,
-      instruction: 'APAKAH BACAAN INI BENAR ATAU SALAH?',
+      instruction: 'CEK BACAAN:',
       displayHtml: `
         <div class="exam-combo-row">
           <span class="${isHira1 ? 'k-char-hira' : 'k-char-kata'}">${g1}</span>
@@ -1102,29 +1443,43 @@ const KanaApp = {
 
   /** MODEL 3: Match Pairs Kembar */
   generateQ3_MatchPairs: function (primaryPool, secondaryPool) {
-    const pool = (secondaryPool && secondaryPool.length > 0) ? secondaryPool : primaryPool;
-    const uniqueMap = new Map();
-    pool.forEach(l => {
-      if (!uniqueMap.has(l.ro)) uniqueMap.set(l.ro, l);
-    });
-    const uniqueLetters = Array.from(uniqueMap.values());
-    this.shuffleArray(uniqueLetters);
+    const canPair = l => l && l.ro && l.h !== l.k;
+    const dedupe = (list) => {
+      const map = new Map();
+      (list || []).forEach(l => {
+        if (canPair(l) && !map.has(l.ro)) map.set(l.ro, l);
+      });
+      return Array.from(map.values());
+    };
+
+    const primaryUnique = this.shuffleArray(dedupe(primaryPool));
+    const primaryRoSet = new Set(primaryUnique.map(l => l.ro));
+    const secondaryUnique = this.shuffleArray(
+      dedupe(secondaryPool).filter(l => !primaryRoSet.has(l.ro))
+    );
 
     // Konfigurasi jumlah pasangan:
     // Tahap 1: 3 pasang (6 kotak dalam format 3x2 grid)
-    // Tahap 2 ke atas: 4 pasang (8 kotak dalam format 4x2 grid)
-    const targetPairs = (this.currentStageId === 1) ? 3 : 4;
+    // Tahap 2 ke atas / Placement: 4 pasang (8 kotak dalam format 4x2 grid)
+    const targetPairs = (this.currentStageId === 1 && !this.isPlacementMode) ? 3 : 4;
 
     const selectedLetters = [];
-    // Prioritaskan huruf-huruf unik terlebih dahulu
-    for (let i = 0; i < Math.min(targetPairs, uniqueLetters.length); i++) {
-      selectedLetters.push(uniqueLetters[i]);
+    const maxFromPrimary = secondaryUnique.length > 0
+      ? Math.max(1, targetPairs - Math.min(2, secondaryUnique.length))
+      : targetPairs;
+
+    for (let i = 0; i < Math.min(maxFromPrimary, primaryUnique.length); i++) {
+      selectedLetters.push(primaryUnique[i]);
     }
-    // Jika jumlah huruf unik masih kurang dari target (misal Hal 1 baru ada 2 vokal: a dan i),
-    // tambahkan huruf dari pool yang ada sampai mencapai targetPairs (3 pasang = 6 kartu)
-    while (selectedLetters.length < targetPairs && uniqueLetters.length > 0) {
-      const extra = uniqueLetters[Math.floor(Math.random() * uniqueLetters.length)];
-      selectedLetters.push(extra);
+    for (let i = 0; i < secondaryUnique.length && selectedLetters.length < targetPairs; i++) {
+      selectedLetters.push(secondaryUnique[i]);
+    }
+    for (let i = maxFromPrimary; i < primaryUnique.length && selectedLetters.length < targetPairs; i++) {
+      selectedLetters.push(primaryUnique[i]);
+    }
+    const combinedUnique = [...primaryUnique, ...secondaryUnique];
+    while (selectedLetters.length < targetPairs && combinedUnique.length > 0) {
+      selectedLetters.push(combinedUnique[Math.floor(Math.random() * combinedUnique.length)]);
     }
 
     const cards = [];
@@ -1135,7 +1490,8 @@ const KanaApp = {
         ro: letter.ro,
         glyph: letter.h,
         type: 'hira',
-        matched: false
+        matched: false,
+        missed: false
       });
       // Kartu Katakana
       cards.push({
@@ -1143,7 +1499,8 @@ const KanaApp = {
         ro: letter.ro,
         glyph: letter.k,
         type: 'kata',
-        matched: false
+        matched: false,
+        missed: false
       });
     });
 
@@ -1152,10 +1509,11 @@ const KanaApp = {
 
     return {
       modelType: 3,
-      instruction: `PASANGKAN ${totalPairs} PASANG KEMBAR (${totalCards} KARTU):`,
+      instruction: `COCOKKAN ${totalPairs} PASANG:`,
       cards: this.shuffleArray(cards),
       totalPairs: totalPairs,
-      matchedPairsCount: 0
+      matchedPairsCount: 0,
+      hadMistake: false
     };
   },
 
@@ -1167,7 +1525,7 @@ const KanaApp = {
 
     return {
       modelType: 4,
-      instruction: 'MASUKKAN HURUF INI KE KERANJANG YANG TEPAT:',
+      instruction: 'TERMASUK AKSARA APA?',
       glyph: glyph,
       isHira: isHira,
       correctBasket: isHira ? 'hira' : 'kata'
@@ -1179,17 +1537,45 @@ const KanaApp = {
     const target = primaryPool[Math.floor(Math.random() * primaryPool.length)];
     const isHira = Math.random() >= 0.5;
     const glyph = isHira ? target.h : target.k;
+    const canBeDistinctScript = target.h !== target.k;
+    const wantMixed = canBeDistinctScript && (Math.random() < 0.5);
 
-    // 3 pengecoh
-    const distractorList = secondaryPool.filter(l => l.ro !== target.ro);
-    this.shuffleArray(distractorList);
-    const distractors = distractorList.slice(0, 3).map(l => (isHira ? l.h : l.k));
+    const poolSource = (secondaryPool && secondaryPool.length > 0) ? secondaryPool : primaryPool;
+    const distractorList = this.shuffleArray(poolSource.filter(l => l.ro !== target.ro));
 
-    const options = this.shuffleArray([glyph, ...distractors]);
+    const optionsSet = new Set([glyph]);
+    if (wantMixed) {
+      const oppGlyph = isHira ? target.k : target.h;
+      if (oppGlyph !== glyph) optionsSet.add(oppGlyph);
+    }
+
+    for (let i = 0; i < distractorList.length && optionsSet.size < 4; i++) {
+      const l = distractorList[i];
+      const useHiraOpt = wantMixed ? (optionsSet.size % 2 === 1 ? !isHira : isHira) : isHira;
+      const cand = useHiraOpt ? l.h : l.k;
+      if (cand !== glyph) optionsSet.add(cand);
+    }
+
+    const fallbackLetters = [
+      { h: 'あ', k: 'ア', ro: 'a' }, { h: 'い', k: 'イ', ro: 'i' }, { h: 'う', k: 'ウ', ro: 'u' },
+      { h: 'え', k: 'エ', ro: 'e' }, { h: 'お', k: 'オ', ro: 'o' }
+    ];
+    for (let i = 0; i < fallbackLetters.length && optionsSet.size < 4; i++) {
+      const fl = fallbackLetters[i];
+      if (fl.ro === target.ro) continue;
+      const useHiraOpt = wantMixed ? (optionsSet.size % 2 === 1 ? !isHira : isHira) : isHira;
+      const cand = useHiraOpt ? fl.h : fl.k;
+      if (cand !== glyph) optionsSet.add(cand);
+    }
+
+    const options = this.shuffleArray(Array.from(optionsSet).slice(0, 4));
+    const showScriptDirective = canBeDistinctScript && this.hasMixedKanaScript(options);
 
     return {
       modelType: 5,
-      instruction: 'DENGARKAN SUARA & PILIH HURUF KANA YANG COCOK:',
+      instruction: 'PILIH HURUFNYA:',
+      isHira: isHira,
+      showScriptDirective: showScriptDirective,
       audioText: target.h,
       glyph: glyph,
       options: options,
@@ -1197,57 +1583,246 @@ const KanaApp = {
     };
   },
 
-  /** MODEL 6: Susun Balok Kata (Word Scramble) */
-  generateQ6_WordScramble: function (stageId) {
-    const wordsList = (typeof KANA_STAGE_WORDS !== 'undefined' && KANA_STAGE_WORDS[stageId]) 
-      ? KANA_STAGE_WORDS[stageId] 
+  getUnlockedWordCharsSet: function (stageId, maxPageId) {
+    const set = new Set();
+    if (typeof KANA_STAGES === 'undefined' || !Array.isArray(KANA_STAGES)) return set;
+    for (const s of KANA_STAGES) {
+      if (s.stageId < stageId) {
+        (s.allLetters || []).forEach(l => { set.add(l.h); set.add(l.k); });
+        (s.pages || []).forEach(p => (p.letters || []).forEach(l => { set.add(l.h); set.add(l.k); }));
+      } else if (s.stageId === stageId) {
+        for (const p of (s.pages || [])) {
+          (p.letters || []).forEach(l => { set.add(l.h); set.add(l.k); });
+          if (maxPageId && p.pageId >= maxPageId) break;
+        }
+      }
+    }
+    return set;
+  },
+
+  pickStageWord: function (stageId, opts) {
+    const allWords = (typeof KANA_STAGE_WORDS !== 'undefined' && KANA_STAGE_WORDS[stageId])
+      ? KANA_STAGE_WORDS[stageId]
       : (typeof KANA_STAGE_WORDS !== 'undefined' ? KANA_STAGE_WORDS[1] : []);
 
-    const word = wordsList[Math.floor(Math.random() * wordsList.length)] || {
-      ro: "ai", h: "あい", k: "アイ", meaning: "Cinta", chars: ["あ", "い"]
+    const maxPageId = opts && opts.maxPageId ? opts.maxPageId : null;
+    const usedWords = opts && opts.usedWords ? opts.usedWords : null;
+
+    let eligible = allWords.filter(w => {
+      if (!w || !w.ro) return false;
+      if (maxPageId && w.minPage && w.minPage > maxPageId) return false;
+      return true;
+    });
+
+    // Untuk Tahap 1-9 (46 huruf dasar), pastikan tidak membocorkan huruf halaman berikutnya
+    if (maxPageId && stageId <= 9) {
+      const unlockedChars = this.getUnlockedWordCharsSet(stageId, maxPageId);
+      const strictEligible = eligible.filter(w => {
+        const unitChars = (w.chars && w.chars.length > 0) ? w.chars : w.h.split('');
+        return unitChars.every(ch => unlockedChars.has(ch));
+      });
+      if (strictEligible.length > 0) eligible = strictEligible;
+    }
+
+    if (eligible.length === 0) eligible = allWords;
+
+    let candidates = eligible;
+    if (usedWords && usedWords.size > 0) {
+      const unused = eligible.filter(w => !usedWords.has(w.ro));
+      if (unused.length > 0) {
+        candidates = unused;
+      } else {
+        eligible.forEach(w => {
+          if (w.ro !== this.lastPickedWordRo) usedWords.delete(w.ro);
+        });
+        const afterReset = eligible.filter(w => !usedWords.has(w.ro));
+        if (afterReset.length > 0) candidates = afterReset;
+      }
+    }
+
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)] || {
+      ro: "ai", h: "あい", k: "アイ", meaning: "Cinta / Kasih", chars: ["あ", "い"]
     };
 
-    const isHira = Math.random() >= 0.5;
-    const targetKana = isHira ? word.h : word.k;
-    const chars = targetKana.split('');
-    const scrambled = this.shuffleArray([...chars]);
+    if (usedWords) usedWords.add(chosen.ro);
+    this.lastPickedWordRo = chosen.ro;
+    return chosen;
+  },
+
+  /** Memecah kata Kana menjadi unit mora/suku kata utuh (menjaga bunyi rangkap ゃ/ゅ/ょ tetap menyatu). */
+  splitKanaUnits: function (str) {
+    const s = String(str || '');
+    const tokens = s.match(/[^\u3083\u3085\u3087\u30E3\u30E5\u30E7\u3041\u3043\u3045\u3047\u3049\u30A1\u30A3\u30A5\u30A7\u30A9][\u3083\u3085\u3087\u30E3\u30E5\u30E7\u3041\u3043\u3045\u3047\u3049\u30A1\u30A3\u30A5\u30A7\u30A9]?/g);
+    return (tokens && tokens.length > 0) ? tokens : s.split('');
+  },
+
+  /** Membangun daftar huruf yang sudah dipelajari hingga tahap/halaman saat ini untuk pengecoh soal kata. */
+  buildLearnedDistractorPool: function (stageId, maxPageId, extraPool) {
+    const pool = [];
+    const seen = new Set();
+    const pushItem = (l) => {
+      if (!l || (!l.h && !l.k)) return;
+      const key = `${l.h}|${l.k}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        pool.push(l);
+      }
+    };
+
+    (extraPool || []).forEach(pushItem);
+
+    if (typeof KANA_STAGES !== 'undefined' && Array.isArray(KANA_STAGES)) {
+      for (const s of KANA_STAGES) {
+        if (s.stageId < stageId) {
+          (s.allLetters || []).forEach(pushItem);
+          (s.pages || []).forEach(p => (p.letters || []).forEach(pushItem));
+        } else if (s.stageId === stageId) {
+          if (maxPageId) {
+            for (const p of (s.pages || [])) {
+              (p.letters || []).forEach(pushItem);
+              if (p.pageId >= maxPageId) break;
+            }
+          } else {
+            (s.allLetters || []).forEach(pushItem);
+            (s.pages || []).forEach(p => (p.letters || []).forEach(pushItem));
+          }
+        }
+      }
+    }
+
+    return pool;
+  },
+
+  /** Menyiapkan urutan seimbang Hiragana (true) dan Katakana (false) untuk soal Susun Kata dalam satu sesi. */
+  buildBalancedScrambleScripts: function (count) {
+    if (count <= 0) return [];
+    const startHira = this.lastScrambleIsHira === null ? (Math.random() >= 0.5) : !this.lastScrambleIsHira;
+    const flags = [];
+    for (let i = 0; i < count; i++) {
+      flags.push(i % 2 === 0 ? startHira : !startHira);
+    }
+    return this.shuffleArray(flags);
+  },
+
+  /** MODEL 6: Susun Balok Kata (Word Scramble) */
+  generateQ6_WordScramble: function (stageId, opts) {
+    const word = this.pickStageWord(stageId, opts);
+
+    let isHira = (opts && typeof opts.isHira === 'boolean')
+      ? opts.isHira
+      : (this.lastScrambleIsHira === null ? Math.random() >= 0.5 : !this.lastScrambleIsHira);
+    let targetKana = isHira ? word.h : word.k;
+
+    // Jika kata memang eksklusif Katakana/Hiragana (mis. kata serapan コーヒー, シャツ), kunci aksaranya agar pengecoh konsisten
+    if (this.hasKatakanaChar(targetKana) && !this.hasHiraganaChar(targetKana)) {
+      isHira = false;
+    } else if (this.hasHiraganaChar(targetKana) && !this.hasKatakanaChar(targetKana)) {
+      isHira = true;
+    }
+    this.lastScrambleIsHira = isHira;
+
+    const chars = (word.chars && word.chars.join('') === targetKana)
+      ? [...word.chars]
+      : this.splitKanaUnits(targetKana);
+
+    // Minimal 5 balok pilihan di bawah (sekaligus menjamin selalu ada >= 1 huruf pengecoh)
+    const minTotalTiles = Math.max(5, chars.length + 1);
+    const neededDistractors = Math.max(1, minTotalTiles - chars.length);
+
+    const maxPageId = opts && opts.maxPageId ? opts.maxPageId : null;
+    const extraPool = opts && Array.isArray(opts.distractorPool) ? opts.distractorPool : [];
+    const learnedPool = this.shuffleArray(this.buildLearnedDistractorPool(stageId, maxPageId, extraPool));
+
+    const fallbackPool = this.shuffleArray([
+      { h: 'あ', k: 'ア' }, { h: 'い', k: 'イ' }, { h: 'う', k: 'ウ' },
+      { h: 'え', k: 'エ' }, { h: 'お', k: 'オ' }, { h: 'か', k: 'カ' },
+      { h: 'き', k: 'キ' }, { h: 'く', k: 'ク' }, { h: 'け', k: 'ケ' },
+      { h: 'こ', k: 'コ' }
+    ]);
+
+    const targetCharSet = new Set(chars);
+    const distractorSet = new Set();
+    const matchesScript = (ch) => {
+      if (!ch || ch === 'っ' || ch === 'ッ' || ch === 'ー') return false;
+      return isHira
+        ? (this.hasHiraganaChar(ch) && !this.hasKatakanaChar(ch))
+        : (this.hasKatakanaChar(ch) && !this.hasHiraganaChar(ch));
+    };
+
+    const fillDistractors = (sourcePool, allowTargetReuse) => {
+      for (let i = 0; i < sourcePool.length && distractorSet.size < neededDistractors; i++) {
+        const item = sourcePool[i];
+        const cand = isHira ? item.h : item.k;
+        if (!matchesScript(cand)) continue;
+        if (!allowTargetReuse && targetCharSet.has(cand)) continue;
+        if (!distractorSet.has(cand)) {
+          distractorSet.add(cand);
+        }
+      }
+    };
+
+    fillDistractors(learnedPool, false);
+    fillDistractors(fallbackPool, false);
+    if (distractorSet.size < neededDistractors) {
+      fillDistractors(learnedPool, true);
+      fillDistractors(fallbackPool, true);
+    }
+
+    const combinedTiles = [...chars, ...Array.from(distractorSet).slice(0, neededDistractors)];
+    let scrambled = this.shuffleArray(combinedTiles);
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const startsWithAnswer = scrambled.slice(0, chars.length).join('') === targetKana;
+      if (!startsWithAnswer) break;
+      scrambled = this.shuffleArray(combinedTiles);
+    }
 
     return {
       modelType: 6,
-      instruction: 'KETUK BALOK UNTUK MENYUSUN KATA:',
+      instruction: 'SUSUN HURUFNYA:',
+      isHira: isHira,
       wordRo: word.ro,
       meaning: word.meaning,
       targetKana: targetKana,
       targetChars: chars,
       scrambledTiles: scrambled.map((c, i) => ({ id: i, char: c, used: false })),
-      slots: new Array(chars.length).fill(null)
+      slots: new Array(chars.length).fill(null),
+      locked: false
     };
   },
 
   /** MODEL 7: Lengkapi Huruf yang Hilang (Fill in the Blank) */
-  generateQ7_FillBlank: function (stageId, secondaryPool) {
-    const wordsList = (typeof KANA_STAGE_WORDS !== 'undefined' && KANA_STAGE_WORDS[stageId]) 
-      ? KANA_STAGE_WORDS[stageId] 
-      : (typeof KANA_STAGE_WORDS !== 'undefined' ? KANA_STAGE_WORDS[1] : []);
+  generateQ7_FillBlank: function (stageId, secondaryPool, opts) {
+    const word = this.pickStageWord(stageId, opts);
 
-    const word = wordsList[Math.floor(Math.random() * wordsList.length)] || {
-      ro: "ie", h: "いえ", k: "イエ", meaning: "Rumah", chars: ["い", "え"]
-    };
-
-    const chars = word.h.split('');
+    const chars = (word.chars && word.chars.length > 0) ? [...word.chars] : word.h.split('');
     const blankIdx = Math.floor(Math.random() * chars.length);
     const correctChar = chars[blankIdx];
 
-    const distractors = secondaryPool
-      .filter(l => l.h !== correctChar)
-      .slice(0, 3)
-      .map(l => l.h);
+    const isWordKata = this.hasKatakanaChar(chars.join('')) && !this.hasHiraganaChar(chars.join(''));
+    const pool = this.shuffleArray((secondaryPool && secondaryPool.length > 0) ? secondaryPool : []);
 
-    const options = this.shuffleArray([correctChar, ...distractors]);
+    const optionsSet = new Set([correctChar]);
+    for (let i = 0; i < pool.length && optionsSet.size < 4; i++) {
+      const cand = isWordKata ? pool[i].k : pool[i].h;
+      if (cand && cand !== correctChar) {
+        optionsSet.add(cand);
+      }
+    }
+
+    const fallbackLetters = [
+      { h: 'あ', k: 'ア' }, { h: 'い', k: 'イ' }, { h: 'う', k: 'ウ' },
+      { h: 'え', k: 'エ' }, { h: 'お', k: 'オ' }
+    ];
+    for (let i = 0; i < fallbackLetters.length && optionsSet.size < 4; i++) {
+      const cand = isWordKata ? fallbackLetters[i].k : fallbackLetters[i].h;
+      if (cand !== correctChar) optionsSet.add(cand);
+    }
+
+    const options = this.shuffleArray(Array.from(optionsSet).slice(0, 4));
 
     return {
       modelType: 7,
-      instruction: 'PILIH HURUF UNTUK MELENGKAPI KATA:',
+      instruction: 'ISI YANG KOSONG:',
       chars: chars,
       blankIdx: blankIdx,
       meaning: word.meaning,
@@ -1260,8 +1835,7 @@ const KanaApp = {
   /** MODEL 8: Time Attack (Ketuk Kilat Berwaktu) */
   generateQ8_TimeAttack: function (primaryPool, secondaryPool) {
     const targetLetter = primaryPool[Math.floor(Math.random() * primaryPool.length)];
-    const distractorLetters = secondaryPool.filter(l => l.ro !== targetLetter.ro);
-    this.shuffleArray(distractorLetters);
+    const distractorLetters = this.shuffleArray(secondaryPool.filter(l => l.ro !== targetLetter.ro));
 
     // 3 kartu target (kombinasi Hiragana dan Katakana)
     const targetCards = [
@@ -1281,7 +1855,7 @@ const KanaApp = {
 
     return {
       modelType: 8,
-      instruction: 'TIME ATTACK! KETUK SEMUA KARTU DENGAN BUNYI TARGET:',
+      instruction: '',
       targetRo: targetLetter.ro,
       targetHira: targetLetter.h,
       targetKata: targetLetter.k,
@@ -1289,6 +1863,182 @@ const KanaApp = {
       totalTargets: 3,
       poppedTargetsCount: 0
     };
+  },
+
+  // -------------------------------------------------------------------------
+  // PLACEMENT TEST ENGINE (UJIAN LOMPAT LEVEL GERBANG N5 - 30 SOAL)
+  // -------------------------------------------------------------------------
+  setupPlacementModeUI: function () {
+    const stageBadge = document.getElementById('nav-stage-badge');
+    if (stageBadge) {
+      stageBadge.textContent = 'PLACEMENT';
+      stageBadge.className = 'nav-stage-badge placement-badge';
+    }
+    const titleMain = document.querySelector('.nav-title-text') || document.querySelector('.nav-title-main span:first-child');
+    if (titleMain) {
+      titleMain.textContent = 'Ujian Lompat Gerbang N5';
+    }
+    const progText = document.getElementById('nav-progress-text');
+    if (progText) {
+      progText.textContent = 'Tes 30 Soal';
+    }
+    const pageNav = document.querySelector('.page-nav-bar');
+    if (pageNav) pageNav.style.display = 'none';
+    const headerGrid = document.getElementById('iqra-header-grid');
+    if (headerGrid) headerGrid.style.display = 'none';
+    const sheetCard = document.querySelector('.iqra-sheet-card');
+    if (sheetCard) sheetCard.style.display = 'none';
+
+    const homeBtn = document.querySelector('.btn-nav-icon');
+    if (homeBtn) {
+      homeBtn.href = '../../index.html?portal=1';
+      homeBtn.title = 'Kembali ke Gerbang Utama';
+    }
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+  },
+
+  getAllMasterLetters: function () {
+    const letters = [];
+    if (typeof KANA_STAGES !== 'undefined') {
+      KANA_STAGES.forEach(s => {
+        if (s.allLetters) {
+          s.allLetters.forEach(l => {
+            if (!letters.some(existing => existing.h === l.h && existing.k === l.k)) {
+              letters.push(l);
+            }
+          });
+        }
+      });
+    }
+    return letters.length > 0 ? letters : (this.getCurrentStage().allLetters || []);
+  },
+
+  getAllMasterWords: function () {
+    const words = [];
+    if (typeof KANA_STAGE_WORDS !== 'undefined') {
+      Object.values(KANA_STAGE_WORDS).forEach(list => {
+        if (Array.isArray(list)) {
+          list.forEach(w => words.push(w));
+        }
+      });
+    }
+    return words.length > 0 ? words : (KANA_STAGE_WORDS[1] || []);
+  },
+
+  renderPlacementIntro: function () {
+    const container = document.getElementById('exam-section-card');
+    if (!container) return;
+
+    this.examActive = false;
+    container.innerHTML = `
+      <div class="exam-intro-content placement-intro">
+        <div class="exam-badge-icon" style="font-size:38px;">⚡⛩️</div>
+        <h2 class="exam-title-text" style="font-size:20px; color:var(--kata-color);">Ujian Lompat Gerbang N5 (Placement Test)</h2>
+        <div class="placement-target-chip">🎯 Target Kelulusan: ≥ 25 dari 30 Soal Benar</div>
+        <p class="exam-desc-text" style="max-width:540px; margin:0 auto; line-height:1.5;">
+          Ujian penempatan komprehensif ini menguji penguasaan aksara <b>Hiragana & Katakana</b> (Vokal, Konsonan Tulen, Dakuten, Sokuon & Yōon) menggunakan <b>8 model soal interaktif</b>.<br>
+          Bila Anda berhasil lulus, <b>Gerbang Ekspedisi JLPT N5 akan langsung terbuka secara permanen!</b>
+        </p>
+        <div class="placement-specs-grid">
+          <div class="p-spec-pill"><span>⚡</span> 30 Soal</div>
+          <div class="p-spec-pill"><span>⚔️</span> 8 Model Soal Interaktif</div>
+          <div class="p-spec-pill"><span>🏆</span> Aksara Lengkap</div>
+          <div class="p-spec-pill"><span>🔓</span> Buka Gerbang N5</div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-start-exam gold" style="font-size:15px; padding:13px 28px;" onclick="KanaApp.startPlacementExam()">
+            <span>⚔️</span> <span>Mulai Ujian 30 Soal Sekarang</span>
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  startPlacementExam: function () {
+    this.stopAutoPlay();
+    if (this.timeAttackTimer) {
+      window.clearTimeout(this.timeAttackTimer);
+      this.timeAttackTimer = null;
+    }
+
+    this.examActive = true;
+    this.examIsFinal = true;
+    this.examIdx = 0;
+    this.examScore = 0;
+    this.examStreak = 0;
+    this.matchFirstCardIdx = null;
+    this.matchLocked = false;
+
+    this.examRequiredScore = 25; // Target: >= 25 benar dari 30 soal
+    const totalQuestions = 30;
+    this.examActiveModels = [1, 2, 3, 4, 5, 6, 7, 8];
+
+    const masterLetters = this.getAllMasterLetters();
+
+    // Distribusikan ke-8 model secara merata dalam 30 soal
+    const modelSequence = [];
+    for (let i = 0; i < totalQuestions; i++) {
+      modelSequence.push((i % 8) + 1);
+    }
+    // Acak urutan model agar dinamis
+    for (let i = modelSequence.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [modelSequence[i], modelSequence[j]] = [modelSequence[j], modelSequence[i]];
+    }
+
+    this.examQuestions = [];
+    const sessionUsedWords = new Set();
+    const placementScrambleScripts = this.buildBalancedScrambleScripts(
+      modelSequence.filter(m => m === 6).length
+    );
+    let placementScrambleIdx = 0;
+
+    for (let i = 0; i < totalQuestions; i++) {
+      const modelType = modelSequence[i];
+      let q = null;
+      const randomStageId = Math.floor(Math.random() * (KANA_STAGES.length || 12)) + 1;
+
+      switch (modelType) {
+        case 1:
+          q = this.generateQ1_Reflex(masterLetters, masterLetters);
+          break;
+        case 2:
+          q = this.generateQ2_TrueFalse(masterLetters, masterLetters);
+          break;
+        case 3:
+          q = this.generateQ3_MatchPairs(masterLetters, masterLetters);
+          break;
+        case 4:
+          q = this.generateQ4_BasketSort(masterLetters, masterLetters);
+          break;
+        case 5:
+          q = this.generateQ5_AudioKana(masterLetters, masterLetters);
+          break;
+        case 6: {
+          const scrambleIsHira = placementScrambleScripts[placementScrambleIdx++];
+          q = this.generateQ6_WordScramble(randomStageId, {
+            usedWords: sessionUsedWords,
+            distractorPool: masterLetters,
+            isHira: scrambleIsHira
+          });
+          break;
+        }
+        case 7:
+          q = this.generateQ7_FillBlank(randomStageId, masterLetters, { usedWords: sessionUsedWords });
+          break;
+        case 8:
+          q = this.generateQ8_TimeAttack(masterLetters, masterLetters);
+          break;
+        default:
+          q = this.generateQ1_Reflex(masterLetters, masterLetters);
+      }
+
+      this.examQuestions.push(q);
+    }
+
+    this.renderExamQuestion();
   },
 
   // -------------------------------------------------------------------------
@@ -1307,70 +2057,112 @@ const KanaApp = {
     this.examScore = 0;
     this.examStreak = 0;
     this.matchFirstCardIdx = null;
+    this.matchLocked = false;
 
     const config = this.getExamConfig(isFinal);
     this.examRequiredScore = config.requiredScore;
     const totalQuestions = config.totalQuestions;
     this.examActiveModels = config.activeModels;
 
-    const stage = this.getCurrentStage();
-    const page = this.getCurrentPage();
+    const pools = this.getCumulativePools();
+    const activePool = isFinal ? pools.stageAll : pools.pageLetters;
+    const reviewPool = isFinal ? pools.priorStages : pools.allPriorLearned;
+    const combinedPool = [...activePool, ...reviewPool];
 
-    const primaryPool = isFinal ? stage.allLetters : page.letters;
-    const secondaryPool = isFinal ? stage.allLetters : (page.availablePool || page.letters);
+    // Distribusikan ~70% fokus materi aktif & ~30% penguatan dari materi sebelumnya
+    const isReviewSlot = new Array(totalQuestions).fill(false);
+    if (reviewPool.length > 0) {
+      const reviewCount = Math.max(1, Math.floor(totalQuestions * 0.3));
+      for (let r = 0; r < reviewCount; r++) isReviewSlot[r] = true;
+    }
+    const reviewFlags = this.shuffleArray(isReviewSlot);
 
     this.examQuestions = [];
+    const sessionUsedWords = new Set();
 
     // Tentukan model untuk sesi ini:
-    // Pada Tes Penguatan (!isFinal): SATU sesi HANYA menggunakan 1 model secara konsisten (5 soal di Tahap 1-2, 10 soal di Tahap 3+)
-    // Model akan berganti secara dinamis saat berpindah halaman atau mengulang tes
-    let singleSessionModel = null;
+    // - Tahap 1-2 (!isFinal): 1 model tunggal per 5 soal, berganti tiap mengulang/refresh
+    // - Tahap 3+ (!isFinal): 2 model acak (5 soal per model, diacak urutannya) & keduanya selalu berganti tiap mengulang/refresh
+    let sessionModelSequence = null;
     if (!isFinal) {
-      let candidatePool = [...this.examActiveModels];
-      if (this.lastPenguatanModel && candidatePool.length > 1) {
-        const filtered = candidatePool.filter(m => m !== this.lastPenguatanModel);
-        if (filtered.length > 0) candidatePool = filtered;
+      const isEarlyStage = this.currentStageId <= 2;
+      if (isEarlyStage) {
+        const prevEarly = this.loadLastPenguatanModels(true)[0];
+        let candidatePool = [...this.examActiveModels];
+        if (prevEarly && candidatePool.length > 1) {
+          const filtered = candidatePool.filter(m => m !== prevEarly);
+          if (filtered.length > 0) candidatePool = filtered;
+        }
+        const picked = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+        this.saveLastPenguatanModels(true, [picked]);
+        sessionModelSequence = new Array(totalQuestions).fill(picked);
+      } else {
+        const chosenPair = this.examActiveModels.slice(0, 2);
+        this.saveLastPenguatanModels(false, chosenPair);
+        const balanced = [];
+        for (let qIdx = 0; qIdx < totalQuestions; qIdx++) {
+          balanced.push(chosenPair[qIdx % chosenPair.length]);
+        }
+        sessionModelSequence = this.shuffleArray(balanced);
       }
-      singleSessionModel = candidatePool[Math.floor(Math.random() * candidatePool.length)];
-      this.lastPenguatanModel = singleSessionModel;
     }
 
+    const totalQ6Count = !isFinal
+      ? sessionModelSequence.filter(m => m === 6).length
+      : Array.from({ length: totalQuestions }, (_, idx) => this.examActiveModels[idx % this.examActiveModels.length]).filter(m => m === 6).length;
+    const examScrambleScripts = this.buildBalancedScrambleScripts(totalQ6Count);
+    let examScrambleIdx = 0;
+
     for (let i = 0; i < totalQuestions; i++) {
-      // Jika Penguatan: pakai singleSessionModel untuk semua soal dalam sesi ini
-      // Jika Ujian Naik Tahap: distribusikan model bergantian sepanjang ujian
-      const modelType = !isFinal 
-        ? singleSessionModel 
+      // Jika Penguatan: pakai urutan model sesi; Jika Ujian Naik Tahap: distribusikan semua model aktif
+      const modelType = !isFinal
+        ? sessionModelSequence[i]
         : this.examActiveModels[i % this.examActiveModels.length];
+
+      const useReviewFocus = reviewFlags[i] && reviewPool.length > 0;
+      const qPrimary = useReviewFocus ? reviewPool : activePool;
+      const qSecondary = combinedPool.length > 0 ? combinedPool : activePool;
+      const wordStageId = (useReviewFocus && this.currentStageId > 1)
+        ? Math.floor(Math.random() * (this.currentStageId - 1)) + 1
+        : this.currentStageId;
+      const wordOpts = {
+        maxPageId: (!isFinal && wordStageId === this.currentStageId) ? this.currentPageId : null,
+        usedWords: sessionUsedWords
+      };
 
       let q = null;
 
       switch (modelType) {
         case 1:
-          q = this.generateQ1_Reflex(primaryPool, secondaryPool);
+          q = this.generateQ1_Reflex(qPrimary, qSecondary);
           break;
         case 2:
-          q = this.generateQ2_TrueFalse(primaryPool, secondaryPool);
+          q = this.generateQ2_TrueFalse(qPrimary, qSecondary);
           break;
         case 3:
-          q = this.generateQ3_MatchPairs(primaryPool, secondaryPool);
+          q = this.generateQ3_MatchPairs(qPrimary, qSecondary);
           break;
         case 4:
-          q = this.generateQ4_BasketSort(primaryPool, secondaryPool);
+          q = this.generateQ4_BasketSort(qPrimary, qSecondary);
           break;
         case 5:
-          q = this.generateQ5_AudioKana(primaryPool, secondaryPool);
+          q = this.generateQ5_AudioKana(qPrimary, qSecondary);
           break;
         case 6:
-          q = this.generateQ6_WordScramble(this.currentStageId);
+          q = this.generateQ6_WordScramble(wordStageId, {
+            ...wordOpts,
+            distractorPool: qSecondary,
+            isHira: examScrambleScripts[examScrambleIdx++]
+          });
           break;
         case 7:
-          q = this.generateQ7_FillBlank(this.currentStageId, secondaryPool);
+          q = this.generateQ7_FillBlank(wordStageId, qSecondary, wordOpts);
           break;
         case 8:
-          q = this.generateQ8_TimeAttack(primaryPool, secondaryPool);
+          q = this.generateQ8_TimeAttack(qPrimary, qSecondary);
           break;
         default:
-          q = this.generateQ1_Reflex(primaryPool, secondaryPool);
+          q = this.generateQ1_Reflex(qPrimary, qSecondary);
       }
 
       this.examQuestions.push(q);
@@ -1381,15 +2173,15 @@ const KanaApp = {
 
   getModelName: function (modelType) {
     switch (modelType) {
-      case 1: return "Refleks Tebak Cepat";
-      case 2: return "Benar atau Salah (True/False)";
-      case 3: return "Pasang Kembar (Hira ↔ Kata)";
-      case 4: return "Sortir Keranjang (Hira vs Kata)";
-      case 5: return "Tebak Dengar Suara";
-      case 6: return "Susun Balok Kata";
-      case 7: return "Lengkapi Huruf yang Hilang";
+      case 1: return "Refleks Cepat";
+      case 2: return "Benar / Salah";
+      case 3: return "Pasang Kembar";
+      case 4: return "Sortir Aksara";
+      case 5: return "Tebak Suara";
+      case 6: return "Susun Kata";
+      case 7: return "Lengkapi Kata";
       case 8: return "Time Attack!";
-      default: return "Latihan Interaktif";
+      default: return "Latihan";
     }
   },
 
@@ -1458,30 +2250,35 @@ const KanaApp = {
     // HEADER PROGRESS UMUM
     const headerHtml = `
       <div class="exam-active-panel">
-        <div class="exam-progress-bar-wrap">
-          <div class="exam-progress-fill ${isGold ? 'gold' : ''}" style="width: ${progressPercent}%;"></div>
-        </div>
+        <div class="exam-header-group">
+          <div class="exam-progress-bar-wrap">
+            <div class="exam-progress-fill ${isGold ? 'gold' : ''}" style="width: ${progressPercent}%;"></div>
+          </div>
 
-        <div class="exam-meta-bar">
-          <span style="color: ${isGold ? 'var(--kata-color)' : 'var(--hira-color)'};">
-            SOAL ${this.examIdx + 1} DARI ${totalQ}
-          </span>
-          <span class="exam-model-badge">
-            Model: ${this.getModelName(q.modelType)}
-          </span>
+          <div class="exam-meta-bar">
+            <span class="exam-meta-left" style="color: ${isGold ? 'var(--kata-color)' : 'var(--hira-color)'};">
+              SOAL ${this.examIdx + 1} / ${totalQ}
+            </span>
+            <span class="exam-model-badge">
+              ${this.getModelName(q.modelType)}
+            </span>
+            <span class="exam-meta-right" style="color: var(--text-dim); font-size: 11px;">
+              Lulus: ≥ ${this.examRequiredScore}
+            </span>
+          </div>
+
           ${this.examStreak >= 2 ? `
             <span class="exam-streak-pill">
-              🔥 ${this.examStreak} COMBO!
+              🔥 ${this.examStreak} COMBO
             </span>
           ` : ''}
-          <span style="color: var(--text-dim); font-size: 11px;">
-            Target: ≥ ${this.examRequiredScore} Benar
-          </span>
         </div>
 
-        <div style="font-size: 12px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">
-          ${q.instruction}
-        </div>
+        ${q.instruction ? `
+          <div style="font-size: 12px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">
+            ${q.instruction}
+          </div>
+        ` : ''}
     `;
 
     // DISPATCH CONTENT BERDASARKAN MODEL
@@ -1581,12 +2378,13 @@ const KanaApp = {
   // 3. CONTENT MODEL 3: MATCH PAIRS
   renderContentQ3: function (q) {
     this.matchFirstCardIdx = null;
+    this.matchLocked = false;
     const is8Cards = q.cards.length >= 8;
     return `
       <div class="match-pairs-arena">
         <div class="match-pairs-grid ${is8Cards ? 'grid-cols-4' : 'grid-cols-3'}" id="match-pairs-grid">
           ${q.cards.map((card, idx) => `
-            <div class="match-pair-card ${card.matched ? 'matched' : ''}" 
+            <div class="match-pair-card ${card.missed ? 'missed' : (card.matched ? 'matched' : '')}" 
                  id="match-card-${idx}" 
                  onclick="KanaApp.tapMatchCard(${idx})">
               <span class="${card.type === 'hira' ? 'k-char-hira' : 'k-char-kata'}" style="font-size:34px;">
@@ -1601,77 +2399,132 @@ const KanaApp = {
 
   tapMatchCard: function (cardIdx) {
     const q = this.examQuestions[this.examIdx];
-    const card = q.cards[cardIdx];
-    if (card.matched) return;
+    const card = q && q.cards ? q.cards[cardIdx] : null;
+    if (this.matchLocked || !card || card.matched) return;
 
     const el = document.getElementById(`match-card-${cardIdx}`);
 
     if (this.matchFirstCardIdx === null) {
       // Pilih kartu pertama
       this.matchFirstCardIdx = cardIdx;
-      el.classList.add('selected');
+      if (el) el.classList.add('selected');
+      return;
+    }
+
+    if (this.matchFirstCardIdx === cardIdx) {
+      // Batal pilih kartu yang sama jika diklik ulang
+      if (el) el.classList.remove('selected');
+      this.matchFirstCardIdx = null;
+      return;
+    }
+
+    const firstIdx = this.matchFirstCardIdx;
+    const firstCard = q.cards[firstIdx];
+    const firstEl = document.getElementById(`match-card-${firstIdx}`);
+
+    // Jika pemain mengetuk kartu bertipe sama (misal sama-sama Hiragana atau sama-sama Katakana),
+    // ganti kartu terpilih ke kartu baru secara halus tanpa menghukum salah
+    if (firstCard.type === card.type) {
+      if (firstEl) firstEl.classList.remove('selected');
+      this.matchFirstCardIdx = cardIdx;
+      if (el) el.classList.add('selected');
+      return;
+    }
+
+    // Verifikasi pasangan: tipe berlawanan (Hiragana <-> Katakana) dan bunyi romaji sama
+    const isMatch = (firstCard.ro === card.ro) && (firstCard.type !== card.type);
+
+    if (isMatch) {
+      firstCard.matched = true;
+      card.matched = true;
+      if (firstEl) {
+        firstEl.classList.remove('selected');
+        firstEl.classList.add('matched');
+      }
+      if (el) el.classList.add('matched');
+      this.matchFirstCardIdx = null;
+      q.matchedPairsCount++;
+
+      this.playSFX('pop');
+      const rect = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (rect) {
+        this.triggerFXBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, ['#34d399', '#6ee7b7', '#fbbf24', '#ffffff']);
+      }
+
+      if (q.matchedPairsCount >= q.totalPairs) {
+        this.finishMatchPairsBoard(q, el, false);
+      }
     } else {
-      if (this.matchFirstCardIdx === cardIdx) {
-        // Batal pilih kartu yang sama jika diklik ulang
-        el.classList.remove('selected');
-        this.matchFirstCardIdx = null;
-        return;
+      // Salah: sorot kartu pilihan pertama bersama kembaran sejatinya lalu hilangkan keduanya
+      const trueTwinIdx = q.cards.findIndex((c, idx) =>
+        idx !== firstIdx && !c.matched && c.ro === firstCard.ro && c.type !== firstCard.type
+      );
+      const trueTwinCard = trueTwinIdx !== -1 ? q.cards[trueTwinIdx] : null;
+      const trueTwinEl = trueTwinIdx !== -1 ? document.getElementById(`match-card-${trueTwinIdx}`) : null;
+
+      q.hadMistake = true;
+      this.examStreak = 0;
+      const streakPill = typeof document !== 'undefined' && document.querySelector ? document.querySelector('.exam-streak-pill') : null;
+      if (streakPill) streakPill.style.display = 'none';
+
+      firstCard.matched = true;
+      firstCard.missed = true;
+      if (trueTwinCard) {
+        trueTwinCard.matched = true;
+        trueTwinCard.missed = true;
+      }
+      q.matchedPairsCount++;
+      this.matchFirstCardIdx = null;
+      this.matchLocked = true;
+
+      this.playSFX('wrong');
+      const hintMsg = trueTwinCard
+        ? `Pasangan ${firstCard.glyph} ↔ ${trueTwinCard.glyph}`
+        : `Salah pasang (${firstCard.ro})`;
+      this.showPraiseToast(false, trueTwinEl || el, hintMsg);
+
+      if (el) el.classList.add('wrong');
+      if (firstEl) {
+        firstEl.classList.remove('selected');
+        firstEl.classList.add('missed-reveal');
+      }
+      if (trueTwinEl) {
+        trueTwinEl.classList.remove('selected');
+        trueTwinEl.classList.add('missed-reveal');
       }
 
-      const firstCard = q.cards[this.matchFirstCardIdx];
-      const firstEl = document.getElementById(`match-card-${this.matchFirstCardIdx}`);
-
-      // Jika pemain mengetuk kartu bertipe sama (misal sama-sama Hiragana atau sama-sama Katakana),
-      // ganti kartu terpilih ke kartu baru secara halus tanpa menghukum salah
-      if (firstCard.type === card.type) {
-        if (firstEl) firstEl.classList.remove('selected');
-        this.matchFirstCardIdx = cardIdx;
-        el.classList.add('selected');
-        return;
-      }
-
-      // Verifikasi pasangan: tipe berlawanan (Hiragana <-> Katakana) dan bunyi romaji sama
-      const isMatch = (firstCard.ro === card.ro) && (firstCard.type !== card.type);
-
-      if (isMatch) {
-        // Cocok!
-        firstCard.matched = true;
-        card.matched = true;
+      window.setTimeout(() => {
+        if (el) el.classList.remove('wrong', 'selected');
         if (firstEl) {
-          firstEl.classList.remove('selected');
-          firstEl.classList.add('matched');
+          firstEl.classList.remove('missed-reveal');
+          firstEl.classList.add('missed');
         }
-        el.classList.add('matched');
-        this.matchFirstCardIdx = null;
-        q.matchedPairsCount++;
-
-        // Audio & Particle FX
-        this.playSFX('pop');
-        const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-        if (rect) {
-          this.triggerFXBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, ['#34d399', '#6ee7b7', '#fbbf24', '#ffffff']);
+        if (trueTwinEl) {
+          trueTwinEl.classList.remove('missed-reveal');
+          trueTwinEl.classList.add('missed');
         }
+        this.matchLocked = false;
 
-        // Jika semua pasangan telah cocok -> Lanjut ke soal berikutnya
         if (q.matchedPairsCount >= q.totalPairs) {
-          this.examScore++;
-          this.examStreak++;
-          this.playSFX('correct', this.examStreak);
-          this.showPraiseToast(true, el);
-          window.setTimeout(() => this.advanceToNextQuestion(), 650);
+          this.finishMatchPairsBoard(q, trueTwinEl || el, true);
         }
-      } else {
-        // Salah
-        this.playSFX('wrong');
-        el.classList.add('wrong');
-        if (firstEl) firstEl.classList.add('wrong');
-        window.setTimeout(() => {
-          el.classList.remove('wrong', 'selected');
-          if (firstEl) firstEl.classList.remove('wrong', 'selected');
-          this.matchFirstCardIdx = null;
-        }, 400);
+      }, 650);
+    }
+  },
+
+  finishMatchPairsBoard: function (q, targetEl, endedByMiss) {
+    if (!q.hadMistake) {
+      this.examScore++;
+      this.examStreak++;
+      this.playSFX('correct', this.examStreak);
+      this.showPraiseToast(true, targetEl);
+    } else {
+      this.examStreak = 0;
+      if (!endedByMiss) {
+        this.showPraiseToast(false, targetEl, 'Selesai (tercatat salah 1+ pasang) 📝');
       }
     }
+    window.setTimeout(() => this.advanceToNextQuestion(), endedByMiss ? 450 : 650);
   },
 
   // 4. CONTENT MODEL 4: SORTIR KERANJANG
@@ -1685,11 +2538,11 @@ const KanaApp = {
         <div class="baskets-row" id="baskets-row">
           <button type="button" class="basket-btn hira-basket" onclick="KanaApp.submitAnswerQ4('hira', this)">
             <span style="font-size:24px;">🔵</span>
-            <span>Keranjang HIRAGANA</span>
+            <span>HIRAGANA</span>
           </button>
           <button type="button" class="basket-btn kata-basket" onclick="KanaApp.submitAnswerQ4('kata', this)">
             <span style="font-size:24px;">🟡</span>
-            <span>Keranjang KATAKANA</span>
+            <span>KATAKANA</span>
           </button>
         </div>
       </div>
@@ -1707,8 +2560,9 @@ const KanaApp = {
     return `
       <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
         <button type="button" class="audio-play-prompt-btn" onclick="KanaApp.speakSingle('${q.audioText}')">
-          <span>🔊</span> <span>Putar Ulang Suara</span>
+          <span>🔊</span> <span>Putar Ulang</span>
         </button>
+        ${q.showScriptDirective ? this.buildScriptBadgeHtml(q.isHira) : ''}
       </div>
 
       <div class="exam-options-grid" id="exam-options-grid">
@@ -1737,9 +2591,12 @@ const KanaApp = {
   // 6. CONTENT MODEL 6: SUSUN BALOK KATA
   renderContentQ6: function (q) {
     return `
-      <div class="scramble-arena">
+      <div class="scramble-arena ${q.isHira ? 'is-hira' : 'is-kata'}">
         <div class="scramble-word-hint">
-          Kata: "<b>${q.wordRo.toUpperCase()}</b>" (${q.meaning})
+          <span>"<b>${q.wordRo.toUpperCase()}</b>" • ${q.meaning}</span>
+          <span class="script-badge ${q.isHira ? 'hira-badge' : 'kata-badge'}">
+            ${q.isHira ? '🔵 HIRAGANA' : '🟡 KATAKANA'}
+          </span>
         </div>
 
         <div class="scramble-slots-row" id="scramble-slots-row">
@@ -1749,8 +2606,6 @@ const KanaApp = {
             </div>
           `).join('')}
         </div>
-
-        <div style="font-size:11px; color:var(--text-dim);">Ketuk balok di bawah untuk menyusun:</div>
 
         <div class="scramble-tiles-row" id="scramble-tiles-row">
           ${q.scrambledTiles.map((tile, idx) => `
@@ -1767,6 +2622,7 @@ const KanaApp = {
 
   tapScrambleTile: function (tileId) {
     const q = this.examQuestions[this.examIdx];
+    if (!q || q.locked) return;
     const tile = q.scrambledTiles.find(t => t.id === tileId);
     if (!tile || tile.used) return;
 
@@ -1781,6 +2637,7 @@ const KanaApp = {
 
     // Jika seluruh slot telah terisi -> Cek jawaban
     if (q.slots.every(s => s !== null)) {
+      q.locked = true;
       const spelled = q.slots.map(s => s.char).join('');
       const isCorrect = spelled === q.targetKana;
 
@@ -1805,6 +2662,7 @@ const KanaApp = {
           // Reset balok
           q.slots = new Array(q.targetChars.length).fill(null);
           q.scrambledTiles.forEach(t => t.used = false);
+          q.locked = false;
           this.updateScrambleUI();
         }, 600);
       }
@@ -1813,6 +2671,7 @@ const KanaApp = {
 
   tapScrambleSlot: function (slotIdx) {
     const q = this.examQuestions[this.examIdx];
+    if (!q || q.locked) return;
     const item = q.slots[slotIdx];
     if (!item) return;
 
@@ -1854,11 +2713,11 @@ const KanaApp = {
         <div class="fill-word-display">
           ${q.chars.map((c, i) => i === q.blankIdx 
             ? `<span class="fill-blank-box">❓</span>` 
-            : `<span class="k-char-hira">${c}</span>`
+            : `<span class="${this.hasKatakanaChar(c) ? 'k-char-kata' : 'k-char-hira'}">${c}</span>`
           ).join('')}
         </div>
         <div style="font-size:13px; font-weight:800; color:var(--text-sub);">
-          Kata: "<b>${q.wordRo.toUpperCase()}</b>" (${q.meaning})
+          "<b>${q.wordRo.toUpperCase()}</b>" • ${q.meaning}
         </div>
       </div>
 
@@ -1893,8 +2752,8 @@ const KanaApp = {
           <div class="time-attack-timer-fill" id="ta-timer-fill" style="width: 100%;"></div>
         </div>
 
-        <div style="font-size:13px; font-weight:900; color:var(--kata-color);">
-          ⚡ Ketuk SEMUA huruf <b>"${q.targetRo.toUpperCase()}"</b> (${q.targetHira} / ${q.targetKata})! Target: 3 kartu
+        <div style="font-size:14px; font-weight:900; color:var(--kata-color);">
+          ⚡ KETUK 3 HURUF: <b>"${q.targetRo.toUpperCase()}"</b>
         </div>
 
         <div class="time-attack-grid" id="time-attack-grid">
@@ -2034,6 +2893,65 @@ const KanaApp = {
     const stars = isPerfect ? '⭐⭐⭐' : (passed ? '⭐⭐' : '⭐');
     const rankTitle = isPerfect ? 'Sempurna! (100% Akurat)' : (passed ? 'Lolos Kriteria Kelancaran' : 'Belum Mencapai Target');
 
+    // JALUR 1: HASIL UJIAN LOMPAT LEVEL (PLACEMENT TEST)
+    if (this.isPlacementMode) {
+      if (passed) {
+        try {
+          localStorage.setItem('yk_n5_unlocked', 'true');
+        } catch(e) {}
+        this.playSFX('win');
+        this.triggerConfetti(4500);
+
+        container.innerHTML = `
+          <div class="exam-result-panel placement-result-panel">
+            <div class="result-stars-row" style="font-size:36px;">⭐⭐⭐</div>
+            <div class="result-badge-text" style="color:var(--kata-color); font-size:22px;">🎉 UJIAN LOMPAT LEVEL LULUS! 🎉</div>
+            <div class="result-score-val" style="font-size:38px; color:var(--success);">${this.examScore} / ${totalQ} Benar</div>
+            <div class="placement-unlock-banner">
+              <span class="unlock-icon">🔓</span>
+              <span class="unlock-text">GERBANG EKSPEDISI JLPT N5 RESMI TERBUKA!</span>
+            </div>
+            <p class="exam-desc-text" style="max-width:520px; margin:0 auto; line-height:1.5;">
+              Luar biasa! Anda telah membuktikan penguasaan komprehensif aksara Hiragana & Katakana. Pintu gerbang kurikulum N5 kini terbuka penuh untuk Anda masuki!
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+              <a href="../../index.html" class="btn-next-page-gate" style="text-decoration:none; padding:14px 24px; font-size:15px; font-weight:900;">
+                ⛩️ Masuk ke Ekspedisi N5 Sekarang ›
+              </a>
+              <button type="button" class="btn-start-exam" style="padding:12px 20px;" onclick="window.location.href='index.html'">
+                📖 Buka Latihan Reguler Kana
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        this.playSFX('wrong');
+        container.innerHTML = `
+          <div class="exam-result-panel placement-result-panel">
+            <div class="result-badge-text" style="color:var(--danger); font-size:20px;">Belum Memenuhi Syarat Kelulusan</div>
+            <div class="result-score-val" style="color:var(--text-sub); font-size:34px;">${this.examScore} / ${totalQ} Benar</div>
+            <div style="font-size:12px; color:var(--kata-color); font-weight:800; margin-bottom:8px;">(Syarat Kelulusan: Minimal 25 Benar)</div>
+            <p class="exam-desc-text" style="max-width:520px; margin:0 auto; line-height:1.5;">
+              Jangan berkecil hati! Mulai dari awal lewat ${this.getTotalPagesCount()} halaman latihan fonetik berjenjang adalah langkah terbaik untuk membangun refleks membaca spontan tanpa mengeja.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+              <button type="button" class="btn-next-page-gate" onclick="window.location.href='index.html'" style="padding:13px 22px; font-weight:800;">
+                📖 Mulai Belajar Fondasi Kana (Rekomendasi)
+              </button>
+              <button type="button" class="btn-start-exam gold" onclick="KanaApp.startPlacementExam()" style="padding:12px 18px;">
+                🔄 Coba Ulang Ujian 30 Soal
+              </button>
+              <a href="../../index.html?portal=1" class="btn-start-exam" style="text-decoration:none; padding:12px 16px;">
+                🏠 Kembali ke Gerbang Utama
+              </a>
+            </div>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    // JALUR 2: HASIL UJIAN REGULER TAHAP
     if (passed) {
       this.playSFX('win');
       this.triggerConfetti(this.examIsFinal ? 3200 : 2000);
@@ -2042,6 +2960,12 @@ const KanaApp = {
         const nextStage = KANA_STAGES.find(s => s.stageId === this.currentStageId + 1);
         if (nextStage) {
           this.unlockPage(nextStage.stageId, 1);
+        } else {
+          // Tamat seluruh kurikulum Kana -> Buka N5!
+          try {
+            localStorage.setItem('yk_n5_unlocked', 'true');
+            localStorage.setItem('YOMIKATA_KANA_DONE', 'true');
+          } catch(e) {}
         }
 
         container.innerHTML = `
@@ -2052,14 +2976,24 @@ const KanaApp = {
             <div style="font-size:12.5px; color:var(--success); font-weight:800;">${rankTitle}</div>
             <p class="exam-desc-text">
               Luar biasa! Seluruh tantangan pada <b>${stage.stageName}</b> telah Anda tuntaskan dengan lancar!
-              ${nextStage ? `Tahap berikutnya (${nextStage.stageShort}) sekarang telah terbuka.` : 'Selamat! Anda telah menuntaskan seluruh silabus Kana!'}
+              ${nextStage ? `Tahap berikutnya (${nextStage.stageShort}) sekarang telah terbuka.` : 'Selamat! Anda telah menuntaskan seluruh silabus Kana! Gerbang Ekspedisi JLPT N5 kini telah TERBUKA PERMANEN!'}
             </p>
+            ${!nextStage ? `
+              <div class="placement-unlock-banner">
+                <span class="unlock-icon">🔓</span>
+                <span class="unlock-text">GERBANG EKSPEDISI JLPT N5 RESMI TERBUKA!</span>
+              </div>
+            ` : ''}
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
               ${nextStage ? `
                 <button type="button" class="btn-next-page-gate" onclick="KanaApp.goToStagePage(${nextStage.stageId}, 1)">
                   🚀 Masuk ke ${nextStage.stageShort} ›
                 </button>
-              ` : ''}
+              ` : `
+                <a href="../../index.html" class="btn-next-page-gate" style="text-decoration:none; padding:12px 22px; font-weight:900;">
+                  ⛩️ Masuki Ekspedisi N5 Sekarang ›
+                </a>
+              `}
               <button type="button" class="btn-start-exam gold" onclick="KanaApp.startExam(true)">
                 🔄 Ulangi Ujian (Paket Soal Baru)
               </button>

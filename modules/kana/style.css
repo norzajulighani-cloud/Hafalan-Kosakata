@@ -839,6 +839,15 @@ body::before {
   transform: scale(1.02);
 }
 
+.iqra-3char-box span {
+  display: inline-block;
+  transition: transform 0.14s ease;
+}
+
+.iqra-3char-box span.char-speaking {
+  transform: scale(1.22);
+}
+
 .k-char-hira {
   font-family: var(--font-jp-serif);
   font-size: clamp(23px, 5.5vw, 29px);
@@ -958,19 +967,37 @@ body::before {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.exam-meta-bar {
+.exam-header-group {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   max-width: 420px;
+}
+
+.exam-meta-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
   font-size: 11.5px;
   font-weight: 800;
   gap: 8px;
-  flex-wrap: wrap;
+}
+
+.exam-meta-left {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.exam-meta-right {
+  justify-self: end;
+  white-space: nowrap;
 }
 
 .exam-model-badge {
+  justify-self: center;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--text-sub);
@@ -1310,7 +1337,7 @@ body::before {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-.match-pair-card:hover:not(.matched):not(.selected) {
+.match-pair-card:hover:not(.matched):not(.missed):not(.missed-reveal):not(.selected) {
   border-color: var(--hira-color);
   transform: translateY(-2px);
 }
@@ -1328,10 +1355,36 @@ body::before {
   animation: matchCardPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
+.match-pair-card.wrong {
+  background: rgba(239, 68, 68, 0.25) !important;
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.55) !important;
+  animation: shakeWrong 0.4s ease-in-out;
+}
+
+.match-pair-card.missed-reveal {
+  background: rgba(248, 113, 113, 0.18) !important;
+  border-color: #f87171 !important;
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.65) !important;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.match-pair-card.missed {
+  border-color: rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+  animation: matchCardMissFade 0.45s ease-out forwards;
+}
+
 @keyframes matchCardPop {
   0% { transform: scale(1); }
   40% { transform: scale(1.15); border-color: var(--success); box-shadow: 0 0 24px rgba(52, 211, 153, 0.8); }
   100% { transform: scale(0.92); opacity: 0.28; border-color: var(--success); }
+}
+
+@keyframes matchCardMissFade {
+  0% { transform: scale(1.05); opacity: 0.9; border-color: #f87171; }
+  100% { transform: scale(0.92); opacity: 0.2; border-color: rgba(239, 68, 68, 0.35); }
 }
 
 /* ==========================================================================
@@ -1443,9 +1496,20 @@ body::before {
 }
 
 .scramble-word-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: 13.5px;
   font-weight: 800;
   color: var(--text-sub);
+  text-align: center;
+}
+
+.scramble-word-hint .script-badge {
+  font-size: 10px;
+  padding: 2px 9px;
 }
 
 .scramble-slots-row {
@@ -1475,6 +1539,30 @@ body::before {
   border-color: var(--hira-color);
   background: rgba(56, 189, 248, 0.15);
   box-shadow: 0 0 14px var(--hira-glow);
+}
+
+.scramble-arena.is-kata .scramble-slot.filled {
+  border-color: var(--kata-color);
+  background: rgba(251, 191, 36, 0.15);
+  box-shadow: 0 0 14px var(--kata-glow);
+}
+
+.scramble-arena .scramble-slot.correct {
+  border-style: solid;
+  border-color: var(--success);
+  background: rgba(34, 197, 94, 0.28);
+  color: #86efac;
+  box-shadow: 0 0 18px var(--success-glow);
+  animation: correctBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.scramble-arena .scramble-slot.wrong {
+  border-style: solid;
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.28);
+  color: #fca5a5;
+  box-shadow: 0 0 16px var(--danger-glow);
+  animation: shakeWrong 0.4s ease-in-out;
 }
 
 .scramble-tiles-row {
@@ -1662,176 +1750,286 @@ body::before {
    6. RESPONSIVE MOBILE ADJUSTMENTS (MAKSIMALKAN CAKRAWALA & SAMA DENGAN DESKTOP)
    ========================================================================== */
 @media (max-width: 640px) {
+  /* ========================================================================
+     1. TURBO OPTIMISASI PERFORMA MOBILE (BEBAS DROP FPS / SILKY SMOOTH 60FPS)
+     ======================================================================== */
   body {
-    /* Luaskan cakrawala (canvas width) dengan margin luar minimal yang elegan */
-    padding: 6px 6px 45px 6px;
+    background-attachment: scroll !important;
+    padding: 6px 8px 45px 8px !important;
+  }
+
+  /* Nonaktifkan render tekstur SVG dan kaligrafi raksasa di mobile untuk hemat GPU */
+  body::before {
+    display: none !important;
+  }
+  .bg-kanji-watermark {
+    display: none !important;
+  }
+
+  /* Nonaktifkan filter blur (backdrop-filter) yang bikin drop FPS di GPU ponsel */
+  .top-nav-bar,
+  .page-nav-bar,
+  .iqra-sheet-card,
+  .exam-section-card,
+  .custom-dropdown-menu,
+  .custom-dropdown-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(9, 15, 34, 0.98) !important;
+  }
+
+  /* Sederhanakan bayangan multi-pass menjadi single-pass ringan */
+  .top-nav-bar,
+  .page-nav-bar,
+  .iqra-sheet-card,
+  .exam-section-card {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
   }
 
   .kana-container {
-    gap: 10px;
+    gap: 6px;
     width: 100%;
     max-width: 100%;
   }
 
-  /* 1. Top Navbar: Tetap lengkap & proporsional seperti desktop */
+  /* ========================================================================
+     2. TOP NAVBAR: SINGLE-ROW ULTRA SLIM (ANTI PATAH BARIS / TINGGI ~38px)
+     ======================================================================== */
   .top-nav-bar {
-    padding: 8px 10px;
-    border-radius: 14px;
-    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    gap: 4px;
+    min-height: 38px;
+    align-items: center;
+  }
+
+  .nav-left-group {
+    gap: 5px;
+    flex-shrink: 1;
+    min-width: 0;
+    align-items: center;
+    white-space: nowrap;
   }
 
   .btn-nav-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
-    border-radius: 10px;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-title-box {
+    min-width: 0;
   }
 
   .nav-title-main {
-    font-size: 13.5px;
-    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    gap: 4px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .title-desktop-prefix {
+    display: none !important;
   }
 
   .nav-stage-badge {
-    font-size: 9.5px;
-    padding: 2px 6px;
+    font-size: 8px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .nav-title-sub {
-    font-size: 9.5px;
-    letter-spacing: 0.4px;
+    display: none !important;
+  }
+
+  .nav-right-group {
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-items: center;
   }
 
   .btn-speed-toggle {
-    padding: 4px 8px;
-    font-size: 11px;
-    border-radius: 8px;
+    padding: 3px 5px;
+    font-size: 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .speed-text-full {
+    display: none;
   }
 
   .progress-pill {
-    padding: 4px 8px;
-    font-size: 11px;
-    border-radius: 8px;
+    padding: 3px 5px;
+    font-size: 10px;
+    border-radius: 6px;
+    white-space: nowrap;
   }
 
-  /* 2. Page Navigation Bar: Seimbang tanpa teks terpotong */
+  #nav-progress-text {
+    white-space: nowrap;
+  }
+
+  /* ========================================================================
+     3. PAGE NAVIGATION BAR: ULTRA SLIM (ICON BUTTONS + CLEAN DROPDOWN)
+     ======================================================================== */
   .page-nav-bar {
-    padding: 6px 8px;
-    gap: 6px;
-    border-radius: 14px;
+    padding: 3px 6px;
+    gap: 4px;
+    border-radius: 10px;
+    min-height: 30px;
   }
 
   .btn-page-step {
-    padding: 8px 10px;
-    font-size: 11.5px;
-    border-radius: 10px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .step-label-text {
+    display: none !important;
   }
 
   .custom-select-trigger {
-    padding: 8px 10px;
-    font-size: 12px;
-    border-radius: 10px;
+    padding: 3px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    min-height: 26px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  /* 3. Header Cards: Selalu berdampingan 2 kolom sama seperti desktop */
+  /* ========================================================================
+     4. HEADER CARDS: SLIM & BERDAMPINGAN (TINGGI ~55px)
+     ======================================================================== */
   .iqra-header-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 4px;
   }
 
   .iqra-header-card {
-    padding: 14px 10px 12px 10px;
-    border-radius: 16px;
-    gap: 6px;
+    padding: 5px 4px 4px 4px;
+    border-radius: 10px;
+    gap: 2px;
   }
 
   .iqra-script-tags {
-    font-size: 9px;
+    font-size: 7px;
+    gap: 3px;
+    opacity: 0.7;
+    margin-bottom: 0;
   }
 
   .iqra-hira {
-    font-size: clamp(34px, 8.5vw, 48px);
+    font-size: clamp(22px, 6vw, 26px);
   }
 
   .iqra-dot {
-    font-size: 15px;
+    font-size: 9px;
   }
 
   .iqra-kata {
-    font-size: clamp(30px, 7.5vw, 42px);
+    font-size: clamp(20px, 5.5vw, 24px);
   }
 
   .iqra-romaji-pill {
-    padding: 2px 10px;
+    padding: 1px 6px;
+    margin-top: 0;
   }
 
   .iqra-romaji-text {
-    font-size: 13px;
+    font-size: 10px;
   }
 
-  /* 4. Lembar Latihan: Format 3 Kolom x 5 Baris yang Lega dan Luas */
+  /* ========================================================================
+     5. LEMBAR LATIHAN 15 KOTAK: KOMPAK, SHARP, & BEBAS LAG
+     ======================================================================== */
   .iqra-sheet-card {
-    padding: 14px 10px 18px 10px;
-    border-radius: 18px;
-    gap: 12px;
+    padding: 8px 6px 10px 6px;
+    border-radius: 12px;
+    gap: 6px;
   }
 
   .sheet-header-row {
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 8px;
+    padding-bottom: 2px;
+    gap: 4px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .sheet-title {
-    font-size: 12.5px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sheet-jp-sub {
+    display: none !important;
   }
 
   .sheet-actions-group {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    width: auto;
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
   .btn-autoplay-drill,
   .btn-shuffle-drill {
     justify-content: center;
-    padding: 7px 6px;
-    font-size: 11.5px;
-    border-radius: 9px;
+    padding: 3px 6px;
+    font-size: 10px;
+    border-radius: 6px;
+    min-height: 24px;
   }
 
   .drills-iqra-grid {
-    gap: 7px;
+    gap: 4px;
   }
 
   .iqra-3char-box {
-    padding: 16px 4px 12px 4px;
-    gap: 6px;
-    border-radius: 12px;
+    padding: 7px 2px 5px 2px;
+    gap: 2px;
+    border-radius: 7px;
+    min-height: 38px;
   }
 
-  /* Nomor Petak Micro (01 - 15) di Pojok Kiri Atas tanpa menutupi huruf */
   .iqra-3char-box::before {
-    top: 3px;
-    left: 6px;
-    font-size: 8.5px;
-    opacity: 0.26;
+    top: 1px;
+    left: 3px;
+    font-size: 6.5px;
+    opacity: 0.18;
   }
 
   .k-char-hira {
-    font-size: clamp(21px, 5.5vw, 26px);
+    font-size: clamp(17px, 4.6vw, 21px);
   }
 
   .k-char-kata {
-    font-size: clamp(19px, 5vw, 24px);
+    font-size: clamp(15px, 4.2vw, 19px);
   }
 
-  /* 5. Dojo Arena / Exam Card: Proporsi Megah Seperti Desktop */
+  /* 5. Dojo Arena / Exam Card: Proporsional & Nyaman Ditap */
   .exam-section-card {
-    padding: 18px 12px;
-    border-radius: 18px;
-    gap: 12px;
+    padding: 14px 10px;
+    border-radius: 14px;
+    gap: 10px;
   }
 
   .exam-badge-icon {
@@ -1876,4 +2074,103 @@ body::before {
     padding: 1px 5px;
     left: 8px;
   }
+
+  /* Model 6 (Susun Kata): rapatkan balok agar 5 pilihan pas 1 baris di ponsel */
+  .scramble-slots-row {
+    min-height: 50px;
+  }
+
+  .scramble-slot {
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    border-radius: 12px;
+  }
+
+  .scramble-tiles-row {
+    gap: 7px;
+  }
+
+  .scramble-tile {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    border-radius: 11px;
+  }
 }
+
+/* ==========================================================================
+   PLACEMENT TEST MODE (UJIAN LOMPAT LEVEL GERBANG N5)
+   ========================================================================== */
+.placement-badge {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25) 0%, rgba(217, 119, 6, 0.35) 100%) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.placement-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 16px;
+}
+
+.placement-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.placement-specs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.p-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.placement-unlock-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  margin: 14px auto;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.18) 0%, rgba(56, 189, 248, 0.18) 100%);
+  border: 1.5px solid rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+}
+
+.placement-unlock-banner .unlock-icon {
+  font-size: 22px;
+}
+
