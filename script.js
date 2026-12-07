@@ -35,7 +35,22 @@ const SYLLABUS = [
     "Kakujoshi: Edisi Partikel ga (が) (penunjuk subjek dan penunjuk objek)", // Day 27
     "Bunpo N5: Edisi KK (bentuk kamus) + koto/no", // Day 28
     "Bunpo N5: Edisi KK (bentuk kamus) + koto + ga dekimasu", // Day 29
-    "Ajakan KK (bentuk Masu) + masen ka (Bagaimana kalau kita... / Pertanyaan sopan)" // Day 30
+    "Ajakan KK (bentuk Masu) + masen ka (Bagaimana kalau kita... / Pertanyaan sopan)", // Day 30
+    "Ajakan & Tawaran KK (bentuk Masu) + mashoo / mashoo ka (Ayo / Mari / Bagaimana kalau...)", // Day 31
+    "Keinginan KK (bentuk Masu) + tai desu (Ingin/mau melakukan KK & konjugasi kata sifat-i)", // Day 32
+    "KK (Bentuk Te) + kudasai & i-masu (Tolong/Silakan KK & Sedang melakukan KK)", // Day 33
+    "KK (Bentuk Te) + mo ii desu ka & wa ikemasen (Meminta Izin & Larangan)", // Day 34
+    "KK (Bentuk Nai) + nai de kudasai (Memohon untuk tidak melakukan sesuatu secara sopan)", // Day 35
+    "KK (Bentuk Nai) + nakereba narimasen / ikemasen (Keharusan)", // Day 36
+    "KK (Bentuk Nai) + nakute mo ii desu (Tidak perlu melakukan KK)", // Day 37
+    "Introduksi Bentuk Biasa (Futsuu-tai: KK, KS-i, KS-na, KB, Tanya no/nano & un/iya)", // Day 38
+    "Introduksi Kata Keterangan (Fukushi: Keadaan, Tingkat & Frekuensi)", // Day 39
+    "KS-i ku / KS-na & KB ni + narimasu (Perubahan Kondisi menjadi KS / KB)", // Day 40
+    "KS-i ku / KS-na & KB ni + shimasu (Mengubah Kondisi Objek secara Sengaja)", // Day 41
+    "KS-i ku / KS-na ni + KK & KS (Kata Sifat sebagai Kata Keterangan)", // Day 42
+    "Perbandingan dalam Kalimat Kata Kerja (KB yori / dochira / ichiban + KS-ku/ni + KK)", // Day 43
+    "Me-nomina-kan Kata Sifat (KS-i / KS-na + sa & KS-na sebagai KB)", // Day 44
+    "KS-i kute / KS-na & KB de ～ (Menghubungkan Sifat & Atribut Setara)" // Day 45
 ];
 
 const getMissionCategory = (day) => {
@@ -764,19 +779,36 @@ const RPG = {
   },
 
   buyUnlock: function(cost) {
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+    if (Game.unlockedDay >= maxDays) {
+      UI.showToast(`Seluruh modul Hari 1–${maxDays} sudah terbuka!`, "warning");
+      return;
+    }
     if(this.coins >= cost || Game.adminMode) {
-      if(!Game.adminMode) this.coins -= cost; 
-      Game.unlockedDay++; localStorage.setItem('yk_unlocked', Game.unlockedDay);
+      if(!Game.adminMode) {
+        this.coins -= cost;
+        Game.unlockedDay = Math.min(Game.unlockedDay + 1, maxDays);
+        localStorage.setItem('yk_unlocked', Game.unlockedDay);
+      } else {
+        Game.unlockedDay = maxDays;
+      }
       UI.renderMap(); UI.showToast("Peta Baru Terbuka! Akses Hari " + Game.unlockedDay, "success");
       this.save(); this.updateUI();
     } else { UI.showToast("Kredit tidak memadai.", "error"); }
   },
 
   adminUnlock: function() {
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
     if (Game.adminMode) {
         Game.adminMode = false;
-        Game.unlockedDay = parseInt(localStorage.getItem('yk_unlocked')) || 1;
-        if (Game.currentDay > Game.unlockedDay) Game.currentDay = Game.unlockedDay;
+        let savedUnlocked = parseInt(localStorage.getItem('yk_unlocked')) || 1;
+        if (savedUnlocked > maxDays + 1) {
+          savedUnlocked = maxDays;
+          localStorage.setItem('yk_unlocked', savedUnlocked);
+        }
+        Game.unlockedDay = savedUnlocked;
+        const maxSelectable = Math.min(Game.unlockedDay, maxDays);
+        if (Game.currentDay > maxSelectable) Game.currentDay = maxSelectable;
         UI.closeModal('shop-modal');
         UI.showToast("Mode Admin Dinonaktifkan.", "warning");
         RPG.updateUI(); 
@@ -788,9 +820,10 @@ const RPG = {
     let pwd = prompt("Sandi Otorisasi Dev:");
     if(pwd === "Gozaru") {
       Game.adminMode = true;
-      Game.unlockedDay = 99; 
+      Game.unlockedDay = maxDays;
+      if (Game.currentDay > maxDays) Game.currentDay = maxDays;
       UI.closeModal('shop-modal');
-      UI.showToast("Override Diterima. Koin Tak Terbatas Aktif!", "success");
+      UI.showToast(`Override Diterima. Akses Hari 1–${maxDays} & Koin Tak Terbatas Aktif!`, "success");
       RPG.updateUI(); 
       UI.renderMap();
       UI.loadStep(); 
@@ -1547,6 +1580,9 @@ const Cloud = {
     }
 
     const rank = RPG.getTitleParts();
+    const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+    let persistedUnlocked = Game.adminMode ? (parseInt(localStorage.getItem('yk_unlocked')) || 1) : (Game.unlockedDay || 1);
+    if (persistedUnlocked > maxDays + 1) persistedUnlocked = maxDays;
     const payload = {
       kenseiCode: this.profile.kenseiCode,
       nickname: this.profile.nickname || 'Pendekar Kensei',
@@ -1555,8 +1591,8 @@ const Cloud = {
       titleIcon: rank.icon,
       exp: RPG.exp,
       coins: RPG.coins,
-      unlockedDay: Game.unlockedDay,
-      currentDay: Game.currentDay,
+      unlockedDay: persistedUnlocked,
+      currentDay: Math.min(Game.currentDay || 1, maxDays),
       maxCombo: RPG.combo || 0,
       streak: (typeof Streak !== 'undefined') ? Streak.data.count : 1,
       freezes: (typeof Streak !== 'undefined') ? Streak.data.freezes : 0,
@@ -1624,8 +1660,9 @@ const Cloud = {
       RPG.relics = d.relics || {};
       RPG.save();
 
-      Game.unlockedDay = d.unlockedDay || 1;
-      Game.currentDay = Math.min(Game.unlockedDay, d.currentDay || 1);
+      const maxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
+      Game.unlockedDay = Math.min(d.unlockedDay || 1, maxDays + 1);
+      Game.currentDay = Math.min(Game.unlockedDay, d.currentDay || 1, maxDays);
       Game.saveGame();
 
       if (typeof Streak !== 'undefined') {
@@ -1775,6 +1812,7 @@ const Leaderboard = {
       `;
     }
 
+    const lbMaxDays = (typeof Game !== 'undefined' && typeof Game.getMaxCurriculumDays === 'function') ? Game.getMaxCurriculumDays() : 45;
     const streamEl = document.getElementById('lb-list-stream');
     if (streamEl) {
       const rest = list.slice(3, 50);
@@ -1794,7 +1832,7 @@ const Leaderboard = {
               <div class="lb-avatar">${p.titleIcon || '🥷'}</div>
               <div class="lb-info">
                 <div class="lb-name">${p.nickname} ${p.isMe ? '<span class="lb-me-tag">ANDA</span>' : ''}</div>
-                <div class="lb-sub">Lv.${p.level || 1} ${p.title || ''} • Hari ${p.unlockedDay || 1}</div>
+                <div class="lb-sub">Lv.${p.level || 1} ${p.title || ''} • Hari ${Math.min(p.unlockedDay || 1, lbMaxDays)}</div>
               </div>
               <div class="lb-score">${valText}</div>
             </div>
@@ -1828,7 +1866,7 @@ const Leaderboard = {
           <div class="lb-avatar">${me.titleIcon || '🥷'}</div>
           <div class="lb-info">
             <div class="lb-name">${me.nickname} <span class="lb-me-tag">STATUS ANDA</span></div>
-            <div class="lb-sub">Lv.${me.level} • Sektor Hari ${Game.unlockedDay}</div>
+            <div class="lb-sub">Lv.${me.level} • Sektor Hari ${Math.min(Game.unlockedDay || 1, lbMaxDays)}</div>
           </div>
           <div class="lb-score" style="color:var(--gold); font-size:13px;">${valText}</div>
         </div>
@@ -2485,7 +2523,8 @@ const Game = {
     UI.toggleSidebar();
     
     let pool = [];
-    for(let i=1; i<=Game.unlockedDay; i++) {
+    const maxDungeonDays = Math.min(Game.unlockedDay || 1, typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45);
+    for(let i=1; i<=maxDungeonDays; i++) {
         if(ManualDB['day'+i] && ManualDB['day'+i].hafalan) pool = pool.concat(ManualDB['day'+i].hafalan);
     }
     if(pool.length < 4) { UI.showToast("Kosakata belum cukup untuk masuk Dungeon!", "error"); return; }
@@ -2512,7 +2551,7 @@ const Game = {
   dailyStats: { exp: 0, coin: 0, maxCombo: 0 },
 
   getMaxCurriculumDays: () => {
-    let maxD = 30;
+    let maxD = (typeof SYLLABUS !== 'undefined' && Array.isArray(SYLLABUS) && SYLLABUS.length > 0) ? SYLLABUS.length : 30;
     if (typeof ManualDB === 'object') {
       Object.keys(ManualDB).forEach(k => {
         let m = k.match(/^day(\d+)$/);
@@ -2522,25 +2561,37 @@ const Game = {
         }
       });
     }
-    if (typeof SYLLABUS !== 'undefined' && SYLLABUS.length > maxD) {
-      maxD = SYLLABUS.length;
-    }
-    return Math.max(maxD, Game.unlockedDay || 1);
+    return maxD;
   },
 
   checkStoredMode: () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('portal') === '1' || urlParams.has('portal') || window.location.hash === '#portal') {
+      UI.openSetupScreen();
+      return;
+    }
     let saved = localStorage.getItem('yk_mode');
-    if (saved === 'pemula') { Game.init(saved); } else { UI.openSetupScreen(); }
+    if (saved === 'pemula' && UI.isN5Unlocked()) { Game.init(saved); } else { UI.openSetupScreen(); }
   },
   init: (mode) => {
     if(Cooldown.check()) return;
     Game.mode = mode; localStorage.setItem('yk_mode', mode); document.getElementById('setup-screen').classList.add('hidden');
+    try {
+      if (window.location.search.includes('portal')) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    } catch(e) {}
     document.getElementById('tab-hafalan').classList.remove('pro-hidden'); document.getElementById('tab-belajar').classList.remove('pro-hidden');
     document.getElementById('tab-partikel').classList.add('locked'); document.getElementById('tab-arti').classList.add('locked');
 
     Game.hp = parseInt(localStorage.getItem('yk_hp')) || 3; if(Game.hp<=0) Game.hp=3; 
+    const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+    if (!Game.adminMode && Game.unlockedDay > maxDays + 1) {
+      Game.unlockedDay = maxDays;
+      localStorage.setItem('yk_unlocked', Game.unlockedDay);
+    }
     document.getElementById('main-app').classList.remove('hidden'); 
-    Game.currentDay = Game.unlockedDay > 1 ? Game.unlockedDay : 1; 
+    Game.currentDay = Math.min(Game.unlockedDay > 1 ? Game.unlockedDay : 1, maxDays); 
     RPG.updateUI(); UI.renderHP(); Game.loadDayData(); UI.renderMap(); Dojo.updateBadge();
   },
     loadDayData: () => {
@@ -2597,10 +2648,12 @@ const Game = {
     if(Game.hp <= 0) setTimeout(() => Cooldown.triggerDeath(Game.mode), 1000);
   },
   completeDay: () => {
-    if(Game.currentDay === Game.unlockedDay) { 
-        Game.unlockedDay++; localStorage.setItem('yk_unlocked', Game.unlockedDay); 
+    const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+    if (!Game.adminMode && Game.currentDay === Game.unlockedDay && Game.unlockedDay <= maxDays) {
+        Game.unlockedDay = Math.min(Game.unlockedDay + 1, maxDays + 1);
+        localStorage.setItem('yk_unlocked', Game.unlockedDay);
         RPG.addReward(50, 20, null); // Bonus First Clear
-        UI.showToast(`Infiltrasi Hari Selesai!`, 'success'); 
+        UI.showToast(Game.currentDay === maxDays ? `Selamat! Seluruh materi N5 (Hari 1–${maxDays}) telah tuntas!` : `Infiltrasi Hari Selesai!`, 'success');
     }
     
     document.getElementById('res-day').innerText = Game.currentDay;
@@ -2921,7 +2974,8 @@ nextDayFromResult: () => {
   document.getElementById('result-box').classList.remove('show');
   setTimeout(() => {
       UI.closeModal('result-screen');
-      if (Game.currentDay < Game.unlockedDay) {
+      const maxDays = typeof Game.getMaxCurriculumDays === 'function' ? Game.getMaxCurriculumDays() : 45;
+      if (Game.currentDay < Math.min(Game.unlockedDay, maxDays)) {
           Game.currentDay++; 
       }
       Game.loadDayData();
@@ -2978,8 +3032,72 @@ nextDayFromResult: () => {
       returnBtnWrap.style.display = (typeof Game !== 'undefined' && Game.dayData && Game.dayData.length > 0) ? 'block' : 'none';
     }
 
+    // Perbarui status gerbang ekspedisi (N5 terkunci/terbuka)
+    UI.updatePortalGatesUI();
+
     if (mainApp) mainApp.classList.add('hidden');
     setup.classList.remove('hidden');
+    try {
+      if (!window.location.search.includes('portal=1')) {
+        window.history.replaceState({}, '', '?portal=1');
+      }
+    } catch(e) {}
+  },
+
+  isN5Unlocked: () => {
+    if (localStorage.getItem('yk_n5_unlocked') === 'true') return true;
+    let unlockedDay = parseInt(localStorage.getItem('yk_unlocked_day')) || 0;
+    let hasKanaDone = localStorage.getItem('YOMIKATA_KANA_DONE') === 'true' || localStorage.getItem('YOMIKATA_KANA_PASSED_STAGE_6') === 'true';
+    if (unlockedDay > 1 || hasKanaDone) {
+      localStorage.setItem('yk_n5_unlocked', 'true');
+      return true;
+    }
+    return false;
+  },
+
+  handleN5GateClick: () => {
+    if (UI.isN5Unlocked()) {
+      Game.init('pemula');
+    } else {
+      UI.openModal('n5-lock-modal');
+    }
+  },
+
+  updatePortalGatesUI: () => {
+    const isUnlocked = UI.isN5Unlocked();
+    const nodeEl = document.getElementById('portal-node-n5');
+    const markerEl = document.getElementById('portal-marker-n5');
+    const pulseEl = document.getElementById('portal-pulse-n5');
+    const lockEl = document.getElementById('portal-lock-n5');
+    const badgeEl = document.getElementById('portal-badge-n5');
+    const statusEl = document.getElementById('portal-status-n5');
+    const ctaTextEl = document.getElementById('portal-cta-text-n5');
+
+    if (!nodeEl) return;
+
+    if (isUnlocked) {
+      nodeEl.classList.remove('locked');
+      if (markerEl) markerEl.classList.add('active');
+      if (pulseEl) pulseEl.style.display = 'block';
+      if (lockEl) lockEl.classList.add('hidden');
+      if (badgeEl) badgeEl.innerHTML = '⛩️ GERBANG UTAMA • EKSPEDISI AKTIF';
+      if (statusEl) {
+        statusEl.innerHTML = '● SIAP DIMASUKI';
+        statusEl.className = 'hero-status-pill';
+      }
+      if (ctaTextEl) ctaTextEl.textContent = 'MASUKI GERBANG N5';
+    } else {
+      nodeEl.classList.add('locked');
+      if (markerEl) markerEl.classList.remove('active');
+      if (pulseEl) pulseEl.style.display = 'none';
+      if (lockEl) lockEl.classList.remove('hidden');
+      if (badgeEl) badgeEl.innerHTML = '⛩️ GERBANG EKSPEDISI • TAHAP 1';
+      if (statusEl) {
+        statusEl.innerHTML = '🔒 TERKUNCI (FONDASI PRA-N5)';
+        statusEl.className = 'hero-status-pill status-locked';
+      }
+      if (ctaTextEl) ctaTextEl.textContent = 'BUKA GERBANG N5 (LOMPAT LEVEL)';
+    }
   },
 
   closeSetupScreen: () => {
@@ -3425,16 +3543,44 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
                   };
                   if (curDayData.tips.length === 1) {
                       const tip = curDayData.tips[0];
-                      tipsH2.innerHTML = tip.title || "💡 TIPS MATERI";
+                      tipsH2.textContent = tip.title || "💡 TIPS MATERI";
                       tipsContent.innerHTML = formatTipText(tip.content);
                   } else {
-                      tipsH2.innerHTML = "💡 TIPS MATERI HARI INI";
-                      tipsContent.innerHTML = curDayData.tips.map((tip, idx) => `
-                          <div style="${idx > 0 ? 'margin-top:16px; padding-top:16px; border-top:1px dashed rgba(255,255,255,0.2);' : ''}">
-                              <div style="color:var(--warning); font-weight:bold; font-size:15px; margin-bottom:8px;">${tip.title || `Tips #${idx + 1}`}</div>
-                              <div style="font-size:14px; line-height:1.6; color:var(--text-main);">${formatTipText(tip.content)}</div>
-                          </div>
-                      `).join('');
+                      let tipIdx = 0;
+                      const renderTipPage = () => {
+                          const tip = curDayData.tips[tipIdx];
+                          const total = curDayData.tips.length;
+                          tipsH2.textContent = tip.title || `💡 TIPS MATERI (${tipIdx + 1}/${total})`;
+                          tipsContent.innerHTML = `
+                              <div class="slide-page">
+                                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px dashed rgba(255,255,255,0.15);">
+                                      <span style="font-size:11px; font-weight:bold; color:var(--primary); letter-spacing:0.6px;">HALAMAN ${tipIdx + 1} / ${total}</span>
+                                      <div style="display:flex; gap:5px; align-items:center;">
+                                          ${curDayData.tips.map((_, dIdx) => `<span data-tip-dot="${dIdx}" title="Halaman ${dIdx + 1}" style="width:8px; height:8px; border-radius:50%; cursor:pointer; background:${dIdx === tipIdx ? 'var(--gold)' : '#334155'}; display:inline-block;"></span>`).join('')}
+                                      </div>
+                                  </div>
+                                  <div style="font-size:14px; line-height:1.65; color:var(--text-main);">${formatTipText(tip.content)}</div>
+                                  <div style="display:flex; gap:10px; margin-top:18px;">
+                                      ${tipIdx > 0 ? `<button type="button" class="btn btn-alt" data-tip-nav="prev" style="padding:8px 12px; font-size:13px; flex:1; margin:0;">⬅️ Kembali</button>` : ''}
+                                      ${tipIdx < total - 1
+                                          ? `<button type="button" class="btn" data-tip-nav="next" style="padding:8px 12px; font-size:13px; background:var(--gold); color:#000; flex:1; margin:0;">Lanjut (${tipIdx + 2}/${total}) ➡️</button>`
+                                          : `<button type="button" class="btn" data-tip-nav="close" style="padding:8px 12px; font-size:13px; background:var(--success); color:#000; flex:1; margin:0;">Paham Sekali! ✅</button>`
+                                      }
+                                  </div>
+                              </div>
+                          `;
+                          tipsContent.scrollTop = 0;
+                          const prevBtn = tipsContent.querySelector('[data-tip-nav="prev"]');
+                          const nextBtn = tipsContent.querySelector('[data-tip-nav="next"]');
+                          const closeBtn = tipsContent.querySelector('[data-tip-nav="close"]');
+                          if (prevBtn) prevBtn.onclick = () => { tipIdx--; renderTipPage(); };
+                          if (nextBtn) nextBtn.onclick = () => { tipIdx++; renderTipPage(); };
+                          if (closeBtn) closeBtn.onclick = () => UI.closeModal('tips-modal');
+                          tipsContent.querySelectorAll('[data-tip-dot]').forEach(dot => {
+                              dot.onclick = () => { tipIdx = parseInt(dot.getAttribute('data-tip-dot'), 10); renderTipPage(); };
+                          });
+                      };
+                      renderTipPage();
                   }
                   UI.openModal('tips-modal');
               };
@@ -6074,21 +6220,6 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
 
         let sentenceHtml = Engine.renderSentence(itm.jp, false, false, false, false);
 
-        // Periksa apakah ada tips materi untuk langkah/hari ini
-        let hasTip = false;
-        const curDayData = ManualDB['day' + Game.currentDay];
-        if (curDayData && curDayData.tips && curDayData.tips.length > 0) hasTip = true;
-        else if (Game.currentDay === 2 && (i === 7 || i === 11 || i === 14)) hasTip = true;
-        else if (Game.currentDay === 3) hasTip = true;
-        else if (Game.currentDay === 4 && i < 9) hasTip = true;
-
-        let tipBtnHtml = hasTip ? `
-          <button type="button" class="pola-tip-btn" onclick="UI.openModal('tips-modal')">
-            <span class="pola-tip-icon">💡</span>
-            <span class="pola-tip-text">Buka Catatan & Tips Materi</span>
-          </button>
-        ` : '';
-
         document.getElementById('ui-jp').innerHTML = `
           <div class="pola-showcase animate-slide">
             <div class="pola-header">
@@ -6115,8 +6246,6 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
               <span class="pola-meaning-label">TERJEMAHAN BAHASA INDONESIA</span>
               <div class="pola-meaning-text" onclick="this.classList.toggle('revealed')">${itm.a}</div>
             </div>
-
-            ${tipBtnHtml}
           </div>
         `;
 

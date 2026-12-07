@@ -72,18 +72,18 @@ Sistem pengujian dibagi secara bertingkat agar pembelajar pemula tidak mengalami
 
 ---
 
-## 🧭 4. SILABUS 12 TAHAP (TOTAL 25 HALAMAN)
+## 🧭 4. SILABUS 12 TAHAP (TOTAL 31 HALAMAN)
 
 | Tahap | Topik Bunyi & Aksara | Jumlah Halaman | Sistem Ujian Akhir |
 | :---: | :--- | :---: | :--- |
 | **Tahap 1** | **Vokal Murni (A - I - U - E - O)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 1 (10 Soal • 3 Model) |
 | **Tahap 2** | **Baris K (Ka - Ki - Ku - Ke - Ko)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 2 (10 Soal • 3 Model) |
-| **Tahap 3** | **Baris S (Sa - Shi - Su - Se - So)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 3 (20 Soal • Multi-Stage 8 Model) |
-| **Tahap 4** | **Baris T (Ta - Chi - Tsu - Te - To)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 4 (20 Soal • Multi-Stage 8 Model) |
-| **Tahap 5** | **Baris N (Na - Ni - Nu - Ne - No)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 5 (20 Soal • Multi-Stage 8 Model) |
-| **Tahap 6** | **Baris H (Ha - Hi - Fu - He - Ho)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 6 (20 Soal • Multi-Stage 8 Model) |
-| **Tahap 7** | **Baris M (Ma - Mi - Mu - Me - Mo)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 7 (20 Soal • Multi-Stage 8 Model) |
-| **Tahap 8** | **Baris Y (Ya, Yu, Yo) & Baris R (Ra..Ro)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 8 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 3** | **Baris S (Sa - Shi - Su - Se - So)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 3 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 4** | **Baris T (Ta - Chi - Tsu - Te - To)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 4 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 5** | **Baris N (Na - Ni - Nu - Ne - No)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 5 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 6** | **Baris H (Ha - Hi - Fu - He - Ho)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 6 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 7** | **Baris M (Ma - Mi - Mu - Me - Mo)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 7 (20 Soal • Multi-Stage 8 Model) |
+| **Tahap 8** | **Baris Y (Ya, Yu, Yo) & Baris R (Ra..Ro)** | 3 Hal | 🏆 Ujian Kelulusan Tahap 8 (20 Soal • Multi-Stage 8 Model) |
 | **Tahap 9** | **Baris W (Wa, Wo) & Huruf N (ん/ン)** | 1 Hal | 🏆 **LULUS 46 HURUF DASAR UTAMA!** |
 | **Tahap 10** | **Bunyi Dakuten (゛) & Handakuten (゜)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 10 (Ga, Za, Da, Ba, Pa) |
 | **Tahap 11** | **Bunyi Hentak (Sokuon っ/ッ) & Vokal Panjang (ー)** | 2 Hal | 🏆 Ujian Kelulusan Tahap 11 (Konsonan Ganda & Tempo) |
