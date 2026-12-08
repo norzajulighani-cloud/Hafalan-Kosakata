@@ -39,7 +39,21 @@ const Engine = {
      let pIdx = 0;
      for (let idx = 0; idx < arr.length; idx++) {
         const item = arr[idx];
-        if (maskParticle && item.v) {
+        if (maskParticle && (typeof item.slot === 'number' || item.v)) {
+            if (typeof item.slot === 'number') {
+                const sIdx = item.slot;
+                let endIdx = idx;
+                while (endIdx + 1 < arr.length && arr[endIdx + 1].slot === sIdx) endIdx++;
+                const lastTok = arr[endIdx];
+                const rawLast = lastTok.k || lastTok.text || '';
+                const trailMatch = rawLast.match(/[。、！？,\?]+$/);
+                const trail = trailMatch ? trailMatch[0] : '';
+                let blankHtml = `<span class="multi-blank" id="sblank-${sIdx}" onclick="Action.focusSlot(${sIdx})" style="min-width:56px; padding:0 8px;">#${sIdx + 1} ?</span>${trail}`;
+                if (item.u && showUnderline) html += `<span class="u-line">${blankHtml}</span>`;
+                else html += blankHtml;
+                idx = endIdx;
+                continue;
+            }
             let endIdx = idx;
             while (endIdx + 1 < arr.length && arr[endIdx + 1].v) endIdx++;
             const lastTok = arr[endIdx];
@@ -1025,7 +1039,7 @@ const Dojo = {
 
       if (m.type === 'partikel') {
         glyph = '⚡';
-        typeLabel = 'PERUBAHAN KK';
+        typeLabel = 'PERUBAHAN KATA';
         tagClass = 'tag-partikel';
       } else if (m.type === 'arti') {
         glyph = '⚔️';
@@ -3436,6 +3450,8 @@ nextDayFromResult: () => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = '';
     }); 
+    Game.activeSlotItem = null;
+    Game.slotSubmitted = false;
 
     // Reset status revealed pada arti tanpa memicu forced layout reflow
     const artiEl = document.getElementById('ui-arti');
@@ -5549,6 +5565,37 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
             return;
         } else if (cur.type === 'partikel') {
             let itm = cur.item;
+            if (Array.isArray(itm.slots) && itm.slots.length > 0) {
+                let sentenceHtml = Engine.renderSentence(itm.jp, false, true, false, false);
+                document.getElementById('ui-jp').innerHTML = `
+                  <div class="partikel-showcase animate-slide">
+                    <div class="partikel-header">
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="dojo-badge-pill">⚡ DRILL PERUBAHAN KATA</span>
+                        <span class="dojo-refleks-tag">Refleks: ${cur.mastery || 0}/2 ⭐</span>
+                      </div>
+                      <div class="vocab-counter-group">
+                        <span class="vocab-counter-text">DRILL <b>${Dojo.sessionIndex + 1}</b> / ${total}</span>
+                        <div class="vocab-mini-track">
+                          <div class="vocab-mini-fill dojo-fill" style="width: ${perc}%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="partikel-body">
+                      <span class="partikel-prompt-label">KETUK KOLOM &amp; PILIH BENTUK KATA YANG TEPAT:</span>
+                      <div class="partikel-sentence-display">${sentenceHtml}</div>
+                    </div>
+                  </div>
+                `;
+                document.getElementById('input-area').innerHTML = `
+                  <div id="slot-quiz-box"></div>
+                  <div class="dojo-retreat-row">
+                    <button type="button" class="btn-dojo-retreat" onclick="Dojo.retreatSession()">🏳️ Mundur ke Markas</button>
+                  </div>
+                `;
+                Action.setupSlotsQuiz(itm, false, 'dojo', '', false);
+                return;
+            }
             if (Array.isArray(itm.vOpts) && itm.vOpts.length > 0) {
                 let sentenceHtml = Engine.renderSentence(itm.jp, false, true, false, false);
                 document.getElementById('ui-jp').innerHTML = `
@@ -5841,6 +5888,27 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
             return;
         } else if (cur._type === 'partikel') {
             let itm = cur;
+            if (Array.isArray(itm.slots) && itm.slots.length > 0) {
+                let sentenceHtml = Engine.renderSentence(itm.jp, false, true, false, false);
+                document.getElementById('ui-jp').innerHTML = `
+                  <div class="boss-showcase animate-slide">
+                    ${bossHudHtml}
+                    <div class="boss-prompt-row">
+                      <span class="boss-prompt-tag tag-partikel">⚡ SERANGAN PERUBAHAN KATA</span>
+                      <span class="boss-prompt-label">LENGKAPI 3 BENTUK KATA UNTUK MENEMBUS PERTAHANAN BOS:</span>
+                    </div>
+                    <div class="partikel-sentence-display">${sentenceHtml}</div>
+                  </div>
+                `;
+                document.getElementById('input-area').innerHTML = `
+                  <div id="slot-quiz-box"></div>
+                  <div class="boss-retreat-row">
+                    <button type="button" class="btn-boss-retreat" onclick="Boss.retreatBattle()">🏳️ Mundur Sementara</button>
+                  </div>
+                `;
+                Action.setupSlotsQuiz(itm, false, 'boss', 'btn-boss-choice', false);
+                return;
+            }
             if (Array.isArray(itm.vOpts) && itm.vOpts.length > 0) {
                 let sentenceHtml = Engine.renderSentence(itm.jp, false, true, false, false);
                 document.getElementById('ui-jp').innerHTML = `
@@ -6136,13 +6204,13 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
                 <div class="drill-complete-box animate-slide">
                   <div class="drill-complete-icon">🎉</div>
                   <div class="drill-complete-title">Pola Kalimat Tuntas!</div>
-                  <div class="drill-complete-desc">Hebat! Seluruh contoh pola kalimat hari ini telah kamu pelajari. Tab Perubahan KK & Tab Arti sekarang telah terbuka di Zona Tempur untuk menguji pemahamanmu!</div>
+                  <div class="drill-complete-desc">Hebat! Seluruh contoh pola kalimat hari ini telah kamu pelajari. Tab Perubahan Kata &amp; Tab Arti sekarang telah terbuka di Zona Tempur untuk menguji pemahamanmu!</div>
                 </div>
               `;
               document.getElementById('ui-arti').innerHTML = "";
               document.getElementById('input-area').innerHTML = `
                 <div style="display:flex; flex-direction:column; gap:10px; width:100%; max-width:480px; margin:0 auto;">
-                  <button class="btn" style="background:var(--success); color:#000; font-weight:800;" onclick="UI.switchTab('partikel')">Tantang Kuis Perubahan KK →</button>
+                  <button class="btn" style="background:var(--success); color:#000; font-weight:800;" onclick="UI.switchTab('partikel')">Tantang Kuis Perubahan Kata →</button>
                   <button class="btn btn-alt" onclick="Action.resetTab()">🔄 Ulas Kembali Pola Kalimat</button>
                 </div>
               `;
@@ -6227,6 +6295,44 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
         const perc = Math.round(((i + 1) / dL.length) * 100);
         document.getElementById('stage-indicator').innerHTML = ""; 
         document.getElementById('ui-arti').innerHTML = ""; 
+
+        if (Array.isArray(itm.slots) && itm.slots.length > 0) {
+            let sentenceHtml = Engine.renderSentence(itm.jp, isPro, true, false, false);
+            let isScouterActive = RPG.hasRelic('scouter') && !Game.scouterUsedToday;
+            if (isScouterActive) {
+                Game.scouterUsedToday = true;
+                setTimeout(() => {
+                    UI.showToast("👓 Radar Lensa Scouter aktif! Mendeteksi bentuk kata yang tepat.", "warning");
+                }, 300);
+            }
+
+            document.getElementById('ui-jp').innerHTML = `
+              <div class="partikel-showcase animate-slide">
+                <div class="partikel-header">
+                  <span class="partikel-badge">⚡ KUIS PERUBAHAN KATA</span>
+                  <div class="vocab-counter-group">
+                    <span class="vocab-counter-text">SOAL <b>${i + 1}</b> / ${dL.length}</span>
+                    <div class="vocab-mini-track">
+                      <div class="vocab-mini-fill partikel-fill" style="width: ${perc}%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="partikel-body">
+                  <span class="partikel-prompt-label">KETUK KOLOM &amp; PILIH BENTUK KATA YANG TEPAT:</span>
+                  <div class="partikel-sentence-display">${sentenceHtml}</div>
+                </div>
+              </div>
+            `;
+
+            document.getElementById('input-area').innerHTML = `<div id="slot-quiz-box"></div>`;
+            if (Game.intelActive) {
+                let intelBox = `<div class="intel-box" style="margin-bottom:15px;"><b>Intel Arti:</b> ${itm.a}</div>`;
+                document.getElementById('input-area').insertAdjacentHTML('afterbegin', intelBox);
+            }
+            Action.setupSlotsQuiz(itm, isPro, 'tab', '', isScouterActive);
+            return;
+        }
 
         if (Array.isArray(itm.vOpts) && itm.vOpts.length > 0) {
             let sentenceHtml = Engine.renderSentence(itm.jp, isPro, true, false, false);
@@ -6501,7 +6607,9 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
     const fb = document.getElementById('ui-feedback'); const inp = document.getElementById('answer-box');
     const card = document.getElementById('card-main'); // Tarik elemen card
 
-    if(inp) inp.disabled = true; document.getElementById('btn-submit').classList.add('hidden');
+    if(inp) inp.disabled = true;
+    const btnSub = document.getElementById('btn-submit');
+    if (btnSub) btnSub.classList.add('hidden');
     
         if(isC) { 
       fb.innerHTML = "BENAR ✅"; fb.style.color = "var(--success)"; if(inp) inp.style.borderColor = "var(--success)"; 
@@ -6535,6 +6643,18 @@ if (tipsBubble) tipsBubble.classList.add('hidden');
           fb.innerHTML = "DITAHAN SHIELD 🛡️ Coba lagi!"; fb.style.color = "var(--primary)"; 
           if(inp) { inp.disabled = false; inp.value = ""; inp.focus(); document.getElementById('btn-submit').classList.remove('hidden'); }
           if(Game.currentTab === 'partikel') {
+              if (Game.activeSlotItem && Array.isArray(Game.activeSlotItem.slots)) {
+                  let firstWrong = -1;
+                  Game.activeSlotItem.slots.forEach((s, idx) => {
+                      if (Game.slotAnswers[idx] !== s.ans) {
+                          Game.slotAnswers[idx] = null;
+                          if (firstWrong === -1) firstWrong = idx;
+                      }
+                  });
+                  if (firstWrong !== -1) Game.activeSlotIdx = firstWrong;
+                  Action.renderSlotChoices();
+                  return;
+              }
               document.querySelectorAll('#input-area .quiz-choice-btn').forEach(btn => {
                   btn.disabled = false;
                   btn.classList.remove('choice-wrong', 'choice-correct');
@@ -6782,6 +6902,140 @@ const Action = {
       if (navigator.vibrate) try { navigator.vibrate([50, 40, 50]); } catch(_) {}
     }
     return isCorrect;
+  },
+  setupSlotsQuiz: (itm, isPro, context = 'tab', extraBtnCls = '', isScouterActive = false) => {
+    Game.activeSlotItem = itm;
+    Game.activeSlotContext = context;
+    Game.slotIsPro = isPro;
+    Game.slotExtraBtnCls = extraBtnCls;
+    Game.slotIsScouter = isScouterActive;
+    Game.slotAnswers = new Array((itm.slots || []).length).fill(null);
+    Game.activeSlotIdx = 0;
+    Game.slotSubmitted = false;
+    Game.slotShuffledOpts = (itm.slots || []).map(s => Engine.shuffle([...(s.opts || [])]));
+    Action.renderSlotChoices();
+  },
+  focusSlot: (sIdx) => {
+    if (!Game.activeSlotItem || Game.slotSubmitted) return;
+    if (sIdx < 0 || sIdx >= (Game.activeSlotItem.slots || []).length) return;
+    Game.activeSlotIdx = sIdx;
+    Action.renderSlotChoices();
+  },
+  pickSlotOption: (sIdx, chosenK, evt) => {
+    if (!Game.activeSlotItem || Game.slotSubmitted) return;
+    Game.slotAnswers[sIdx] = chosenK;
+    if (navigator.vibrate) try { navigator.vibrate(20); } catch(_) {}
+    const nextEmpty = Game.slotAnswers.indexOf(null);
+    if (nextEmpty !== -1) {
+      Game.activeSlotIdx = nextEmpty;
+    } else {
+      Game.activeSlotIdx = sIdx;
+    }
+    Action.renderSlotChoices();
+  },
+  renderSlotChoices: () => {
+    const itm = Game.activeSlotItem;
+    if (!itm || !Array.isArray(itm.slots)) return;
+    const total = itm.slots.length;
+    const sIdx = Math.min(Math.max(Game.activeSlotIdx || 0, 0), total - 1);
+
+    itm.slots.forEach((_, idx) => {
+      const b = document.getElementById(`sblank-${idx}`);
+      if (!b) return;
+      const val = Game.slotAnswers[idx];
+      const isFocused = (idx === sIdx && !Game.slotSubmitted);
+      if (val) {
+        b.innerText = val;
+        b.classList.add('filled');
+        b.style.borderBottomStyle = 'solid';
+        b.style.color = isFocused ? 'var(--gold)' : 'var(--primary)';
+        b.style.borderColor = isFocused ? 'var(--gold)' : 'var(--primary)';
+        b.style.boxShadow = isFocused ? '0 0 10px rgba(251,191,36,0.45)' : 'none';
+      } else {
+        b.innerText = `#${idx + 1} ?`;
+        b.classList.remove('filled');
+        b.style.borderBottomStyle = 'dashed';
+        b.style.color = isFocused ? 'var(--gold)' : 'var(--text-sub)';
+        b.style.borderColor = isFocused ? 'var(--gold)' : '';
+        b.style.boxShadow = isFocused ? '0 0 10px rgba(251,191,36,0.45)' : 'none';
+      }
+    });
+
+    const box = document.getElementById('slot-quiz-box');
+    if (!box) return;
+    const allFilled = !Game.slotAnswers.includes(null);
+    const activeSlot = itm.slots[sIdx];
+    const opts = Game.slotShuffledOpts[sIdx] || activeSlot.opts || [];
+    const letters = ['A', 'B', 'C', 'D'];
+    const currentVal = Game.slotAnswers[sIdx];
+    const isBoss = (Game.activeSlotContext === 'boss');
+
+    const statusLine = allFilled
+      ? `<div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:10px; text-align:center;">✅ Semua ${total} kolom terisi! Ketuk kolom untuk ubah, atau tekan Eksekusi.</div>`
+      : `<div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:10px; text-align:center;">⚡ Mengisi Kolom #${sIdx + 1} dari ${total} • Pilih bentuk kata yang tepat:</div>`;
+
+    box.innerHTML = `
+      <div class="partikel-action-area animate-slide">
+        ${statusLine}
+        <div class="quiz-options-grid">
+          ${opts.map((opt, oIdx) => {
+            const kVal = typeof opt === 'object' ? opt.k : String(opt);
+            const rVal = typeof opt === 'object' ? (opt.r || opt.k) : String(opt);
+            const isSelected = (currentVal === kVal);
+            const isTarget = Game.slotIsScouter && kVal === activeSlot.ans;
+            const rubyHtml = Engine.buildRubyFormat(kVal, rVal, null, Game.slotIsPro);
+            const safeK = kVal.replace(/'/g, "\\'");
+            const selStyle = isSelected
+              ? 'border-color: var(--primary); background: rgba(56,189,248,0.14);'
+              : (isTarget ? 'border-color: var(--gold); box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);' : '');
+            return `
+              <button type="button" class="quiz-choice-btn ${Game.slotExtraBtnCls || ''}" style="${selStyle}" onclick="Action.pickSlotOption(${sIdx}, '${safeK}', event)">
+                <span class="quiz-choice-pill">${letters[oIdx] || '◆'}</span>
+                <span class="quiz-choice-text">${rubyHtml}${isTarget ? ' <span class="scouter-tag">👓 RADAR</span>' : ''}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <button type="button" class="btn ${allFilled ? '' : 'hidden'} ${isBoss ? 'btn-boss-strike' : ''}" id="btn-submit" style="margin-top:12px;" onclick="Action.submitSlots(event)">${isBoss ? '💥 HANTAM BOS' : 'EKSEKUSI JAWABAN'}</button>
+      </div>
+    `;
+  },
+  submitSlots: (evt) => {
+    const itm = Game.activeSlotItem;
+    if (!itm || !Array.isArray(itm.slots)) return;
+    if (Game.slotAnswers.includes(null)) {
+      const firstEmpty = Game.slotAnswers.indexOf(null);
+      Action.focusSlot(firstEmpty);
+      UI.showToast(`Lengkapi Kolom #${firstEmpty + 1} terlebih dahulu!`, 'error');
+      return;
+    }
+
+    Game.slotSubmitted = true;
+    const allCorrect = itm.slots.every((s, idx) => Game.slotAnswers[idx] === s.ans);
+    const keyStr = itm.slots.map(s => s.ans).join(' • ');
+
+    itm.slots.forEach((s, idx) => {
+      const b = document.getElementById(`sblank-${idx}`);
+      if (!b) return;
+      const ok = (Game.slotAnswers[idx] === s.ans);
+      b.style.color = ok ? 'var(--success)' : 'var(--danger)';
+      b.style.borderColor = ok ? 'var(--success)' : 'var(--danger)';
+      b.style.boxShadow = 'none';
+    });
+
+    document.querySelectorAll('#input-area .quiz-choice-btn').forEach(b => { b.disabled = true; });
+    if (navigator.vibrate) try { navigator.vibrate(allCorrect ? 30 : [50, 40, 50]); } catch(_) {}
+
+    const ctx = Game.activeSlotContext;
+    if (ctx === 'dojo') {
+      if (!allCorrect) Game.slotSubmitted = false;
+      Dojo.handleDojoResult(allCorrect, keyStr, evt);
+    } else if (ctx === 'boss') {
+      Boss.handleResult(allCorrect, keyStr, evt);
+    } else {
+      if (!allCorrect && Game.hasShield) Game.slotSubmitted = false;
+      UI.showResult(allCorrect, keyStr, evt);
+    }
   },
   checkVerb: (selKanji, corKanji, evt) => {
     const isCorrect = Action.applyVerbChoiceFeedback(selKanji, corKanji, evt);

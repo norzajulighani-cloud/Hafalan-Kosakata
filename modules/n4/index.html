@@ -138,7 +138,7 @@
               <span class="shop-card-name">Gulungan Intel</span>
               <span class="shop-card-owned" id="owned-intel">Tas: 0</span>
             </div>
-            <div class="shop-card-desc">Bocorkan arti percakapan bahasa Indonesia pada Tab Perubahan KK.</div>
+            <div class="shop-card-desc">Bocorkan arti percakapan bahasa Indonesia pada Tab Perubahan Kata.</div>
           </div>
           <div class="shop-card-action">
             <button class="btn-buy" onclick="RPG.buyToInventory('intel', 200)">200 🪙</button>
@@ -254,7 +254,7 @@
               <span class="shop-card-name">Lensa Scouter</span>
               <span class="shop-card-owned badge-relic">Relik Pasif</span>
             </div>
-            <div class="shop-card-desc">Mendeteksi &amp; menyorot <b>bentuk kata kerja benar</b> otomatis 1x setiap sesi harian.</div>
+            <div class="shop-card-desc">Mendeteksi &amp; menyorot <b>bentuk kata benar</b> otomatis 1x setiap sesi harian.</div>
           </div>
           <div class="shop-card-action">
             <button class="btn-buy btn-relic" id="btn-buy-relic-scouter" onclick="RPG.buyRelic('scouter', 500)">500 🪙</button>
@@ -488,7 +488,7 @@
         <div class="dojo-filter-chips">
           <button type="button" class="dojo-chip active" id="dchip-all" onclick="Dojo.setFilter('all')">Semua (<span
               id="dchip-all-count">0</span>)</button>
-          <button type="button" class="dojo-chip" id="dchip-partikel" onclick="Dojo.setFilter('partikel')">Perubahan KK
+          <button type="button" class="dojo-chip" id="dchip-partikel" onclick="Dojo.setFilter('partikel')">Perubahan Kata
             (<span id="dchip-partikel-count">0</span>)</button>
           <button type="button" class="dojo-chip" id="dchip-arti" onclick="Dojo.setFilter('arti')">Arti (<span
               id="dchip-arti-count">0</span>)</button>
@@ -858,7 +858,7 @@
     <div class="nav-tabs animate-slide" style="animation-delay: 0.2s;">
       <button class="tab-btn active" id="tab-hafalan" onclick="UI.switchTab('hafalan')">📖 Hafalan</button>
       <button class="tab-btn" id="tab-belajar" onclick="UI.switchTab('belajar')">📚 Pola</button>
-      <button class="tab-btn locked" id="tab-partikel" onclick="UI.switchTab('partikel')">⚡ Perubahan KK</button>
+      <button class="tab-btn locked" id="tab-partikel" onclick="UI.switchTab('partikel')">⚡ Perubahan Kata</button>
       <button class="tab-btn locked" id="tab-arti" onclick="UI.switchTab('arti')">🇮🇩 Arti</button>
     </div>
 
@@ -893,8 +893,8 @@
     };
     firebase.initializeApp(firebaseConfig);
   </script>
-  <script src="data.js?v=1.0"></script>
-  <script src="script.js?v=1.0"></script>
+  <script src="data.js?v=1.1"></script>
+  <script src="script.js?v=1.1"></script>
 </body>
 
 </html>
