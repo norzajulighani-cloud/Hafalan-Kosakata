@@ -18,7 +18,7 @@ const Engine = {
     if(!k) return "";
     const cls = isPro ? 'pro-locked' : '';
     
-    if (k === r || !r) {
+    if (k === r || !r || !/[\u4E00-\u9FAF\u3400-\u4DBF]/.test(k)) {
         if (a && !isPro) return `<ruby class="${cls}" onclick="this.classList.toggle('show')">${k}<div class="arti-hint">${a}</div></ruby>`;
         return k; 
     }
