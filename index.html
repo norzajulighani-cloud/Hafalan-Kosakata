@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>YOMIKATA V10.6</title>
-  <link rel="stylesheet" href="style.css?v=10.24">
+  <link rel="stylesheet" href="style.css?v=10.25">
 </head>
 
 <body>
@@ -158,22 +158,22 @@
           </div>
         </div>
 
-        <!-- Node 2: N4 (Terkunci) -->
-        <div class="pathway-node node-n4 locked" onclick="UI.showN4ModuleNotice()">
-          <div class="node-marker marker-n4">
+        <!-- Node 2: N4 (Terbuka untuk Semua Pengguna) -->
+        <div class="pathway-node node-n4" id="portal-node-n4" onclick="window.location.href='modules/n4/index.html'">
+          <div class="node-marker marker-n4 active">
             <span class="node-num">02</span>
-            <div class="node-lock-icon">🔒</div>
+            <div class="node-pulse-active"></div>
           </div>
           <div class="node-body">
             <div class="node-meta">
               <span class="node-stage-tag">TAHAP 2 • MENENGAH BAWAH</span>
-              <span class="node-status-pill status-locked">🔒 TERKUNCI</span>
+              <span class="node-status-pill" style="color:var(--success); background:rgba(34,197,94,0.15); border:1px solid rgba(34,197,94,0.3);">● SIAP DIMASUKI</span>
             </div>
             <div class="node-title-row">
               <h2 class="node-title">Modul JLPT N4</h2>
               <span class="node-kanji-glyph">四級</span>
             </div>
-            <p class="node-desc">Konjugasi lanjutan, bentuk pasif, kausatif, syarat (tara/ba/to) & ekspedisi N4.</p>
+            <p class="node-desc">Mood &amp; konjugasi lanjutan, percakapan kompleks, kuis perubahan kata kerja &amp; ekspedisi N4.</p>
           </div>
         </div>
       </div>
@@ -1165,7 +1165,7 @@
     };
     firebase.initializeApp(firebaseConfig);
   </script>
-  <script src="script.js?v=10.24"></script>
+  <script src="script.js?v=10.25"></script>
 </body>
 
 </html>
