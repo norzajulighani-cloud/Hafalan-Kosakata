@@ -6,7 +6,16 @@ const N4_SYLLABUS = [
   "Mood dalam Bahasa Jepang & KK Bentuk Maksud (〜よう / と思います・思っています)", // Day 1
   "KK(Kamus / Nai) つもりです & Variasi Ekspresi Maksud/Keinginan", // Day 2
   "KK(Bentuk Te) + みます (Mencoba Melakukan & Kombinasinya)", // Day 3
-  "KK(Bentuk Te) + ほしいです & もらいたいです (Keinginan ke Orang Lain / Keadaan)" // Day 4
+  "KK(Bentuk Te) + ほしいです & もらいたいです (Keinginan ke Orang Lain / Keadaan)", // Day 4
+  "Saran & Nasihat: 〜た/ない ほうがいいです & Kata Tanya + 〜たらいいですか", // Day 5
+  "Perkiraan & Konfirmasi: Kalimat(Biasa) + でしょう / だろう", // Day 6
+  "Kemungkinan Kecil: Kalimat(Biasa) + かもしれません / かもしれない", // Day 7
+  "Kesan & Gejala Penglihatan: KK(Masu) / KS + そうです (dan Bentuk Negatif)", // Day 8
+  "Dugaan Situasi & Perumpamaan: Kalimat(Biasa) + ようです / みたいです", // Day 9
+  "Kabar Angin, Situasi & Ciri Khas: Kalimat(Biasa) / KB + らしいです", // Day 10
+  "Menyampaikan Informasi: Kalimat(Biasa) + そうです ('Katanya' & によると)", // Day 11
+  "Keyakinan & Alasan Kuat: Kalimat(Biasa) + はずです / はずがありません / はずでした", // Day 12
+  "Berlebihan ('Terlalu'): KK(Masu) / KS(hapus i) / KS-na + すぎます" // Day 13
 ];
 
 function _n4CleanTok(tok) {
@@ -100,7 +109,8 @@ function buildN4Item(cfg) {
 
     if (_n4SpeakerTok(jWord)) {
       const normSpeaker = jWord.replace(/：$/, ':');
-      seg.text = (speakerTurnIdx === 0 ? '' : '<br>') + `<b>${normSpeaker}</b> `;
+      seg.text = (speakerTurnIdx ===
+        0 ? '' : '<br>') + `<b>${normSpeaker}</b> `;
       speakerTurnIdx++;
     } else if (jWord !== rWord && /[\u4E00-\u9FAF\u3400-\u4DBF]/.test(jWord)) {
       seg.k = jWord;
@@ -1605,6 +1615,3345 @@ const N4_DB = {
       {
         title: "3. Pola Tambahan: KK(Bentuk Te) + もらいたいです",
         content: "Untuk menyatakan 'ingin orang lain melakukan sesuatu (untuk kita)', kita juga bisa memakai:\n\n• KB(orang) に KK(Te) もらいたいです\n• Contoh:\n  - 彼に来てもらいたいです (Saya ingin dia datang).\n  - ケンさんにこの仕事を手伝ってもらいたいです (Saya ingin Ken membantu pekerjaan ini).\n  - お金を返してもらいたいです (Saya ingin uang saya dikembalikan)."
+      }
+    ]
+  },
+
+  day5: {
+    hafalan: [
+      { k: "ほうがいいです", r: "ほうがいいです", a: "lebih baik (memberi saran melakukan / tidak melakukan)" },
+      { k: "たらいいですか", r: "たらいいですか", a: "sebaiknya harus ...? (meminta saran)" },
+      { k: "たらいいですよ", r: "たらいいですよ", a: "sebaiknya ... saja (memberi saran)" },
+      { k: "薬", r: "くすり", a: "obat" },
+      { k: "お酒", r: "おさけ", a: "minuman keras / sake" },
+      { k: "ローマ字", r: "ローマじ", a: "huruf Romaji / alfabet" },
+      { k: "つきあいます", r: "つきあいます", a: "bergaul / menemani / berpacaran" },
+      { k: "ゴミ", r: "ゴミ", a: "sampah" },
+      { k: "ゴミ箱", r: "ゴミばこ", a: "tempat sampah" },
+      { k: "捨てます", r: "すてます", a: "membuang" },
+      { k: "電車を降ります", r: "でんしゃをおります", a: "turun dari kereta" },
+      { k: "留学制度", r: "りゅうがくせいど", a: "sistem belajar di luar negeri / beasiswa" },
+      { k: "利用します", r: "りようします", a: "memanfaatkan / menggunakan" },
+      { k: "デポック", r: "デポック", a: "Depok" },
+      { k: "どちら", r: "どちら", a: "yang mana (kata tanya)" },
+      { k: "どうしたら", r: "どうしたら", a: "sebaiknya bagaimana" },
+      { k: "アドバイス", r: "アドバイス", a: "nasihat / saran" },
+      { k: "方法", r: "ほうほう", a: "cara / metode" },
+      { k: "選びます", r: "えらびます", a: "memilih" },
+      { k: "決めます", r: "きめます", a: "memutuskan" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 さっき から 頭 が 痛くて つらい です。 ケンジ: 大丈夫 です か。 無理 を しないで、 早く 薬 を 飲んだ ほうがいい です よ。 ブディ: はい、 今 すぐ 飲んで みよう と 思います。",
+        ro: "ブディ: ケンジさん、 さっき から あたま が いたくて つらい です。 ケンジ: だいじょうぶ です か。 むり を しないで、 はやく くすり を のんだ ほうがいい です よ。 ブディ: はい、 いま すぐ のんで みよう と おもいます。",
+        id: "Budi: Kenji, sejak tadi kepalaku sakit dan terasa berat. | Kenji: Apakah baik-baik saja? Jangan memaksakan diri, sebaiknya segera minum obat lho. | Budi: Ya, saya berniat langsung mencoba meminumnya sekarang.",
+        slots: [
+          { target: "痛くて", opts: ["痛い|いたい", "痛く|いたく", "痛くて|いたくて", "痛かった|いたかった"] },
+          { target: "飲んだ", opts: ["飲む|のむ", "飲んで|のんで", "飲んだ|のんだ", "飲まない|のまない"] },
+          { target: "みよう と", opts: ["みると|みると", "みようと|みようと", "みてと|みてと", "みたと|みたと"] }
+        ],
+        u: "早く 薬 を 飲んだ ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya segera minum obat lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 顔色 が 悪くて 寒そう です ね。 熱 が ある の かもしれません。 ユミ: ええ、 少し 休み たい です。 さくら: 今日 は 授業 を 休んで、 すぐ 家 に 帰った ほうがいい です よ。",
+        ro: "さくら: ユミさん、 かおいろ が わるくて さむそう です ね。 ねつ が ある の かもしれません。 ユミ: ええ、 すこし やすみ たい です。 さくら: きょう は じゅぎょう を やすんで、 すぐ いえ に かえった ほうがいい です よ。",
+        id: "Sakura: Yumi, wajahmu pucat dan terlihat kedinginan ya. Mungkin kamu demam. | Yumi: Ya, saya ingin istirahat sebentar. | Sakura: Hari ini sebaiknya kamu libur kuliah dan langsung pulang ke rumah lho.",
+        slots: [
+          { target: "悪くて", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪かった|わるかった"] },
+          { target: "帰った", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰らない|かえらない"] },
+          { target: "ほうがいい です", opts: ["ほうがいいです|ほうがいいです", "たらいいですか|たらいいですか", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "すぐ 家 に 帰った ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "langsung pulang ke rumah lho"
+      }),
+      buildN4Item({
+        jp: "リナ: タロウさん、 日本 の 会社 に 送る 書類 が できました よ。 タロウ: きれい な 字 です ね。 でも、 名前 の 所 は 漢字 で 書いた ほうがいい です。 リナ: わかりました。 ローマ字 で 書かない ほうがいい です ね。",
+        ro: "リナ: タロウさん、 にほん の かいしゃ に おくる しょるい が できました よ。 タロウ: きれい な じ です ね。 でも、 なまえ の ところ は かんじ で かいた ほうがいい です。 リナ: わかりました。 ローマじ で かかない ほうがいい です ね。",
+        id: "Rina: Taro, dokumen yang akan dikirim ke perusahaan Jepang sudah selesai lho. | Taro: Tulisan yang rapi ya. Tetapi, bagian nama sebaiknya ditulis dengan Kanji. | Rina: Mengerti. Lebih baik tidak menulisnya dengan huruf Romaji ya.",
+        slots: [
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "書いた", opts: ["書く|かく", "書いて|かいて", "書いた|かいた", "書かない|かかない"] },
+          { target: "書かない", opts: ["書く|かく", "書いて|かいて", "書いた|かいた", "書かない|かかない"] }
+        ],
+        u: "ローマ字 で 書かない ほうがいい です ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Lebih baik tidak menulisnya dengan huruf Romaji ya"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 金曜日 の 夜 に みんな と 飲み に 行きません か。 タロウ: うーん、 最近 胃 の 調子 が 悪くて、 病院 に 行った ばかり です。 ブディ: それ なら、 今週 は お酒 を 飲まない ほうがいい です ね。",
+        ro: "ブディ: タロウさん、 きんようび の よる に みんな と のみ に いきません か。 タロウ: うーん、 さいきん い の ちょうし が わるくて、 びょういん に いった ばかり です。 ブディ: それ なら、 こんしゅう は おさけ を のまない ほうがいい です ね。",
+        id: "Budi: Taro, Jumat malam mau pergi minum bersama teman-teman? | Taro: Hmm, akhir-akhir ini kondisi lambungku kurang baik dan baru saja ke rumah sakit. | Budi: Kalau begitu, minggu ini lebih baik tidak minum minuman keras ya.",
+        slots: [
+          { target: "悪くて", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪かった|わるかった"] },
+          { target: "行った", opts: ["行く|いく", "行って|いって", "行った|いった", "行かない|いかない"] },
+          { target: "飲まない", opts: ["飲む|のむ", "飲んで|のんで", "飲んだ|のんだ", "飲まない|のまない"] }
+        ],
+        u: "今週 は お酒 を 飲まない ほうがいい です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "minggu ini lebih baik tidak minum minuman keras ya"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 昨日 駅 で 会った 変 な 人 から、 また メッセージ が 来ました。 シタ: えっ、 危ない 人 かもしれません よ。 あまり 彼 と つきあわない ほうがいい です。 アユ: そうです ね、 連絡 しない つもり です。",
+        ro: "アユ: シタさん、 きのう えき で あった へん な ひと から、 また メッセージ が きました。 シタ: えっ、 あぶない ひと かもしれません よ。 あまり かれ と つきあわない ほうがいい です。 アユ: そうです ね、 れんらく しない つもり です。",
+        id: "Ayu: Sita, dari orang aneh yang kutemui di stasiun kemarin, datang pesan lagi. | Sita: Eh, mungkin itu orang berbahaya lho. Lebih baik kamu tidak terlalu bergaul dengannya. | Ayu: Benar juga ya, saya bermaksud untuk tidak menghubunginya.",
+        slots: [
+          { target: "変 な", opts: ["変|へん", "変な|へんな", "変で|へんで", "変だ|へんだ"] },
+          { target: "危ない", opts: ["危ない|あぶない", "危なく|あぶなく", "危なくて|あぶなくて", "危なかった|あぶなかった"] },
+          { target: "つきあわない", opts: ["つきあう|つきあう", "つきあわない|つきあわない", "つきあった|つきあった", "つきあおう|つきあおう"] }
+        ],
+        u: "あまり 彼 と つきあわない ほうがいい です。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Lebih baik kamu tidak terlalu bergaul dengannya"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 明後日 の 試験 に 合格 する ため に、 いい 方法 は ありません か。 ブディ: 毎日 少し ずつ 練習 する 方法 が いちばん です。 ケンジ: ありがとう。 いい アドバイス を もらいました から、 復習 した ほうがいい です ね。",
+        ro: "ケンジ: ブディさん、 あさって の しけん に ごうかく する ため に、 いい ほうほう は ありません か。 ブディ: まいにち すこし ずつ れんしゅう する ほうほう が いちばん です。 ケンジ: ありがとう。 いい アドバイス を もらいました から、 ふくしゅう した ほうがいい です ね。",
+        id: "Kenji: Budi, demi lulus ujian lusa, apakah ada cara yang bagus? | Budi: Cara berlatih sedikit demi sedikit setiap hari adalah yang terbaik. | Kenji: Terima kasih. Karena sudah mendapat saran yang bagus, sebaiknya saya mengulang pelajaran ya.",
+        slots: [
+          { target: "いい", opts: ["いい|いい", "よく|よく", "よくて|よくて", "よかった|よかった"] },
+          { target: "もらいました", opts: ["もらう|もらう", "もらって|もらって", "もらいました|もらいました", "もらおう|もらおう"] },
+          { target: "した", opts: ["する|する", "して|して", "した|した", "しない|しない"] }
+        ],
+        u: "いい アドバイス を もらいました から、 復習 した ほうがいい です ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Karena sudah mendapat saran yang bagus, sebaiknya saya mengulang pelajaran ya"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 この 新しい 部屋 は 広い です が、 少し 暗い です ね。 どちら を 選びます か。 ケンジ: よく 考えて から 決めます。 高い 買い物 です から、 急いで 決めない ほうがいい です よ。",
+        ro: "タロウ: ケンジさん、 この あたらしい へや は ひろい です が、 すこし くらい です ね。 どちら を えらびます か。 ケンジ: よく かんがえて から きめます。 たかい かいもの です から、 いそいで きめない ほうがいい です よ。",
+        id: "Taro: Kenji, kamar baru ini luas tetapi agak gelap ya. Kamu memilih yang mana? | Kenji: Saya memutuskan setelah memikirkannya baik-baik. Karena ini belanja yang mahal, lebih baik tidak memutuskan dengan terburu-buru lho.",
+        slots: [
+          { target: "広い", opts: ["広い|ひろい", "広く|ひろく", "広くて|ひろくて", "広かった|ひろかった"] },
+          { target: "暗い", opts: ["暗い|くらい", "暗く|くらく", "暗くて|くらくて", "暗かった|くらかった"] },
+          { target: "決めない", opts: ["決める|きめる", "決めて|きめて", "決めた|きめた", "決めない|きめない"] }
+        ],
+        u: "急いで 決めない ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "lebih baik tidak memutuskan dengan terburu-buru lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 部長 に 仕事 の アドバイス を 言いたい です が、 「したほうがいい」 を 使って も いい です か。 ケンジ: うーん、 目上 の 人 に 直接 使う の は 失礼 らしい です よ。 ブディ: そうです か！ じゃあ、 丁寧 な 言い方 を 選んだ ほうがいい です ね。",
+        ro: "ブディ: ケンジさん、 ぶちょう に しごと の アドバイス を いいたい です が、 「したほうがいい」 を つかって も いい です か。 ケンジ: うーん、 めうえ の ひと に ちょくせつ つかう の は しつれい らしい です よ。 ブディ: そうです か！ じゃあ、 ていねい な いいかた を えらんだ ほうがいい です ね。",
+        id: "Budi: Kenji, saya ingin memberi saran pekerjaan kepada kepala departemen, apakah boleh memakai 'shita hou ga ii'? | Kenji: Hmm, kabarnya memakai secara langsung ke orang yang lebih tinggi jabatannya itu tidak sopan lho. | Budi: Begitu ya! Kalau begitu, sebaiknya memilih cara bicara yang sopan ya.",
+        slots: [
+          { target: "失礼", opts: ["失礼|しつれい", "失礼な|しつれいな", "失礼で|しつれいで", "失礼だ|しつれいだ"] },
+          { target: "丁寧 な", opts: ["丁寧|ていねい", "丁寧な|ていねいな", "丁寧で|ていねいで", "丁寧だ|ていねいだ"] },
+          { target: "選んだ", opts: ["選ぶ|えらぶ", "選んで|えらんで", "選んだ|えらんだ", "選ばない|えらばない"] }
+        ],
+        u: "丁寧 な 言い方 を 選んだ ほうがいい です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya memilih cara bicara yang sopan ya"
+      }),
+      buildN4Item({
+        jp: "母: ブディ、 机 の 上 に 飲み物 の ゴミ が そのまま 置いて あります よ。 ブディ: あっ、 ごめんなさい。 すぐ 片付けます。 母: 虫 が 来ます から、 食べ終わった ゴミ は すぐ ゴミ箱 に 捨てた ほうがいい です よ。",
+        ro: "はは: ブディ、 つくえ の うえ に のみもの の ゴミ が そのまま おいて あります よ。 ブディ: あっ、 ごめんなさい。 すぐ かたづけます。 はは: むし が きます から、 たべおわった ゴミ は すぐ ゴミばこ に すてた ほうがいい です よ。",
+        id: "Ibu: Budi, di atas meja ada sampah minuman yang dibiarkan begitu saja lho. | Budi: Oh, maaf. Segera kubereskan. | Ibu: Karena serangga akan datang, sampah yang sudah selesai dimakan sebaiknya langsung dibuang ke tempat sampah lho.",
+        slots: [
+          { target: "置いて", opts: ["置く|おく", "置いて|おいて", "置いた|おいた", "置かない|おかない"] },
+          { target: "捨てた", opts: ["捨てる|すてる", "捨てて|すてて", "捨てた|すてた", "捨てない|すてない"] },
+          { target: "ほうがいい です", opts: ["ほうがいいです|ほうがいいです", "たらいいですか|たらいいですか", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "すぐ ゴミ箱 に 捨てた ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya langsung dibuang ke tempat sampah lho"
+      }),
+      buildN4Item({
+        jp: "シタ: アユさん、 もう 夜 の 十時 です が、 今 から コーヒー を 飲みます か。 アユ: ええ、 眠い です から、 一杯 だけ 飲もう と 思います。 シタ: 夜 眠れなく なる かもしれません から、 今 は 飲まない ほうがいい です よ。",
+        ro: "シタ: アユさん、 もう よる の じゅうじ です が、 いま から コーヒー を のみます か。 アユ: ええ、 ねむい です から、 いっぱい だけ のもう と おもいます。 シタ: よる ねむれなく なる かもしれません から、 いま は のまない ほうがいい です よ。",
+        id: "Sita: Ayu, sekarang sudah jam sepuluh malam, apakah kamu mau minum kopi sekarang? | Ayu: Ya, karena mengantuk, saya berniat minum satu cangkir saja. | Sita: Karena mungkin nanti malam jadi tidak bisa tidur, sebaiknya sekarang tidak minum lho.",
+        slots: [
+          { target: "眠い", opts: ["眠い|ねむい", "眠く|ねむく", "眠くて|ねむくて", "眠かった|ねむかった"] },
+          { target: "飲もう と", opts: ["飲むと|のむと", "飲もうと|のもうと", "飲んでと|のんでと", "飲んだと|のんだと"] },
+          { target: "飲まない", opts: ["飲む|のむ", "飲んで|のんで", "飲んだ|のんだ", "飲まない|のまない"] }
+        ],
+        u: "今 は 飲まない ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya sekarang tidak minum lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 ここ の 部屋 は ゴミ箱 が いくつ か あります ね。 どこ に ゴミ を 捨てたら いい です か。 ケンジ: 分別 が 必要 です から、 燃える ゴミ は 緑 の ゴミ箱 に 捨てて ください。",
+        ro: "ブディ: ケンジさん、 ここ の へや は ゴミばこ が いくつ か あります ね。 どこ に ゴミ を すてたら いい です か。 ケンジ: ぶんべつ が ひつよう です から、 もえる ゴミ は みどり の ゴミばこ に すてて ください。",
+        id: "Budi: Kenji, ruangan di sini ada beberapa tempat sampah ya. Sebaiknya saya membuang sampah di mana? | Kenji: Karena perlu pemilahan, tolong buang sampah yang bisa dibakar di tempat sampah hijau.",
+        slots: [
+          { target: "捨てたら", opts: ["捨てる|すてる", "捨てて|すてて", "捨てた|すてた", "捨てたら|すてたら"] },
+          { target: "いい です か", opts: ["いいですか|いいですか", "いいですよ|いいですよ", "ほうがいいです|ほうがいいです", "ほしいです|ほしいです"] },
+          { target: "捨てて", opts: ["捨てる|すてる", "捨てて|すてて", "捨てた|すてた", "捨てたら|すてたら"] }
+        ],
+        u: "どこ に ゴミ を 捨てたら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Sebaiknya saya membuang sampah di mana?"
+      }),
+      buildN4Item({
+        jp: "アユ: ケンジさん、 来週 インドネシア 大学 へ 行く 予定 です。 どこ で 電車 を 降りたら いい です か。 ケンジ: そう です ね、 デポック 駅 で 降りて ください。 駅 から 近い です よ。",
+        ro: "アユ: ケンジさん、 らいしゅう インドネシア だいがく へ いく よてい です。 どこ で でんしゃ を おりたら いい です か。 ケンジ: そう です ね、 デポック えき で おりて ください。 えき から ちかい です よ。",
+        id: "Ayu: Kenji, minggu depan saya dijadwalkan pergi ke Universitas Indonesia. Sebaiknya saya turun dari kereta di mana? | Kenji: Sebentar ya, tolong turun di stasiun Depok. Dekat dari stasiun lho.",
+        slots: [
+          { target: "降りたら", opts: ["降りる|おりる", "降りて|おりて", "降りた|おりた", "降りたら|おりたら"] },
+          { target: "降りて", opts: ["降りる|おりる", "降りて|おりて", "降りた|おりた", "降りたら|おりたら"] },
+          { target: "近い", opts: ["近い|ちかい", "近く|ちかく", "近くて|ちかくて", "近かった|ちかかった"] }
+        ],
+        u: "どこ で 電車 を 降りたら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Sebaiknya saya turun dari kereta di mana?"
+      }),
+      buildN4Item({
+        jp: "ブディ: 課長、 今 の 資料 の 整理 は 全部 終わりました。 次 は 何 を したら いい です か。 課長: 仕事 が 早い です ね！ じゃあ、 デウィさん を 手伝って ください。 彼女 は まだ 忙しそう です。",
+        ro: "ブディ: かちょう、 いま の しりょう の せいり は ぜんぶ おわりました。 つぎ は なに を したら いい です か。 かちょう: しごと が はやい です ね！ じゃあ、 デウィさん を てつだって ください。 かのじょ は まだ いそがしそう です。",
+        id: "Budi: Kepala Bagian, perapian dokumen yang tadi sudah selesai semua. Berikutnya sebaiknya saya melakukan apa? | Kepala Bagian: Kerjamu cepat ya! Kalau begitu, tolong bantu Dewi. Dia masih terlihat sibuk.",
+        slots: [
+          { target: "したら", opts: ["する|する", "して|して", "した|した", "したら|したら"] },
+          { target: "早い", opts: ["早い|はやい", "早く|はやく", "早くて|はやくて", "早かった|はやかった"] },
+          { target: "手伝って", opts: ["手伝う|てつだう", "手伝って|てつだって", "手伝った|てつだった", "手伝ったら|てつだったら"] }
+        ],
+        u: "何 を したら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya saya melakukan apa?"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 今度 新しい お客さん の 会社 へ 挨拶 に 行く 予定 です。 誰 と 行ったら いい です か。 ケンジ: そう です ね、 経験 が 多い ケンさん と 行ったら いい です よ。",
+        ro: "たろう: ケンジさん、 こんど あたらしい おきゃくさん の かいしゃ へ あいさつ に いく よてい です。 だれ と いったら いい です か。 ケンジ: そう です ね、 けいけん が おおい ケンさん と いったら いい です よ。",
+        id: "Taro: Kenji, nanti saya dijadwalkan pergi memberi salam ke perusahaan klien baru. Sebaiknya saya pergi dengan siapa? | Kenji: Sebentar ya, saya sarankan kamu pergi dengan Ken yang berpengalaman banyak.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "行ったら", opts: ["行く|いく", "行って|いって", "行った|いった", "行ったら|いったら"] },
+          { target: "いい です よ", opts: ["いいですよ|いいですよ", "いいですか|いいですか", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "誰 と 行ったら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Sebaiknya saya pergi dengan siapa?"
+      }),
+      buildN4Item({
+        jp: "リナ: 先生、 明日 の 午後 に 書類 を 出したい です。 いつ そちら に 行ったら いい です か。 先生: 午前 中 は 会議 が あります から、 十二時 に 来たら いい です よ。",
+        ro: "リナ: せんせい、 あした の ごご に しょるい を だしたい です。 いつ そちら に いったら いい です か。 せんせい: ごぜん ちゅう は かいぎ が あります から、 じゅうにじ に きたら いい です よ。",
+        id: "Rina: Guru, besok siang saya ingin menyerahkan dokumen. Sebaiknya kapan saya pergi ke situ? | Guru: Karena pagi hari ada rapat, saya menyarankan kamu datang jam dua belas saja.",
+        slots: [
+          { target: "行ったら", opts: ["行く|いく", "行って|いって", "行った|いった", "行ったら|いったら"] },
+          { target: "来たら", opts: ["来る|くる", "来て|きて", "来た|きた", "来たら|きたら"] },
+          { target: "いい です よ", opts: ["いいですよ|いいですよ", "いいですか|いいですか", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "十二時 に 来たら いい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya menyarankan kamu datang jam dua belas saja"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 来週 デポック の 新しい 美術館 へ 行きます ね。 何 で そこ に 行ったら いい です か。 ケンジ: 車 は 道 が 混んで いて 大変 です から、 電車 で 行ったら いい です よ。",
+        ro: "ブディ: ケンジさん、 らいしゅう デポック の あたらしい びじゅつかん へ いきます ね。 なに で そこ に いったら いい です か。 ケンジ: くるま は みち が こんで いて たいへん です から、 でんしゃ で いったら いい です よ。",
+        id: "Budi: Kenji, minggu depan kita pergi ke museum seni baru di Depok ya. Sebaiknya pergi ke sana dengan apa? | Kenji: Karena naik mobil jalannya macet dan merepotkan, saya menyarankan pergi dengan kereta saja.",
+        slots: [
+          { target: "行ったら", opts: ["行く|いく", "行って|いって", "行った|いった", "行ったら|いったら"] },
+          { target: "大変 です", opts: ["大変|たいへん", "大変な|たいへんな", "大変で|たいへんで", "大変です|たいへんです"] },
+          { target: "いい です よ", opts: ["いいですよ|いいですよ", "いいですか|いいですか", "ほうがいいです|ほうがいいです", "つもりです|つもりです"] }
+        ],
+        u: "電車 で 行ったら いい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya menyarankan pergi dengan kereta saja"
+      }),
+      buildN4Item({
+        jp: "シタ: 先生、 私 は 卒業 したら ぜひ 日本 に 行きたい です。 どうしたら いい です か。 先生: 大学 に いい 留学制度 が あります よ。 まず 留学制度 を 利用 したら いい です よ。",
+        ro: "シタ: せんせい、 わたし は そつぎょう したら ぜひ にほん に いきたい です。 どうしたら いい です か。 せんせい: だいがく に いい りゅうがくせいど が あります よ。 まず りゅうがくせいど を りよう したら いい です よ。",
+        id: "Sita: Guru, setelah lulus nanti saya sangat ingin pergi ke Jepang. Sebaiknya harus bagaimana? | Guru: Di universitas ada sistem beasiswa yang bagus lho. Pertama coba manfaatkan sistem beasiswa itu saja.",
+        slots: [
+          { target: "行きたい", opts: ["行く|いく", "行って|いって", "行きたい|いきたい", "行こう|いこう"] },
+          { target: "どうしたら", opts: ["どうしたら|どうしたら", "どうして|どうして", "どうした|どうした", "どうする|どうする"] },
+          { target: "利用 したら", opts: ["利用する|りようする", "利用して|りようして", "利用した|りようした", "利用したら|りようしたら"] }
+        ],
+        u: "まず 留学制度 を 利用 したら いい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Pertama coba manfaatkan sistem beasiswa itu saja"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 この 赤い カバン と 青い カバン、 どちら を 選んだら いい です か。 さくら: 毎日 学校 で 使う なら、 丈夫 で 軽い 青い ほう を 選んだ ほうがいい です よ。",
+        ro: "ユミ: さくらさん、 この あかい カバン と あおい カバン、 どちら を えらんだら いい です か。 さくら: まいにち がっこう で つかう なら、 じょうぶ で かるい あおい ほう を えらんだ ほうがいい です よ。",
+        id: "Yumi: Sakura, tas merah ini dan tas biru ini, sebaiknya saya memilih yang mana? | Sakura: Kalau dipakai di sekolah setiap hari, lebih baik memilih yang biru yang kuat dan ringan lho.",
+        slots: [
+          { target: "選んだら", opts: ["選ぶ|えらぶ", "選んで|えらんで", "選んだ|えらんだ", "選んだら|えらんだら"] },
+          { target: "丈夫 で", opts: ["丈夫|じょうぶ", "丈夫な|じょうぶな", "丈夫で|じょうぶで", "丈夫だ|じょうぶだ"] },
+          { target: "軽い", opts: ["軽い|かるい", "軽く|かるく", "軽くて|かるくて", "軽かった|かるかった"] }
+        ],
+        u: "どちら を 選んだら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya saya memilih yang mana?"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 来月 引っ越す つもり です が、 一人 で 決められません。 どうしたら いい です か。 タロウ: まず 不動産屋 に 相談 して、 いろいろ な アドバイス を 聞いて から 決めたら いい です よ。",
+        ro: "ブディ: タロウさん、 らいげつ ひっこす つもり です が、 ひとり で きめられません。 どうしたら いい です か。 タロウ: まず ふどうさんや に そうだん して、 いろいろ な アドバイス を きいて から きめたら いい です よ。",
+        id: "Budi: Taro, bulan depan saya bermaksud pindah rumah, tetapi tidak bisa memutuskan sendirian. Sebaiknya harus bagaimana? | Taro: Pertama konsultasikan ke agen properti, lalu setelah mendengar berbagai saran barulah diputuskan saja.",
+        slots: [
+          { target: "どうしたら", opts: ["どうしたら|どうしたら", "どうする|どうする", "どうして|どうして", "どうした|どうした"] },
+          { target: "いろいろ な", opts: ["いろいろ|いろいろ", "いろいろな|いろいろな", "いろいろで|いろいろで", "いろいろだ|いろいろだ"] },
+          { target: "決めたら", opts: ["決める|きめる", "決めて|きめて", "決めた|きめた", "決めたら|きめたら"] }
+        ],
+        u: "いろいろ な アドバイス を 聞いて から 決めたら いい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "setelah mendengar berbagai saran barulah diputuskan saja"
+      }),
+      buildN4Item({
+        jp: "アユ: ケンジさん、 日本語 が もっと 上手 に なる ため に、 何 を したら いい です か。 ケンジ: 毎日 短い 日記 を 書いて みたら いい です よ。 そして、 難しい 言葉 も 使って ほしい です。",
+        ro: "アユ: ケンジさん、 にほんご が もっと じょうず に なる ため に、 なに を したら いい です か。 ケンジ: まいにち みじかい にっき を かいて みたら いい です よ。 そして、 むずかしい ことば も つかって ほしい です。",
+        id: "Ayu: Kenji, supaya bahasa Jepang saya menjadi lebih mahir, sebaiknya saya melakukan apa? | Kenji: Saya sarankan kamu mencoba menulis buku harian singkat setiap hari. Lalu, saya juga ingin kamu memakai kosakata yang sulit.",
+        slots: [
+          { target: "上手 に", opts: ["上手|じょうず", "上手な|じょうずな", "上手に|じょうずに", "上手で|じょうずで"] },
+          { target: "みたら", opts: ["みる|みる", "みて|みて", "みた|みた", "みたら|みたら"] },
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] }
+        ],
+        u: "毎日 短い 日記 を 書いて みたら いい です よ。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Saya sarankan kamu mencoba menulis buku harian singkat setiap hari"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "さくら: ケンジさん、 最近 目 が とても 疲れて います ね。 ケンジ: はい、 毎日 夜 遅く まで スマホ を 見て います から。 さくら: 目 に 悪い です から、 寝る 前 は スマホ を 見ない ほうがいい です よ。",
+        ro: "さくら: ケンジさん、 さいきん め が とても つかれて います ね。 ケンジ: はい、 まいにち よる おそく まで スマホ を みて います から。 さくら: め に わるい です から、 ねる まえ は スマホ を みない ほうがいい です よ。",
+        id: "Sakura: Kenji, akhir-akhir ini matamu terlihat sangat lelah ya. | Kenji: Ya, karena setiap hari saya melihat ponsel sampai larut malam. | Sakura: Karena buruk bagi mata, sebelum tidur lebih baik tidak melihat ponsel lho.",
+        slots: [
+          { target: "悪い", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪かった|わるかった"] },
+          { target: "見ない", opts: ["見る|みる", "見て|みて", "見た|みた", "見ない|みない"] },
+          { target: "ほうがいい です", opts: ["ほうがいいです|ほうがいいです", "たらいいですか|たらいいですか", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "寝る 前 は スマホ を 見ない ほうがいい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebelum tidur lebih baik tidak melihat ponsel lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: リナさん、 デポック の 駅 に 近い 静か な カフェ を 探して います。 どの 出口 で 電車 を 降りたら いい です か。 リナ: 東口 で 降りたら いい です よ。 とても 便利 な 店 が あります。",
+        ro: "ブディ: リナさん、 デポック の えき に ちかい しずか な カフェ を さがして います。 どの でぐち で でんしゃ を おりたら いい です か。 リナ: ひがしぐち で おりたら いい です よ。 とても べんり な みせ が あります。",
+        id: "Budi: Rina, saya sedang mencari kafe tenang yang dekat dengan stasiun Depok. Sebaiknya saya turun kereta di pintu keluar yang mana? | Rina: Saya sarankan turun di pintu timur saja. Ada toko yang sangat praktis.",
+        slots: [
+          { target: "静か な", opts: ["静か|しずか", "静かな|しずかな", "静かで|しずかで", "静かだ|しずかだ"] },
+          { target: "降りたら", opts: ["降りる|おりる", "降りて|おりて", "降りた|おりた", "降りたら|おりたら"] },
+          { target: "便利 な", opts: ["便利|べんり", "便利な|べんりな", "便利で|べんりで", "便利だ|べんりだ"] }
+        ],
+        u: "どの 出口 で 電車 を 降りたら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Sebaiknya saya turun kereta di pintu keluar yang mana?"
+      }),
+      buildN4Item({
+        jp: "タロウ: ユミさん、 日本 の 会社 で 働く ため に、 どんな 準備 を したら いい です か。 ユミ: 漢字 の 練習 を 続けながら、 留学制度 や インターン を 利用 したら いい です よ。",
+        ro: "タロウ: ユミさん、 にほん の かいしゃ で はたらく ため に、 どんな じゅんび を したら いい です か。 ユミ: かんじ の れんしゅう を つづけながら、 りゅうがくせいど や インターン を りよう したら いい です よ。",
+        id: "Taro: Yumi, demi bekerja di perusahaan Jepang, sebaiknya saya melakukan persiapan seperti apa? | Yumi: Sambil melanjutkan latihan Kanji, coba manfaatkan sistem beasiswa atau magang saja.",
+        slots: [
+          { target: "したら", opts: ["する|する", "して|して", "した|した", "したら|したら"] },
+          { target: "いい です か", opts: ["いいですか|いいですか", "いいですよ|いいですよ", "ほうがいいです|ほうがいいです", "ほしいです|ほしいです"] },
+          { target: "利用 したら", opts: ["利用する|りようする", "利用して|りようして", "利用した|りようした", "利用したら|りようしたら"] }
+        ],
+        u: "どんな 準備 を したら いい です か。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebaiknya saya melakukan persiapan seperti apa?"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 外 は 風 が 強くて とても 寒そう です。 どちら の 上着 を 着たら いい です か。 シタ: 厚い コート を 着て、 暖かい マフラー も 持って 行った ほうがいい です よ。",
+        ro: "アユ: シタさん、 そと は かぜ が つよくて とても さむそう です。 どちら の うわぎ を きたら いい です か。 シタ: あつい コート を きて、 あたたかい マフラー も もって いった ほうがいい です よ。",
+        id: "Ayu: Sita, di luar anginnya kencang dan terlihat sangat dingin. Sebaiknya saya memakai jaket yang mana? | Sita: Sebaiknya kamu memakai mantel tebal, dan juga membawa syal hangat lho.",
+        slots: [
+          { target: "強くて", opts: ["強い|つよい", "強く|つよく", "強くて|つよくて", "強かった|つよかった"] },
+          { target: "着たら", opts: ["着る|きる", "着て|きて", "着た|きた", "着たら|きたら"] },
+          { target: "行った", opts: ["行く|いく", "行って|いって", "行った|いった", "行かない|いかない"] }
+        ],
+        u: "どちら の 上着 を 着たら いい です か。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Sebaiknya saya memakai jaket yang mana?"
+      }),
+      buildN4Item({
+        jp: "デウィ: ケンジさん、 カレー が 上手 に 作れません。 どうしたら いい です か。 ケンジ: 最初 は 簡単 な 方法 で 作って みた ほうがいい です よ。 わからなかったら 私 に 聞いて ください。",
+        ro: "デウィ: ケンジさん、 カレー が じょうず に つくれません。 どうしたら いい です か。 ケンジ: さいしょ は かんたん な ほうほう で つくって みた ほうがいい です よ。 わからなかったら わたし に きいて ください。",
+        id: "Dewi: Kenji, saya tidak bisa membuat kari dengan mahir. Sebaiknya harus bagaimana? | Kenji: Awalnya lebih baik mencoba membuat dengan cara yang mudah lho. Kalau tidak mengerti tolong tanya ke saya.",
+        slots: [
+          { target: "上手 に", opts: ["上手|じょうず", "上手な|じょうずな", "上手に|じょうずに", "上手で|じょうずで"] },
+          { target: "どうしたら", opts: ["どうしたら|どうしたら", "どうする|どうする", "どうして|どうして", "どうした|どうした"] },
+          { target: "簡単 な", opts: ["簡単|かんたん", "簡単な|かんたんな", "簡単で|かんたんで", "簡単だ|かんたんだ"] }
+        ],
+        u: "最初 は 簡単 な 方法 で 作って みた ほうがいい です よ。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Awalnya lebih baik mencoba membuat dengan cara yang mudah lho"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Saran Positif & Negatif: KK(Ta / Nai) + ほうがいいです (N4-007)",
+        content: "Digunakan untuk memberi saran atau nasihat terbaik dari beberapa pilihan:\n\n• Saran melakukan: KK(Bentuk Ta / Da) + ほうがいいです\n  Contoh: 薬を飲んだほうがいいです (Lebih baik minum obat).\n  *Catatan: Bentuk Ta di sini bukan berarti masa lampau, melainkan mengekspresikan mood saran pembicara.\n• Saran TIDAK melakukan: KK(Bentuk Nai) + ほうがいいです\n  Contoh: ローマ字で書かないほうがいいです (Lebih baik tidak menulis dengan romaji).\n• Etika: Hindari memakai pola ini secara langsung kepada atasan atau orang yang lebih tua karena terkesan menggurui."
+      },
+      {
+        title: "2. Meminta Saran: Kata Tanya + KK(Bentuk Tara) + いいですか (N4-008)",
+        content: "Dipakai ketika kita bingung dan ingin meminta saran/petunjuk kepada lawan bicara:\n\n• Cara membentuk Bentuk Tara: KK(Bentuk Ta) + ら (atau ganti akhiran -e pada Bentuk Te dengan -ara)\n  捨てる → 捨てて → 捨てたら / 飲む → 飲んで → 飲んだら / する → したら\n• Kata tanya yang sering dipakai:\n  - 何 (nani: apa) → 何をしたらいいですか。\n  - 誰 (dare: siapa) → 誰と行ったらいいですか。\n  - いつ (kapan), どこ (di mana), どちら (yang mana), どう (bagaimana: どうしたらいいですか)。"
+      },
+      {
+        title: "3. Cara Menjawab Pertanyaan Saran (~てください vs ~たらいいですよ)",
+        content: "Saat lawan bicara bertanya '〜たらいいですか', ada 2 cara umum untuk menjawab:\n\n1) Petunjuk langsung: KK(Bentuk Te) + ください\n   Contoh: ゴミ箱に捨ててください / デポック駅で降りてください。\n2) Memberi saran/tawaran lembut: KK(Bentuk Tara) + いいですよ\n   Contoh: ケンさんと行ったらいいですよ / 12時に来たらいいですよ / 留学制度を利用したらいいですよ。"
+      }
+    ]
+  },
+
+  day6: {
+    hafalan: [
+      { k: "だろう", r: "だろう", a: "akan / mungkin (bentuk biasa dari でしょう)" },
+      { k: "でしょ", r: "でしょ", a: "kan? (bentuk singkat percakapan dari でしょう)" },
+      { k: "だろ", r: "だろ", a: "kan? (bentuk singkat percakapan dari だろう)" },
+      { k: "合格します", r: "ごうかくします", a: "lulus (ujian / seleksi)" },
+      { k: "結婚します", r: "けっこんします", a: "menikah" },
+      { k: "勝ちます", r: "かちます", a: "menang" },
+      { k: "試合", r: "しあい", a: "pertandingan" },
+      { k: "荷物", r: "にもつ", a: "barang bawaan / paket" },
+      { k: "無事に", r: "ぶじに", a: "dengan selamat / lancar" },
+      { k: "幸せ", r: "しあわせ", a: "bahagia (kata sifat-na)" },
+      { k: "社長", r: "しゃちょう", a: "presiden direktur" },
+      { k: "冬", r: "ふゆ", a: "musim dingin" },
+      { k: "雪", r: "ゆき", a: "salju" },
+      { k: "多分", r: "たぶん", a: "mungkin (kata keterangan)" },
+      { k: "きっと", r: "きっと", a: "pasti (kata keterangan)" },
+      { k: "プルシブ", r: "プルシブ", a: "Persib (klub sepak bola)" },
+      { k: "田中さん", r: "たなかさん", a: "Sdr./Mas Tanaka" },
+      { k: "彼ら", r: "かれら", a: "mereka" },
+      { k: "負けます", r: "まけます", a: "kalah" },
+      { k: "天気予報", r: "てんきよほう", a: "ramalan cuaca" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "アユ: シタさん、 空 が だんだん 暗く なって きました ね。 シタ: ええ、 天気予報 でも 言って いました から、 午後 から 雨 が 降る でしょう。 アユ: じゃあ、 傘 を 持って 行った ほうがいい です ね。",
+        ro: "アユ: シタさん、 そら が だんだん くらく なって きました ね。 シタ: ええ、 てんきよほう でも いって いました から、 ごご から あめ が ふる でしょう。 アユ: じゃあ、 かさ を もって いった ほうがいい です ね。",
+        id: "Ayu: Sita, langitnya berangsur-angsur menjadi gelap ya. | Sita: Ya, karena di ramalan cuaca juga sudah dibilang begitu, mulai siang hujan akan turun. | Ayu: Kalau begitu, sebaiknya membawa payung ya.",
+        slots: [
+          { target: "暗く", opts: ["暗い|くらい", "暗く|くらく", "暗くて|くらくて", "暗かった|くらかった"] },
+          { target: "降る", opts: ["降る|ふる", "降ります|ふります", "降って|ふって", "降ろう|ふろう"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "みたいです|みたいです", "つもりです|つもりです"] }
+        ],
+        u: "午後 から 雨 が 降る でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mulai siang hujan akan turun"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 最近 毎日 遅く まで 図書館 で 勉強 して います ね。 ケンジ: ええ、 準備 が とても 大変 です。 ブディ: そんなに 頑張っている から、 今年 は 試験 に 合格 する でしょう。",
+        ro: "ブディ: ケンジさん、 さいきん まいにち おそく まで としょかん で べんきょう して います ね。 ケンジ: ええ、 じゅんび が とても たいへん です。 ブディ: そんなに がんばっている から、 ことし は しけん に ごうかく する でしょう。",
+        id: "Budi: Kenji, akhir-akhir ini kamu belajar di perpustakaan sampai larut setiap hari ya. | Kenji: Ya, persiapannya sangat berat. | Budi: Karena kamu berjuang sekeras itu, tahun ini pasti akan lulus ujian.",
+        slots: [
+          { target: "大変 です", opts: ["大変|たいへん", "大変な|たいへんな", "大変で|たいへんで", "大変です|たいへんです"] },
+          { target: "合格 する", opts: ["合格する|ごうかくする", "合格します|ごうかくします", "合格して|ごうかくして", "合格しよう|ごうかくしよう"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今年 は 試験 に 合格 する でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tahun ini pasti akan lulus ujian"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 田中さん たち は もう 新しい 家 を 探している らしい よ。 ケンジ: 本当 か！ 彼ら は とても 仲 が いい から、 来年 彼ら は 結婚 する だろう。 タロウ: うん、 そう 思う。",
+        ro: "タロウ: ケンジ、 たなかさん たち は もう あたらしい いえ を さがしている らしい よ。 ケンジ: ほんとう か！ かれら は とても なか が いい から、 らいねん かれら は けっこん する だろう。 タロウ: うん、 そう おもう。",
+        id: "Taro: Kenji, kabarnya Tanaka dan pasangannya sudah mencari rumah baru lho. | Kenji: Benarkah! Karena mereka sangat akrab, tahun depan mereka akan menikah. | Taro: Ya, aku rasa begitu.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "結婚 する", opts: ["結婚する|けっこんする", "結婚します|けっこんします", "結婚して|けっこんして", "結婚しよう|けっこんしよう"] },
+          { target: "だろう", opts: ["だろう|だろう", "たい|たい", "つもり|つもり", "みよう|みよう"] }
+        ],
+        u: "来年 彼ら は 結婚 する だろう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tahun depan mereka akan menikah"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 三日 前 に バリ へ 送った 荷物 は どう なりました か。 ユミ: 昨日 の 夕方 に 飛行機 が 着いた らしい です よ。 リナ: そうです か。 もう 荷物 は 無事に 届いた でしょう。",
+        ro: "リナ: ユミさん、 みっか まえ に バリ へ おくった にもつ は どう なりました か。 ユミ: きのう の ゆうがた に ひこうき が ついた らしい です よ。 リナ: そうです か。 もう にもつ は ぶじに とどいた でしょう。",
+        id: "Rina: Yumi, bagaimana kabar barang yang dikirim ke Bali tiga hari lalu? | Yumi: Kabarnya pesawatnya sudah tiba kemarin sore lho. | Rina: Begitu ya. Kemungkinan barangnya sudah sampai dengan selamat.",
+        slots: [
+          { target: "送った", opts: ["送る|おくる", "送って|おくって", "送った|おくった", "送ろう|おくろう"] },
+          { target: "届いた", opts: ["届く|とどく", "届いて|とどいて", "届いた|とどいた", "届きます|とどきます"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "みます|みます", "つもりです|つもりです"] }
+        ],
+        u: "もう 荷物 は 無事に 届いた でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Kemungkinan barangnya sudah sampai dengan selamat"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウ、 昨日 の サッカー の 試合 は 見た？ どちら が 勝った？ タロウ: 最後 まで 見なかった けど、 後半 は 強い 選手 が 多かった から、 多分 日本 が 勝った だろう。",
+        ro: "ブディ: タロウ、 きのう の サッカー の しあい は みた？ どちら が かった？ タロウ: さいご まで みなかった けど、 こうはん は つよい せんしゅ が おおかった から、 たぶん にほん が かった だろう。",
+        id: "Budi: Taro, apakah kamu menonton pertandingan sepak bola kemarin? Yang mana yang menang? | Taro: Aku tidak menonton sampai akhir, tapi karena di babak kedua pemain kuatnya banyak, mungkin Jepang yang sudah menang.",
+        slots: [
+          { target: "強い", opts: ["強い|つよい", "強く|つよく", "強くて|つよくて", "強かった|つよかった"] },
+          { target: "多かった", opts: ["多い|おおい", "多く|おおく", "多くて|おおくて", "多かった|おおかった"] },
+          { target: "勝った", opts: ["勝つ|かつ", "勝って|かって", "勝った|かった", "勝とう|かとう"] }
+        ],
+        u: "多分 日本 が 勝った だろう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin Jepang yang sudah menang"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディ、 昨日 ケン は とても 忙しそう だった ね。 タロウ: うん、 夕方 まで 会議 が あった から、 昨日 彼 は 病院 に 行かなかった だろう。 ケンジ: 今日 は 早く 帰った ほうがいい ね。",
+        ro: "ケンジ: ブディ、 きのう ケン は とても いそがしそう だった ね。 タロウ: うん、 ゆうがた まで かいぎ が あった から、 きのう かれ は びょういん に いかなかった だろう。 ケンジ: きょう は はやく かえった ほうがいい ね。",
+        id: "Kenji: Budi, kemarin Ken tampak sangat sibuk ya. | Taro: Ya, karena sampai sore ada rapat, mungkin kemarin dia tidak pergi ke rumah sakit. | Kenji: Hari ini sebaiknya pulang lebih cepat ya.",
+        slots: [
+          { target: "行かなかった", opts: ["行く|いく", "行かない|いかない", "行った|いった", "行かなかった|いかなかった"] },
+          { target: "だろう", opts: ["だろう|だろう", "ほしい|ほしい", "つもり|つもり", "みよう|みよう"] },
+          { target: "帰った", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰らない|かえらない"] }
+        ],
+        u: "昨日 彼 は 病院 に 行かなかった だろう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin kemarin dia tidak pergi ke rumah sakit"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 日本 の 十二月 は どう です か。 ユミ: 北 の ほう は もう 風 が 冷たい らしい です よ。 今年 の 冬 は とても 寒い でしょう。 さくら: 暖かい 服 を 買った ほうがいい です ね。",
+        ro: "さくら: ユミさん、 にほん の じゅうにがつ は どう です か。 ユミ: きた の ほう は もう かぜ が つめたい らしい です よ。 ことし の ふゆ は とても さむい でしょう。 さくら: あたたかい ふく を かった ほうがいい です ね。",
+        id: "Sakura: Yumi, bagaimana bulan Desember di Jepang? | Yumi: Bagian utara kabarnya anginnya sudah dingin lho. Musim dingin tahun ini akan sangat dingin. | Sakura: Sebaiknya membeli pakaian hangat ya.",
+        slots: [
+          { target: "冷たい", opts: ["冷たい|つめたい", "冷たく|つめたく", "冷たくて|つめたくて", "冷たかった|つめたかった"] },
+          { target: "寒い", opts: ["寒い|さむい", "寒く|さむく", "寒くて|さむくて", "寒いだ|さむいだ"] },
+          { target: "暖かい", opts: ["暖かい|あたたかい", "暖かく|あたたかく", "暖かくて|あたたかくて", "暖かかった|あたたかかった"] }
+        ],
+        u: "今年 の 冬 は とても 寒い でしょう。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Musim dingin tahun ini akan sangat dingin"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 田中さん は 優しい 奥さん と 結婚 できて よかった です ね。 シタ: 本当 です ね。 毎日 笑顔 で 楽しそう です から、 彼 も 幸せ でしょう。 アユ: 私 も そう 思います。",
+        ro: "アユ: シタさん、 たなかさん は やさしい おくさん と けっこん できて よかった です ね。 シタ: ほんとう です ね。 まいにち えがお で たのしそう です から、 かれ も しあわせ でしょう。 アユ: わたし も そう おもいます。",
+        id: "Ayu: Sita, syukurlah Mas Tanaka bisa menikah dengan istri yang baik hati ya. | Sita: Benar sekali. Karena setiap hari tersenyum dan tampak senang, mungkin dia juga bahagia. | Ayu: Saya juga berpikir begitu.",
+        slots: [
+          { target: "優しい", opts: ["優しい|やさしい", "優しく|やさしく", "優しくて|やさしくて", "優しかった|やさしかった"] },
+          { target: "幸せ", opts: ["幸せ|しあわせ", "幸せだ|しあわせだ", "幸せな|しあわせな", "幸せで|しあわせで"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "みます|みます", "つもりです|つもりです"] }
+        ],
+        u: "彼 も 幸せ でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin dia juga bahagia"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 空 が とても 暗い し、 空気 も 冷たい です ね。 ブディ: ええ、 天気予報 によると、 夜 から 寒く なって 明日 は 雪 でしょう。 ケンジ: 初めて 見る から 楽しみ です！",
+        ro: "ケンジ: ブディさん、 そら が とても くらい し、 くうき も つめたい です ね。 ブディ: ええ、 てんきよほう によると、 よる から さむく なって あした は ゆき でしょう。 ケンジ: はじめて みる から たのしみ です！",
+        id: "Kenji: Budi, langitnya sangat gelap dan udaranya juga dingin ya. | Budi: Ya, menurut ramalan cuaca, mulai malam akan menjadi dingin dan besok akan turun salju. | Kenji: Karena melihat untuk pertama kalinya jadi tidak sabar menantinya!",
+        slots: [
+          { target: "寒く", opts: ["寒い|さむい", "寒く|さむく", "寒くて|さむくて", "寒かった|さむかった"] },
+          { target: "雪", opts: ["雪|ゆき", "雪だ|ゆきだ", "雪の|ゆきの", "雪で|ゆきで"] },
+          { target: "楽しみ です", opts: ["楽しみ|たのしみ", "楽しみな|たのしみな", "楽しみで|たのしみで", "楽しみです|たのしみです"] }
+        ],
+        u: "明日 は 雪 でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "besok akan turun salju"
+      }),
+      buildN4Item({
+        jp: "シタ: ブディさん、 部長 たち は 新しい リーダー を 選んで いる みたい です ね。 ブディ: ええ、 経験 が 豊か で 真面目 です から、 来年 の 社長 は 田中さん でしょう。 シタ: なるほど、 そう かもしれません ね。",
+        ro: "シタ: ブディさん、 ぶちょう たち は あたらしい リーダー を えらんで いる みたい です ね。 ブディ: ええ、 けいけん が ゆたか で まじめ です から、 らいねん の しゃちょう は たなかさん でしょう。 シタ: なるほど、 そう かもしれません ね。",
+        id: "Sita: Budi, para kepala bagian tampaknya sedang memilih pemimpin baru ya. | Budi: Ya, karena pengalamannya kaya dan tekun, mungkin Presiden Direktur tahun depan adalah Mas Tanaka. | Sita: Oh begitu, mungkin memang begitu ya.",
+        slots: [
+          { target: "豊か で", opts: ["豊か|ゆたか", "豊かな|ゆたかな", "豊かで|ゆたかで", "豊かだ|ゆたかだ"] },
+          { target: "真面目 です", opts: ["真面目|まじめ", "真面目な|まじめな", "真面目で|まじめで", "真面目です|まじめです"] },
+          { target: "田中さん", opts: ["田中さん|たなかさん", "田中さんだ|たなかさんだ", "田中さんで|たなかさんで", "田中さんの|たなかさんの"] }
+        ],
+        u: "来年 の 社長 は 田中さん でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin Presiden Direktur tahun depan adalah Mas Tanaka"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 金曜日 に 一緒 に 買い物 に 行きません か。 アユ: いい です ね！ でも、 リナさん、 明日 は 休み でしょう？ リナ: ええ、 休み です よ。 じゃあ 明日 行きましょう！",
+        ro: "リナ: アユさん、 きんようび に いっしょ に かいもの に いきません か。 アユ: いい です ね！ でも、 リナさん、 あした は やすみ でしょう？ リナ: ええ、 やすみ です よ。 じゃあ あした いきましょう！",
+        id: "Rina: Ayu, hari Jumat mau pergi belanja bersama? | Ayu: Bagus ya! Tapi, Rina, besok libur kan? | Rina: Ya, libur kok. Kalau begitu ayo pergi besok!",
+        slots: [
+          { target: "休み", opts: ["休み|やすみ", "休みだ|やすみだ", "休みで|やすみで", "休みの|やすみの"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいですか|ほしいですか", "みますか|みますか", "つもりですか|つもりですか"] },
+          { target: "行きましょう", opts: ["行く|いく", "行って|いって", "行こう|いこう", "行きましょう|いきましょう"] }
+        ],
+        u: "明日 は 休み でしょう？",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "besok libur kan?"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 駅 の 前 に できた 新しい ラーメン屋、 とても 美味しい んだって。 ケンジ: へえ、 週末 に 行って みたい な。 タロウ: お前 も そう 思う だろう？ ケンジ: うん、 絶対 行こう！",
+        ro: "タロウ: ケンジ、 えき の まえ に できた あたらしい ラーメンや、 とても おいしい んだって。 ケンジ: へえ、 しゅうまつ に いって みたい な。 タロウ: おまえ も そう おもう だろう？ ケンジ: うん、 ぜったい いこう！",
+        id: "Taro: Kenji, kedai ramen baru yang buka di depan stasiun katanya sangat enak. | Kenji: Wah, aku ingin coba pergi saat akhir pekan nih. | Taro: Kamu juga mikir begitu kan? | Kenji: Ya, pasti ayo kita pergi!",
+        slots: [
+          { target: "美味しい", opts: ["美味しい|おいしい", "美味しく|おいしく", "美味しくて|おいしくて", "美味しかった|おいしかった"] },
+          { target: "思う", opts: ["思う|おもう", "思って|おもって", "思った|おもった", "思おう|おもおう"] },
+          { target: "だろう", opts: ["だろう|だろう", "つもり|つもり", "ほしい|ほしい", "みたい|みたい"] }
+        ],
+        u: "お前 も そう 思う だろう？",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Kamu juga mikir begitu kan?"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミちゃん、 昨日 の テスト、 すごく 難しかった ね。 ユミ: うん、 漢字 が 多かった でしょ？ さくら: 本当！ でも、 頑張った から 大丈夫 でしょ。 ユミ: だといいな。",
+        ro: "さくら: ユミちゃん、 きのう の テスト、 すごく むずかしかった ね。 ユミ: うん、 かんじ が おおかった でしょ？ さくら: ほんとう！ でも、 がんばった から だいじょうぶ でしょ。 ユミ: だといいな。",
+        id: "Sakura: Yumi, tes kemarin susah banget ya. | Yumi: Ya, kanjinya banyak kan? | Sakura: Benar! Tapi, karena sudah berusaha pasti tidak apa-apa kan. | Yumi: Semoga saja begitu.",
+        slots: [
+          { target: "難しかった", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] },
+          { target: "多かった", opts: ["多い|おおい", "多く|おおく", "多くて|おおくて", "多かった|おおかった"] },
+          { target: "大丈夫", opts: ["大丈夫|だいじょうぶ", "大丈夫だ|だいじょうぶだ", "大丈夫な|だいじょうぶな", "大丈夫で|だいじょうぶで"] }
+        ],
+        u: "漢字 が 多かった でしょ？",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "kanjinya banyak kan?"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジ、 明日 の 朝 は 六時 に 起きて 出発 する ん だろ？ ケンジ: そう だ よ。 五時 半 に アラーム を かけた ほうがいい だろ？ ブディ: うん、 寝坊 しない よう に ね。",
+        ro: "ブディ: ケンジ、 あした の あさ は ろくじ に おきて しゅっぱつ する ん だろ？ ケンジ: そう だ よ。 ごじ はん に アラーム を かけた ほうがいい だろ？ ブディ: うん、 ねぼう しない よう に ね。",
+        id: "Budi: Kenji, besok pagi kita bangun jam enam lalu berangkat kan? | Kenji: Betul. Lebih baik menyetel alarm jam setengah enam kan? | Budi: Ya, supaya tidak kesiangan ya.",
+        slots: [
+          { target: "起きて", opts: ["起きる|おきる", "起きて|おきて", "起きた|おきた", "起きよう|おきよう"] },
+          { target: "だろ", opts: ["だろ|だろ", "ほしい|ほしい", "つもり|つもり", "みよう|みよう"] },
+          { target: "かけた", opts: ["かける|かける", "かけて|かけて", "かけた|かけた", "かけない|かけない"] }
+        ],
+        u: "六時 に 起きて 出発 する ん だろ？",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "bangun jam enam lalu berangkat kan?"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 今日 は 少し 雲 が 多い です ね。 運動会 は 大丈夫 でしょう か。 シタ: さあ、 少し 心配 です が、 多分 明日 は 雨 が 降らない でしょう。 アユ: そう だ と いい です ね。",
+        ro: "アユ: シタさん、 きょう は すこし くも が おおい です ね。 うんどうかい は だいじょうぶ でしょう か。 シタ: さあ、 すこし しんぱい です が、 たぶん あした は あめ が ふらない でしょう。 アユ: そう だ と いい です ね。",
+        id: "Ayu: Sita, hari ini awannya agak banyak ya. Apakah festival olahraganya tidak apa-apa? | Sita: Entahlah, agak khawatir sih, tapi mungkin besok hujan tidak akan turun. | Ayu: Semoga saja begitu ya.",
+        slots: [
+          { target: "多い", opts: ["多い|おおい", "多く|おおく", "多くて|おおくて", "多かった|おおかった"] },
+          { target: "心配 です", opts: ["心配|しんぱい", "心配な|しんぱいな", "心配で|しんぱいで", "心配です|しんぱいです"] },
+          { target: "降らない", opts: ["降る|ふる", "降って|ふって", "降った|ふった", "降らない|ふらない"] }
+        ],
+        u: "多分 明日 は 雨 が 降らない でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin besok hujan tidak akan turun"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウ、 今夜 の バンドン の 大事 な 試合、 どちら が 勝つ と 思う？ タロウ: 選手 たち が とても 元気 で 強い から、 きっと 次 の 試合 は プルシブ が 勝つ だろう！ ブディ: ぼく も 応援 する よ！",
+        ro: "ブディ: タロウ、 こんや の バンドン の だいじ な しあい、 どちら が かつ と おもう？ タロウ: せんしゅ たち が とても げんき で つよい から、 きっと つぎ の しあい は プルシブ が かつ だろう！ ブディ: ぼく も おうえん する よ！",
+        id: "Budi: Taro, pertandingan penting di Bandung malam ini menurutmu siapa yang menang? | Taro: Karena para pemain sangat bugar dan kuat, pasti Persib yang akan menang dalam pertandingan berikutnya! | Budi: Aku juga akan mendukung mereka!",
+        slots: [
+          { target: "大事 な", opts: ["大事|だいじ", "大事な|だいじな", "大事で|だいじで", "大事だ|だいじだ"] },
+          { target: "元気 で", opts: ["元気|げんき", "元気な|げんきな", "元気で|げんきで", "元気だ|げんきだ"] },
+          { target: "勝つ", opts: ["勝つ|かつ", "勝って|かって", "勝った|かった", "勝とう|かとう"] }
+        ],
+        u: "きっと 次 の 試合 は プルシブ が 勝つ だろう！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti Persib yang akan menang dalam pertandingan berikutnya!"
+      }),
+      buildN4Item({
+        jp: "ケンジ: タロウ、 今回 は 強い チーム が 相手 だ から、 負けたら どう しよう。 タロウ: 大丈夫 だ よ！ 練習 も たくさん した し、 きっと 今日 は 負けない だろう。 ケンジ: ありがとう、 自信 が 出た よ。",
+        ro: "ケンジ: タロウ、 こんかい は つよい チーム が あいて だ から、 まけたら どう しよう。 タロウ: だいじょうぶ だ よ！ れんしゅう も たくさん した し、 きっと きょう は まけない だろう。 ケンジ: ありがとう、 じしん が でた よ。",
+        id: "Kenji: Taro, kali ini lawannya tim kuat, jadi bagaimana kalau sampai kalah. | Taro: Tidak apa-apa kok! Kita juga sudah banyak berlatih, jadi pasti hari ini tidak akan kalah. | Kenji: Terima kasih, rasa percaya diriku muncul.",
+        slots: [
+          { target: "強い", opts: ["強い|つよい", "強く|つよく", "強くて|つよくて", "強かった|つよかった"] },
+          { target: "負けたら", opts: ["負ける|まける", "負けて|まけて", "負けた|まけた", "負けたら|まけたら"] },
+          { target: "負けない", opts: ["負ける|まける", "負けない|まけない", "負けた|まけた", "負けます|まけます"] }
+        ],
+        u: "きっと 今日 は 負けない だろう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti hari ini tidak akan kalah"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 明後日 は 北海道 へ 行く 予定 です ね。 天気予報 を 見ました か。 さくら: はい、 冬 で 気温 が 低い です から、 きっと 雪 が 降る でしょう。 ユミ: 暖かい 手袋 を 持って 行った ほうがいい です よ。",
+        ro: "ユミ: さくらさん、 あさって は ほっかいどう へ いく よてい です ね。 てんきよほう を みました か。 さくら: はい、 ふゆ で きおん が ひくい です から、 きっと ゆき が ふる でしょう。 ユミ: あたたかい てぶくろ を もって いった ほうがいい です よ。",
+        id: "Yumi: Sakura, lusa rencananya pergi ke Hokkaido ya. Sudah lihat ramalan cuaca? | Sakura: Ya, karena musim dingin dan suhunya rendah, pasti salju akan turun. | Yumi: Sebaiknya membawa sarung tangan hangat lho.",
+        slots: [
+          { target: "低い", opts: ["低い|ひくい", "低く|ひくく", "低くて|ひくくて", "低かった|ひくかった"] },
+          { target: "降る", opts: ["降る|ふる", "降ります|ふります", "降って|ふって", "降った|ふった"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "みます|みます", "つもりです|つもりです"] }
+        ],
+        u: "きっと 雪 が 降る でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti salju akan turun"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 最近 日本語 の ニュース を 読む 練習 を 始めました が、 少し 難しい です。 シタ: 大変 です ね。 でも、 毎日 続ければ すぐ に 上手 に なる でしょう。 ブディ: はい、 そう 信じて 頑張ります。",
+        ro: "ブディ: シタさん、 さいきん にほんご の ニュース を よむ れんしゅう を はじめました が、 すこし むずかしい です。 シタ: たいへん です ね。 でも、 まいにち つづければ すぐ に じょうず に なる でしょう。 ブディ: はい、 そう しんじて がんばります。",
+        id: "Budi: Sita, akhir-akhir ini saya mulai latihan membaca berita bahasa Jepang, tapi agak sulit. | Sita: Berat ya. Tapi, kalau diteruskan setiap hari pasti akan segera menjadi mahir. | Budi: Ya, saya akan berusaha sambil memercayainya.",
+        slots: [
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] },
+          { target: "上手 に", opts: ["上手|じょうず", "上手な|じょうずな", "上手に|じょうずに", "上手で|じょうずで"] },
+          { target: "なる", opts: ["なる|なる", "なります|なります", "なって|なって", "なろう|なろう"] }
+        ],
+        u: "すぐ に 上手 に なる でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "segera menjadi mahir"
+      }),
+      buildN4Item({
+        jp: "ケンジ: リナさん、 さっき 部長 が 会議室 へ 入って 行きました よ。 どうした んでしょう。 リナ: 今日 は 特別 な 発表 が あります から、 もう すぐ 新しい 社長 を 決める でしょう。 ケンジ: なるほど、 田中さん かもしれません ね。",
+        ro: "ケンジ: リナさん、 さっき ぶちょう が かいぎしつ へ はいって いきました よ。 どうした んでしょう。 リナ: きょう は とくべつ な はっぴょう が あります から、 もう すぐ あたらしい しゃちょう を きめる でしょう。 ケンジ: なるほど、 たなかさん かもしれません ね。",
+        id: "Kenji: Rina, tadi kepala departemen masuk ke ruang rapat lho. Ada apa gerangan ya? | Rina: Karena hari ini ada pengumuman spesial, kemungkinan sebentar lagi akan memutuskan presiden direktur baru. | Kenji: Oh begitu, mungkin Mas Tanaka ya.",
+        slots: [
+          { target: "特別 な", opts: ["特別|とくべつ", "特別な|とくべつな", "特別で|とくべつで", "特別だ|とくべつだ"] },
+          { target: "決める", opts: ["決める|きめる", "決めます|きめます", "決めて|きめて", "決めよう|きめよう"] },
+          { target: "田中さん", opts: ["田中さん|たなかさん", "田中さんだ|たなかさんだ", "田中さんで|たなかさんで", "田中さんの|たなかさんの"] }
+        ],
+        u: "もう すぐ 新しい 社長 を 決める でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sebentar lagi akan memutuskan presiden direktur baru"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "タロウ: ケンジ、 もう すぐ プルシブ の 試合 が 始まる よ。 今夜 は 勝つ かな。 ケンジ: 多分 勝つ だろう。 でも、 相手 も 強い から 気 を つけた ほうがいい ぞ。",
+        ro: "タロウ: ケンジ、 もう すぐ プルシブ の しあい が はじまる よ。 こんや は かつ かな。 ケンジ: たぶん かつ だろう。 でも、 あいて も つよい から き を つけた ほうがいい ぞ。",
+        id: "Taro: Kenji, sebentar lagi pertandingan Persib dimulai lho. Malam ini bakal menang tidak ya? | Kenji: Mungkin akan menang. Tapi, lawannya juga kuat jadi sebaiknya berhati-hati lho.",
+        slots: [
+          { target: "勝つ", opts: ["勝つ|かつ", "勝って|かって", "勝った|かった", "勝とう|かとう"] },
+          { target: "だろう", opts: ["だろう|だろう", "つもり|つもり", "ほしい|ほしい", "みたい|みたい"] },
+          { target: "強い", opts: ["強い|つよい", "強く|つよく", "強くて|つよくて", "強かった|つよかった"] }
+        ],
+        u: "多分 勝つ だろう。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin akan menang"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 この 新しい アプリ は とても 便利 でしょう？ シタ: はい、 本当 に 使いやすくて 親切 な サービス です ね。 きっと 人気 が 出る でしょう。",
+        ro: "アユ: シタさん、 この あたらしい アプリ は とても べんり でしょう？ シタ: はい、 ほんとう に つかいやすくて しんせつ な サービス です ね。 きっと にんき が でる でしょう。",
+        id: "Ayu: Sita, aplikasi baru ini sangat praktis kan? | Sita: Ya, benar-benar mudah dipakai dan layanan yang ramah ya. Pasti akan menjadi populer.",
+        slots: [
+          { target: "便利", opts: ["便利|べんり", "便利だ|べんりだ", "便利な|べんりな", "便利で|べんりで"] },
+          { target: "親切 な", opts: ["親切|しんせつ", "親切な|しんせつな", "親切で|しんせつで", "親切だ|しんせつだ"] },
+          { target: "出る", opts: ["出る|でる", "出ます|でます", "出て|でて", "出よう|でよう"] }
+        ],
+        u: "この 新しい アプリ は とても 便利 でしょう？",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "aplikasi baru ini sangat praktis kan?"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 バリ へ 送った 大事 な 荷物 は もう 無事に 届いた でしょう か。 ケンジ: はい、 今朝 配達 が 終わった らしい です から、 届いた でしょう。",
+        ro: "ブディ: ケンジさん、 バリ へ おくった だいじ な にもつ は もう ぶじに とどいた でしょう か。 ケンジ: はい、 けさ はいたつ が おわった らしい です から、 とどいた でしょう。",
+        id: "Budi: Kenji, barang penting yang dikirim ke Bali apakah sudah sampai dengan selamat? | Kenji: Ya, karena kabarnya pengantaran sudah selesai pagi ini, kemungkinan sudah sampai.",
+        slots: [
+          { target: "大事 な", opts: ["大事|だいじ", "大事な|だいじな", "大事で|だいじで", "大事だ|だいじだ"] },
+          { target: "届いた", opts: ["届く|とどく", "届いて|とどいて", "届いた|とどいた", "届きます|とどきます"] },
+          { target: "でしょう", opts: ["でしょう|でしょう", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "もう 無事に 届いた でしょう か。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "apakah sudah sampai dengan selamat?"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミ、 さっき 食べた バッソ、 すごく 辛くて 美味しかった でしょ！ ユミ: うん、 最高！ でも 今度 は もう 少し 辛くない の を 食べて みたい な。",
+        ro: "さくら: ユミ、 さっき たべた バッソ、 すごく からくて おいしかった でしょ！ ユミ: うん、 さいこう！ でも こんど は もう すこし からくない の を たべて みたい な。",
+        id: "Sakura: Yumi, bakso yang kita makan tadi sangat pedas dan enak kan! | Yumi: Ya, mantap! Tapi lain kali aku ingin mencoba makan yang sedikit tidak terlalu pedas nih.",
+        slots: [
+          { target: "辛くて", opts: ["辛い|からい", "辛く|からく", "辛くて|からくて", "辛かった|からかった"] },
+          { target: "美味しかった", opts: ["美味しい|おいしい", "美味しく|おいしく", "美味しくて|おいしくて", "美味しかった|おいしかった"] },
+          { target: "辛くない", opts: ["辛い|からい", "辛くない|からくない", "辛かった|からかった", "辛くて|からくて"] }
+        ],
+        u: "すごく 辛くて 美味しかった でしょ！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sangat pedas dan enak kan!"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 田中さん は 今度 の 冬 も 忙しい でしょう か。 ケンジ: さあ、 大きな プロジェクト が 終わった ばかり です から、 多分 今度 は 暇 でしょう。",
+        ro: "タロウ: ケンジさん、 たなかさん は こんど の ふゆ も いそがしい でしょう か。 ケンジ: さあ、 おおきな プロジェクト が おわった ばかり です から、 たぶん こんど は ひま でしょう。",
+        id: "Taro: Kenji, apakah Mas Tanaka musim dingin kali ini juga akan sibuk? | Kenji: Entahlah, karena proyek besar baru saja selesai, mungkin kali ini senggang.",
+        slots: [
+          { target: "忙しい", opts: ["忙しい|いそがしい", "忙しく|いそがしく", "忙しくて|いそがしくて", "忙しいだ|いそがしいだ"] },
+          { target: "大きな", opts: ["大きい|おおきい", "大きな|おおきな", "大きく|おおきく", "大きくて|おおきくて"] },
+          { target: "暇", opts: ["暇|ひま", "暇だ|ひまだ", "暇な|ひまな", "暇で|ひまで"] }
+        ],
+        u: "多分 今度 は 暇 でしょう。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin kali ini senggang"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Dugaan / Perkiraan: Kalimat(Biasa) + でしょう / だろう (N4-009)",
+        content: "Digunakan untuk menyatakan dugaan/kemungkinan besar terhadap hal di masa depan atau yang kemungkinan besar sudah terjadi:\n\n• でしょう = bentuk halus (dipakai pria & wanita).\n• だろう = bentuk biasa (percakapan kasual pria, atau tulisan umum/formal).\n• Tingkat keyakinan: かもしれません (mungkin) < でしょう (kemungkinan besar/akan) < ちがいありません (pasti/yakin).\n• Sering ditemani kata keterangan seperti 多分 (mungkin) atau きっと (pasti)."
+      },
+      {
+        title: "2. Aturan Sambungan (Hati-hati pada KS-na & KB!)",
+        content: "Semua jenis predikat memakai Bentuk Biasa, KECUALI KS-na & Kata Benda yang WAJIB menghilangkan 'だ':\n\n• KK Non-lampau: 雨が降るでしょう / 合格するだろう\n• KK Lampau / Negatif Lampau: 届いただろう / 行かなかったでしょう\n• KS-i: 寒いでしょう / 寒くないだろう (tanpa です)\n• KS-na: 幸せだ ❌ → 幸せでしょう / 幸せだろう ⭕\n• KB: 雪だ ❌ → 雪でしょう / 田中さんだろう ⭕"
+      },
+      {
+        title: "3. Fungsi Konfirmasi ('〜kan?') dengan Intonasi Naik ↗",
+        content: "Jika diucapkan dengan intonasi naik (↗) pada akhir kalimat, でしょう / だろう dipakai untuk memastikan persetujuan atau fakta kepada lawan bicara:\n\n• 明日は休みでしょう (↗) = Besok libur kan?\n• そう思うだろう (↗) = Kamu juga mikir begitu kan?\n• Dalam percakapan akrab sehari-hari, 'う' di belakang sering dipotong menjadi でしょ？ / だろ？."
+      }
+    ]
+  },
+
+  day7: {
+    hafalan: [
+      { k: "かもしれない", r: "かもしれない", a: "mungkin (bentuk biasa dari かもしれません)" },
+      { k: "もしかしたら", r: "もしかしたら", a: "jangan-jangan (perkiraan kuat)" },
+      { k: "ひょっとしたら", r: "ひょっとしたら", a: "jangan-jangan (bernuansa kaget di luar perkiraan)" },
+      { k: "我慢します", r: "がまんします", a: "bersabar / menahan diri" },
+      { k: "上司", r: "じょうし", a: "atasan (di tempat kerja)" },
+      { k: "殺人犯", r: "さつじんはん", a: "pelaku pembunuhan" },
+      { k: "大切", r: "たいせつ", a: "penting / berharga (KS-na)" },
+      { k: "痛い", r: "いたい", a: "sakit / nyeri (KS-i)" },
+      { k: "風邪をひきます", r: "かぜをひきます", a: "masuk angin / terkena flu" },
+      { k: "アメリカ", r: "アメリカ", a: "Amerika" },
+      { k: "今夜", r: "こんや", a: "malam ini" },
+      { k: "彼女", r: "かのじょ", a: "dia (perempuan)" },
+      { k: "会います", r: "あいます", a: "bertemu" },
+      { k: "まだ", r: "まだ", a: "masih / belum" },
+      { k: "少し", r: "すこし", a: "sedikit" },
+      { k: "理由", r: "りゆう", a: "alasan" },
+      { k: "忘れ物", r: "わすれもの", a: "barang tertinggal / kelupaan" },
+      { k: "遅刻します", r: "ちこくします", a: "terlambat" },
+      { k: "失敗します", r: "しっぱいします", a: "gagal / melakukan kesalahan" },
+      { k: "間違えます", r: "まちがえます", a: "keliru / salah" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 今日 の 午後 は テニス を しません か。 ケンジ: うーん、 外 の 空 が 少し 暗い です ね。 午後 から 雨 が 降る かもしれません よ。 ブディ: そうですね、 屋内 で 運動 しましょう。",
+        ro: "ブディ: ケンジさん、 きょう の ごご は テニス を しません か。 ケンジ: うーん、 そと の そら が すこし くらい です ね。 ごご から あめ が ふる かもしれません よ。 ブディ: そうですね、 おくない で うんどう しましょう。",
+        id: "Budi: Kenji, sore ini mau bermain tenis tidak? | Kenji: Hmm, langit di luar agak gelap ya. Mungkin saja hujan akan turun mulai sore lho. | Budi: Betul juga, ayo berolahraga di dalam ruangan saja.",
+        slots: [
+          { target: "暗い です", opts: ["暗い|くらい", "暗く|くらく", "暗くて|くらくて", "暗いです|くらいです"] },
+          { target: "降る", opts: ["降る|ふる", "降ります|ふります", "降って|ふって", "降ろう|ふろう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "午後 から 雨 が 降る かもしれません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja hujan akan turun mulai sore lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 ケンジさん は 新しい プロジェクト に 選ばれた らしい です よ。 ユミ: すごい です ね！ じゃあ、 来週 アメリカ に 行く かもしれません ね。 さくら: ええ、 そう 聞いて います。",
+        ro: "さくら: ユミさん、 ケンジさん は あたらしい プロジェクト に えらばれた らしい です よ。 ユミ: すごい です ね！ じゃあ、 らいしゅう アメリカ に いく かもしれません ね。 さくら: ええ、 そう きいて います。",
+        id: "Sakura: Yumi, kabarnya Kenji terpilih untuk proyek baru lho. | Yumi: Hebat ya! Kalau begitu, mungkin saja dia pergi ke Amerika minggu depan ya. | Sakura: Ya, saya dengar begitu.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "行く", opts: ["行く|いく", "行きます|いきます", "行って|いって", "行こう|いこう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "たいです|たいです", "ほしいです|ほしいです", "みてください|みてください"] }
+        ],
+        u: "来週 アメリカ に 行く かもしれません ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja dia pergi ke Amerika minggu depan ya"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 部屋 が とても きれい だ ね。 誰 か 遊び に 来る の？ ケンジ: うん、 まだ はっきり 決まって いない けど、 今夜 友達 が 来る かもしれない よ。 タロウ: じゃあ、 お菓子 を 買っておいた ほうがいい ね。",
+        ro: "タロウ: ケンジ、 へや が とても きれい だ ね。 だれ か あそび に くる の？ ケンジ: うん、 まだ はっきり きまって いない けど、 こんや ともだち が くる かもしれない よ。 タロウ: じゃあ、 おかし を かっておいた ほうがいい ね。",
+        id: "Taro: Kenji, kamarmu rapi banget ya. Ada seseorang yang mau datang main? | Kenji: Ya, masih belum diputuskan dengan jelas sih, tapi mungkin saja teman datang malam ini lho. | Taro: Kalau begitu, sebaiknya membeli camilan dulu ya.",
+        slots: [
+          { target: "きれい だ", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "来る", opts: ["来る|くる", "来ます|きます", "来て|きて", "来よう|こよう"] },
+          { target: "かもしれない", opts: ["かもしれない|かもしれない", "つもり|つもり", "ほしい|ほしい", "みよう|みよう"] }
+        ],
+        u: "今夜 友達 が 来る かもしれない よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja teman datang malam ini lho"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 もう 六時 過ぎ です が、 ケンさん は まだ 駅 に 着きません か。 シタ: ええ、 さっき 道 が 混んでいる と 連絡 が ありました。 今日 ケンさん は 来ない かもしれません。",
+        ro: "アユ: シタさん、 もう ろくじ すぎ です が、 ケンさん は まだ えき に つきません か。 シタ: ええ、 さっき みち が こんでいる と れんらく が ありました。 きょう ケンさん は こない かもしれません。",
+        id: "Ayu: Sita, sudah lewat jam enam, apakah Ken belum tiba di stasiun? | Sita: Ya, tadi ada kabar bahwa jalannya sedang macet. Mungkin saja Ken tidak akan datang hari ini.",
+        slots: [
+          { target: "混んでいる", opts: ["混む|こむ", "混んでいる|こんでいる", "混んだ|こんだ", "混もう|こもう"] },
+          { target: "来ない", opts: ["来る|くる", "来ない|こない", "来た|きた", "来よう|こよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今日 ケンさん は 来ない かもしれません。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja Ken tidak akan datang hari ini"
+      }),
+      buildN4Item({
+        jp: "ブディ: リナさん、 社長 は 今 とても 忙しそう です ね。 リナ: はい、 急 な 仕事 が 入った らしい です。 社長 は 彼 と 会わない かもしれません ね。 ブディ: 明日 の 午前 に 予定 を 変えた ほうがいい でしょう か。",
+        ro: "ブディ: リナさん、 しゃちょう は いま とても いそがしそう です ね。 リナ: はい、 きゅう な しごと が はいった らしい です。 しゃちょう は かれ と あわない かもしれません ね。 ブディ: あした の ごぜん に よてい を かえた ほうがいい でしょう か。",
+        id: "Budi: Rina, Presiden Direktur sekarang tampak sangat sibuk ya. | Rina: Ya, kabarnya ada pekerjaan mendadak yang masuk. Mungkin saja Presiden Direktur tidak akan bertemu dengannya ya. | Budi: Apakah sebaiknya mengubah jadwal ke besok pagi?",
+        slots: [
+          { target: "急 な", opts: ["急|きゅう", "急な|きゅうな", "急で|きゅうで", "急だ|きゅうだ"] },
+          { target: "会わない", opts: ["会う|あう", "会わない|あわない", "会った|あった", "会おう|あおう"] },
+          { target: "変えた", opts: ["変える|かえる", "変えて|かえて", "変えた|かえた", "変えない|かえない"] }
+        ],
+        u: "社長 は 彼 と 会わない かもしれません ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja Presiden Direktur tidak akan bertemu dengannya ya"
+      }),
+      buildN4Item({
+        jp: "課長: ブディさん、 明後日 の セミナー の 後、 会議 に 出られます か。 ブディ: すみません、 まだ 熱 が 下がって いません。 明日 の 会議 に は 出席 しない かもしれません。 課長: わかりました、 お大事 に。",
+        ro: "かちょう: ブディさん、 あさって の セミナー の あと、 かいぎ に でられます か。 ブディ: すみません、 まだ ねつ が さがって いません。 あした の かいぎ に は しゅっせき しない かもしれません。 かちょう: わかりました、 おだいじ に。",
+        id: "Kepala Bagian: Budi, setelah seminar lusa apakah kamu bisa ikut rapat? | Budi: Maaf, demam saya masih belum turun. Mungkin saja saya tidak akan menghadiri rapat besok. | Kepala Bagian: Mengerti, semoga lekas sembuh.",
+        slots: [
+          { target: "下がって", opts: ["下がる|さがる", "下がって|さがって", "下がった|さがった", "下がらない|さがらない"] },
+          { target: "出席 しない", opts: ["出席する|しゅっせきする", "出席しない|しゅっせきしない", "出席した|しゅっせきした", "出席しよう|しゅっせきしよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "たいです|たいです", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "明日 の 会議 に は 出席 しない かもしれません。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja saya tidak akan menghadiri rapat besok"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 ケンジさん は さっき 嬉しそうな 顔 で 帰りました ね。 さくら: ええ、 昨日 駅 の 近く で 彼女 に 会った かもしれません よ。 ユミ: なるほど、 だから 元気 だった ん です ね。",
+        ro: "ゆみ: さくらさん、 ケンジさん は さっき うれしそうな かお で かえりました ね。 さくら: ええ、 きのう えき の ちかく で かのじょ に あった かもしれません よ。 ゆみ: なるほど、 だから げんき だった ん です ね。",
+        id: "Yumi: Sakura, Kenji tadi pulang dengan wajah yang tampak senang ya. | Sakura: Ya, mungkin saja kemarin dia sudah bertemu dengannya di dekat stasiun lho. | Yumi: Oh begitu, pantas saja dia bersemangat ya.",
+        slots: [
+          { target: "嬉しそうな", opts: ["嬉しい|うれしい", "嬉しく|うれしく", "嬉しそうな|うれしそうな", "嬉しかった|うれしかった"] },
+          { target: "会った", opts: ["会う|あう", "会って|あって", "会った|あった", "会わない|あわない"] },
+          { target: "元気 だった", opts: ["元気|げんき", "元気な|げんきな", "元気で|げんきで", "元気だった|げんきだった"] }
+        ],
+        u: "昨日 駅 の 近く で 彼女 に 会った かもしれません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja kemarin dia sudah bertemu dengannya di dekat stasiun lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 ケンジさん の 机 の 上 に カバン が ありません ね。 タロウ: うん、 もう 家 へ 帰った かもしれません。 でも、 まだ 食堂 に いる かもしれません よ。",
+        ro: "ブディ: タロウさん、 ケンジさん の つくえ の うえ に カバン が ありません ね。 タロウ: うん、 もう いえ へ かえった かもしれません。 でも、 まだ しょくどう に いる かもしれません よ。",
+        id: "Budi: Taro, di atas meja Kenji tidak ada tas ya. | Taro: Ya, mungkin saja dia sudah pulang ke rumah. Tetapi, mungkin saja masih ada di kantin lho.",
+        slots: [
+          { target: "帰った", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰ろう|かえろう"] },
+          { target: "いる", opts: ["いる|いる", "いた|いた", "いない|いない", "いて|いて"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "もう 家 へ 帰った かもしれません。 でも、 まだ 食堂 に いる かもしれません よ。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja dia sudah pulang ke rumah. Tetapi, mungkin saja masih ada di kantin lho"
+      }),
+      buildN4Item({
+        jp: "医者: ブディさん、 今 から 腕 に 注射 を します よ。 少し 我慢 して ください。 ブディ: はい、 わかりました。 とても 痛い です か。 医者: 大丈夫 です、 少し 痛い かもしれません が すぐ 終わります よ。",
+        ro: "いしゃ: ブディさん、 いま から うで に ちゅうしゃ を します よ。 すこし がまん して ください。 ブディ: はい、 わかりました。 とても いたい です か。 いしゃ: だいじょうぶ です、 すこし いたい かもしれません が すぐ おわります よ。",
+        id: "Dokter: Budi, sekarang akan disuntik di lengan ya. Tolong bersabar sedikit. | Budi: Baik, mengerti. Apakah sangat sakit? | Dokter: Tidak apa-apa, mungkin saja sedikit terasa nyeri tetapi sebentar lagi selesai kok.",
+        slots: [
+          { target: "我慢 して", opts: ["我慢する|がまんする", "我慢して|がまんして", "我慢した|がまんした", "我慢しよう|がまんしよう"] },
+          { target: "痛い", opts: ["痛い|いたい", "痛く|いたく", "痛くて|いたくて", "痛いだ|いたいだ"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "少し 痛い かもしれません が すぐ 終わります よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja sedikit terasa nyeri tetapi sebentar lagi selesai kok"
+      }),
+      buildN4Item({
+        jp: "ケンジ: タロウ、 お前 は 仕事 と 家族、 どちら が 大切 だ と 思う？ タロウ: もちろん 家族 の ほう が 大切 だよ。 でも、 時 に よって は 友達 より お金 の ほう が 大切 かもしれない ね。",
+        ro: "ケンジ: タロウ、 おまえ は しごと と かぞく、 どちら が たいせつ だ と おもう？ タロウ: もちろん かぞく の ほう が たいせつ だよ。 でも、 とき に よって は ともだち より おかね の ほう が たいせつ かもしれない ね。",
+        id: "Kenji: Taro, menurutmu antara pekerjaan dan keluarga mana yang penting? | Taro: Tentu saja keluarga lebih penting. Tapi, tergantung waktunya mungkin saja uang lebih penting daripada teman ya.",
+        slots: [
+          { target: "大切 だ", opts: ["大切|たいせつ", "大切な|たいせつな", "大切で|たいせつで", "大切だ|たいせつだ"] },
+          { target: "大切", opts: ["大切|たいせつ", "大切だ|たいせつだ", "大切な|たいせつな", "大切で|たいせつで"] },
+          { target: "かもしれない", opts: ["かもしれない|かもしれない", "ほしい|ほしい", "つもり|つもり", "みよう|みよう"] }
+        ],
+        u: "友達 より お金 の ほう が 大切 かもしれない ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja uang lebih penting daripada teman ya"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 写真 の 中 の おばあさん は いつも 優しい 笑顔 を して います ね。 アユ: ええ、 家族 みんな と 一緒 に 住んで いて、 あの 時 彼女 は 幸せ だった かもしれません。 リナ: 素敵な 思い出 です ね。",
+        ro: "リナ: アユさん、 しゃしん の なか の おばあさん は いつも やさしい えがお を して います ね。 アユ: ええ、 かぞく みんな と いっしょ に すんで いて、 あの とき かのじょ は しあわせ だった かもしれません。 リナ: すてきな おもいで です ね。",
+        id: "Rina: Ayu, nenek di dalam foto ini selalu tersenyum lembut ya. | Ayu: Ya, karena tinggal bersama seluruh keluarga, mungkin saja pada saat itu beliau bahagia. | Rina: Kenangan yang indah ya.",
+        slots: [
+          { target: "優しい", opts: ["優しい|やさしい", "優しく|やさしく", "優しくて|やさしくて", "優しかった|やさしかった"] },
+          { target: "幸せ だった", opts: ["幸せ|しあわせ", "幸せな|しあわせな", "幸せだった|しあわせだった", "幸せだ|しあわせだ"] },
+          { target: "素敵な", opts: ["素敵|すてき", "素敵な|すてきな", "素敵で|すてきで", "素敵だ|すてきだ"] }
+        ],
+        u: "あの 時 彼女 は 幸せ だった かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja pada saat itu beliau bahagia"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 会議室 の 前 で 部長 と 話して いる 背 の 高い 人 を 知って います か。 シタ: いえ、 見た こと が ありません ね。 新しい 上司 は あの 人 かもしれません よ。",
+        ro: "ブディ: したさん、 かいぎしつ の まえ で ぶちょう と はなして いる せ の たかい ひと を しって います か。 した: いえ、 みた こと が ありません ね。 あたらしい じょうし は あの ひと かもしれません よ。",
+        id: "Budi: Sita, apakah kamu mengenal orang tinggi yang sedang berbicara dengan kepala bagian di depan ruang rapat? | Sita: Tidak, saya belum pernah melihatnya ya. Mungkin saja atasan baru adalah orang itu lho.",
+        slots: [
+          { target: "高い", opts: ["高い|たかい", "高く|たかく", "高くて|たかくて", "高かった|たかかった"] },
+          { target: "あの 人", opts: ["あの人|あのひと", "あの人だ|あのひとだ", "あの人で|あのひとで", "あの人の|あのひとの"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "新しい 上司 は あの 人 かもしれません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja atasan baru adalah orang itu lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 昨日 から 見ている ミステリー ドラマ の 続き は どう なった？ ケンジ: まだ 最後 まで 見て いない けど、 あの 怪しい 行動 から 考える と、 殺人犯 は 彼 かもしれません ね。",
+        ro: "タロウ: ケンジ、 きのう から みている ミステリー ドラマ の つづき は どう なった？ ケンジ: まだ さいご まで みて いない けど、 あの あやしい こうどう から かんがえる と、 さつじんはん は かれ かもしれません ね。",
+        id: "Taro: Kenji, bagaimana kelanjutan drama misteri yang kamu tonton sejak kemarin? | Kenji: Aku masih belum menonton sampai selesai sih, tapi melihat dari tingkah mencurigakan itu, mungkin saja pelaku pembunuhannya adalah dia ya.",
+        slots: [
+          { target: "怪しい", opts: ["怪しい|あやしい", "怪しく|あやしく", "怪しくて|あやしくて", "怪しかった|あやしかった"] },
+          { target: "彼", opts: ["彼|かれ", "彼だ|かれだ", "彼で|かれで", "彼の|かれの"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "殺人犯 は 彼 かもしれません ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja pelaku pembunuhannya adalah dia ya"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 ケンジさん が 来月 で 仕事 を 辞める って 本当 です か。 タロウ: ええ、 ひょっとしたら 彼 は インドネシア に 帰らない かもしれません。 ブディ: えっ、 そんなに 急 に 決まった んです か！",
+        ro: "ブディ: タロウさん、 ケンジさん が らいげつ で しごと を やめる って ほんとう です か。 タロウ: ええ、 ひょっとしたら かれ は インドネシア に かえらない かもしれません。 ブディ: えっ、 そんなに きゅう に きまった んです か！",
+        id: "Budi: Taro, apakah benar Kenji berhenti bekerja bulan depan? | Taro: Ya, jangan-jangan dia tidak pulang ke Indonesia. | Budi: Lho, apakah diputuskan secepat itu!",
+        slots: [
+          { target: "帰らない", opts: ["帰る|かえる", "帰らない|かえらない", "帰った|かえった", "帰ろう|かえろう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "急 に", opts: ["急|きゅう", "急な|きゅうな", "急に|きゅうに", "急で|きゅうで"] }
+        ],
+        u: "ひょっとしたら 彼 は インドネシア に 帰らない かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "jangan-jangan dia tidak pulang ke Indonesia"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 さっき から くしゃみ と 鼻水 が 止まりません。 ユミ: 昨日 冷たい 雨 に 濡れた から、 もしかしたら 風邪をひいた かもしれません よ。 リナ: 今日 は 早く 薬 を 飲んだ ほうがいい です ね。",
+        ro: "リナ: ユミさん、 さっき から くしゃみ と はなみず が とまりません。 ユミ: きのう つめたい あめ に ぬれた から、 もしかしたら かぜをひいた かもしれません よ。 リナ: きょう は はやく くすり を のんだ ほうがいい です ね。",
+        id: "Rina: Yumi, sejak tadi bersin dan pilekku tidak berhenti. | Yumi: Karena kemarin kehujanan air dingin, jangan-jangan kamu masuk angin lho. | Rina: Hari ini sebaiknya segera minum obat ya.",
+        slots: [
+          { target: "冷たい", opts: ["冷たい|つめたい", "冷たく|つめたく", "冷たくて|つめたくて", "冷たかった|つめたかった"] },
+          { target: "風邪をひいた", opts: ["風邪をひく|かぜをひく", "風邪をひいて|かぜをひいて", "風邪をひいた|かぜをひいた", "風邪をひかない|かぜをひかない"] },
+          { target: "飲んだ", opts: ["飲む|のむ", "飲んで|のんで", "飲んだ|のんだ", "飲まない|のまない"] }
+        ],
+        u: "もしかしたら 風邪をひいた かもしれません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "jangan-jangan kamu masuk angin lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 バンドン 行きの 電車 は もう 出た でしょう か。 ケンジ: さあ、 駅員さん の 話 では、 天気 の 理由 で 少し 遅れる かもしれません。 ブディ: じゃあ、 待合室 で 待ちましょう。",
+        ro: "ブディ: ケンジさん、 バンドン ゆきの でんしゃ は もう でた でしょう か。 ケンジ: さあ、 えきいんさん の はなし では、 てんき の りゆう で すこし おくれる かもしれません。 ブディ: じゃあ、 まちあいしつ で まちましょう。",
+        id: "Budi: Kenji, apakah kereta jurusan Bandung sudah berangkat? | Kenji: Entahlah, menurut petugas stasiun, karena alasan cuaca mungkin saja agak terlambat. | Budi: Kalau begitu, mari menunggu di ruang tunggu.",
+        slots: [
+          { target: "出た", opts: ["出る|でる", "出て|でて", "出た|でた", "出ない|でない"] },
+          { target: "遅れる", opts: ["遅れる|おくれる", "遅れて|おくれて", "遅れた|おくれた", "遅れよう|おくれよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "少し 遅れる かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja agak terlambat"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 机 の 下 に 青い 傘 が 落ちています よ。 誰 の です か。 シタ: さっき 帰った 田中さん の 忘れ物 かもしれません。 アユ: 明日 会社 で 渡して あげましょう。",
+        ro: "アユ: したさん、 つくえ の した に あおい かさ が おちています よ。 だれ の です か。 した: さっき かえった たなかさん の わすれもの かもしれません。 アユ: あした かいしゃ で わたして あげましょう。",
+        id: "Ayu: Sita, di bawah meja ada payung biru terjatuh lho. Punya siapa ini? | Sita: Mungkin saja barang tertinggal milik Mas Tanaka yang pulang tadi. | Ayu: Besok mari kita serahkan di kantor.",
+        slots: [
+          { target: "青い", opts: ["青い|あおい", "青く|あおく", "青くて|あおくて", "青かった|あおかった"] },
+          { target: "忘れ物", opts: ["忘れ物|わすれもの", "忘れ物だ|わすれものだ", "忘れ物で|わすれもので", "忘れ物の|わすれものの"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "田中さん の 忘れ物 かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "barang tertinggal milik Mas Tanaka"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 朝 の 道路 が とても 混んでいます ね。 授業 に 間に合います か。 ケンジ: このまま バス に 乗って いたら、 十分 くらい 遅刻 する かもしれません。 駅 まで 走った ほうがいい です ね。",
+        ro: "タロウ: ケンジさん、 あさ の どうろ が とても こんでいます ね。 じゅぎょう に まにあいます か。 ケンジ: このまま バス に のって いたら、 じゅっぷん くらい ちこく する かもしれません。 えき まで はしった ほうがいい です ね。",
+        id: "Taro: Kenji, jalanan pagi sangat macet ya. Apakah sempat mengejar kelas? | Kenji: Kalau terus naik bus begini, mungkin saja terlambat sekitar sepuluh menit. Sebaiknya lari sampai stasiun ya.",
+        slots: [
+          { target: "遅刻 する", opts: ["遅刻する|ちこくする", "遅刻します|ちこくします", "遅刻して|ちこくして", "遅刻しよう|ちこくしよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "走った", opts: ["走る|はしる", "走って|はしって", "走った|はしった", "走ろう|はしろう"] }
+        ],
+        u: "遅刻 する かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja terlambat"
+      }),
+      buildN4Item({
+        jp: "さくら: ブディさん、 お菓子作り は 初めて な んです ね。 ユミ: はい、 でも 少し 砂糖 を 入れすぎた ので、 甘すぎる かもしれません。 失敗 した かもしれない と 思って います。",
+        ro: "さくら: ブディさん、 おかしづくり は はじめて な んです ね。 ユミ: はい、 でも すこし さとう を いれすぎた ので、 あますぎる かもしれません。 しっぱい した かもしれない と おもって います。",
+        id: "Sakura: Budi, membuat kue baru pertama kali ya. | Yumi: Ya, tapi karena saya memasukkan gula terlalu banyak, mungkin saja terlalu manis. Saya berpikir mungkin saja gagal.",
+        slots: [
+          { target: "甘すぎる", opts: ["甘い|あまい", "甘すぎる|あますぎる", "甘くて|あまくて", "甘かった|あまかった"] },
+          { target: "失敗 した", opts: ["失敗する|しっぱいする", "失敗して|しっぱいして", "失敗した|しっぱいした", "失敗しよう|しっぱいしよう"] },
+          { target: "かもしれない", opts: ["かもしれない|かもしれない", "ほしい|ほしい", "つもり|つもり", "みよう|みよう"] }
+        ],
+        u: "失敗 した かもしれない と 思って います。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Saya berpikir mungkin saja gagal"
+      }),
+      buildN4Item({
+        jp: "ブディ: リナさん、 さっき 提出 した レポート の 数字 が 少し 変 です よ。 リナ: えっ、 本当 です か！ もしかしたら、 大事 な 計算 を 間違えた かもしれません。 すぐ 確認 して みます。",
+        ro: "ブディ: リナさん、 さっき ていしゅつ した レポート の すうじ が すこし へん です よ。 リナ: えっ、 ほんとう です か！ もしかしたら、 だいじ な けいさん を まちがえた かもしれません。 すぐ かくにん して みます。",
+        id: "Budi: Rina, angka di laporan yang baru diserahkan tadi agak aneh lho. | Rina: Hah, benarkah! Jangan-jangan saya salah menghitung hitungan penting. Segera saya coba periksa.",
+        slots: [
+          { target: "変 です", opts: ["変|へん", "変な|へんな", "変で|へんで", "変です|へんです"] },
+          { target: "大事 な", opts: ["大事|だいじ", "大事な|だいじな", "大事で|だいじで", "大事だ|だいじだ"] },
+          { target: "間違えた", opts: ["間違える|まちがえる", "間違えて|まちがえて", "間違えた|まちがえた", "間違えよう|まちがえよう"] }
+        ],
+        u: "大事 な 計算 を 間違えた かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya salah menghitung hitungan penting"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 明後日 の 試験 の 日、 雪 が 降る でしょう か。 ブディ: さあ、 ここ は あまり 降らない 場所 です が、 少し 寒い かもしれません ね。",
+        ro: "ケンジ: ブディさん、 あさって の しけん の ひ、 ゆき が ふる でしょう か。 ブディ: さあ、 ここ は あまり ふらない ばしょ です が、 すこし さむい かもしれません ね。",
+        id: "Kenji: Budi, pada hari ujian lusa apakah salju akan turun? | Budi: Entahlah, di sini tempat yang jarang turun salju sih, tapi mungkin saja agak dingin ya.",
+        slots: [
+          { target: "降る", opts: ["降る|ふる", "降ります|ふります", "降って|ふって", "降ろう|ふろう"] },
+          { target: "寒い", opts: ["寒い|さむい", "寒く|さむく", "寒くて|さむくて", "寒いだ|さむいだ"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "少し 寒い かもしれません ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja agak dingin ya"
+      }),
+      buildN4Item({
+        jp: "タロウ: リナさん、 さっき 電話 が かかって きました が、 出られません でした。 リナ: ひょっとしたら、 新しい 上司 から の 大切 な 連絡 だった かもしれません よ。",
+        ro: "タロウ: リナさん、 さっき でんわ が かかって きました が、 でられません でした。 リナ: ひょっとしたら、 あたらしい じょうし から の たいせつ な れんらく だった かもしれません よ。",
+        id: "Taro: Rina, tadi ada telepon masuk tetapi saya tidak sempat mengangkatnya. | Rina: Jangan-jangan itu adalah kabar penting dari atasan baru lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "大切 な", opts: ["大切|たいせつ", "大切な|たいせつな", "大切で|たいせつで", "大切だ|たいせつだ"] },
+          { target: "だった", opts: ["だ|だ", "です|です", "だった|だった", "でした|でした"] }
+        ],
+        u: "新しい 上司 から の 大切 な 連絡 だった かもしれません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "itu adalah kabar penting dari atasan baru lho"
+      }),
+      buildN4Item({
+        jp: "アユ: ユミさん、 友達 の さくらさん が まだ レストラン に 来ません ね。 ユミ: うん、 もしかしたら 道 を 間違えた かもしれません。 電話 を かけて みましょう。",
+        ro: "アユ: ユミさん、 ともだち の さくらさん が まだ レストラン に きません ね。 ユミ: うん、 もしかしたら みち を まちがえた かもしれません。 でんわ を かけて みましょう。",
+        id: "Ayu: Yumi, teman kita Sakura belum juga datang ke restoran ya. | Yumi: Ya, jangan-jangan dia salah jalan. Mari kita coba meneleponnya.",
+        slots: [
+          { target: "間違えた", opts: ["間違える|まちがえる", "間違えて|まちがえて", "間違えた|まちがえた", "間違えよう|まちがえよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "かけて", opts: ["かける|かける", "かけて|かけて", "かけた|かけた", "かけよう|かけよう"] }
+        ],
+        u: "もしかしたら 道 を 間違えた かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "jangan-jangan dia salah jalan"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 田中さん は 今夜 も 残業 する でしょう か。 シタ: さあ、 明日 家族 と 旅行 に 行く らしい です から、 今夜 は 残業 しない かもしれません。",
+        ro: "ブディ: シタさん、 たなかさん は こんや も ざんぎょう する でしょう か。 シタ: さあ、 あした かぞく と りょこう に いく らしい です から、 こんや は ざんぎょう しない かもしれません。",
+        id: "Budi: Sita, apakah Mas Tanaka malam ini juga akan lembur? | Sita: Entahlah, karena kabarnya besok dia pergi berwisata bersama keluarga, mungkin saja malam ini tidak lembur.",
+        slots: [
+          { target: "行く", opts: ["行く|いく", "行きます|いきます", "行って|いって", "行こう|いこう"] },
+          { target: "しない", opts: ["する|する", "しない|しない", "した|した", "しよう|しよう"] },
+          { target: "かもしれません", opts: ["かもしれません|かもしれません", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今夜 は 残業 しない かもしれません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mungkin saja malam ini tidak lembur"
+      }),
+      buildN4Item({
+        jp: "ケンジ: リナさん、 この 本 は とても 厚くて 漢字 が 多い です が、 読めます か。 リナ: 少し 難しい かもしれません が、 辞書 を 使いながら 読んで みます。",
+        ro: "ケンジ: リナさん、 この ほん は とても あつくて かんじ が おおい です が、 よめます か。 リナ: すこし むずかしい かもしれません が、 じしょ を つかいながら よんで みます。",
+        id: "Kenji: Rina, buku ini sangat tebal dan kanjinya banyak, apakah kamu bisa membacanya? | Rina: Mungkin saja agak sulit, tetapi sambil memakai kamus saya coba baca.",
+        slots: [
+          { target: "厚くて", opts: ["厚い|あつい", "厚く|あつく", "厚くて|あつくて", "厚かった|あつかった"] },
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しいだ|むずかしいだ"] },
+          { target: "読んで", opts: ["読む|よむ", "読んで|よんで", "読んだ|よんだ", "読もう|よもう"] }
+        ],
+        u: "少し 難しい かもしれません が",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Mungkin saja agak sulit, tetapi"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Tingkat Keyakinan & Bentuk Biasa: かもしれません (N4-010)",
+        content: "Menunjukkan perkiraan/kemungkinan di masa depan atau lampau meski peluangnya tidak terlalu besar ('mungkin saja', seperti 'might'):\n\n• Skala keyakinan: かもしれません (mungkin) < でしょう (kemungkinan besar) < ちがいありません (yakin).\n• Sambungan Bentuk Biasa:\n  - KK: 降る / 来ない / 会った + かもしれません\n  - KS-i: 痛い / 痛くない / 痛かった + かもしれません\n  - Bentuk kasualnya adalah かもしれない."
+      },
+      {
+        title: "2. KS-na & KB: Non-Lampau Tanpa 'だ', Lampau Pakai 'だった'",
+        content: "Aturan sambungan KS-na dan Kata Benda sangat penting diperhatikan:\n\n• Non-lampau (hilangkan だ):\n  - 大切だ ❌ → 大切かもしれません ⭕\n  - あの人だ ❌ → あの人かもしれません ⭕\n• Lampau (tetap memakai だった):\n  - 彼女は幸せだったかもしれません (Mungkin saja waktu itu dia bahagia).\n  - 大切な連絡だったかもしれません (Mungkin saja itu kabar penting)."
+      },
+      {
+        title: "3. Kata Keterangan: もしかしたら vs ひょっとしたら",
+        content: "Keduanya berarti 'jangan-jangan' dan sering muncul bersama 〜かもしれません:\n\n• もしかしたら、かぜをひいたかもしれません (Jangan-jangan masuk angin).\n• ひょっとしたら、彼はインドネシアに帰らないかもしれません (Jangan-jangan dia tidak pulang ke Indonesia).\n*Catatan: ひょっとしたら lebih bernuansa kaget/terkejut terhadap kemungkinan di luar perkiraan pembicara."
+      }
+    ]
+  },
+
+  day8: {
+    hafalan: [
+      { k: "そうです", r: "そうです", a: "kelihatannya / rupanya (dugaan dari penglihatan atau gejala)" },
+      { k: "よさそうです", r: "よさそうです", a: "kelihatannya bagus (pengecualian dari いい)" },
+      { k: "そうな", r: "そうな", a: "yang kelihatannya ... (pewatas kata benda)" },
+      { k: "そうに", r: "そうに", a: "dengan kelihatan ... (pewatas kata kerja)" },
+      { k: "なさそうです", r: "なさそうです", a: "kelihatannya tidak ... (bentuk negatif そうです)" },
+      { k: "そうにもありません", r: "そうにもありません", a: "sama sekali tidak ada tanda-tanda akan ..." },
+      { k: "そうではありません", r: "そうではありません", a: "kelihatannya tidak ... (menyangkal kesan sifat)" },
+      { k: "堤防", r: "ていぼう", a: "tanggul" },
+      { k: "決壊します", r: "けっかいします", a: "jebol / bobol (tanggul)" },
+      { k: "生まれます", r: "うまれます", a: "lahir" },
+      { k: "泣きます", r: "なきます", a: "menangis" },
+      { k: "悲しい", r: "かなしい", a: "sedih (KS-i)" },
+      { k: "バラド", r: "バラド", a: "balado (masakan pedas Indonesia)" },
+      { k: "かしこい", r: "かしこい", a: "pintar / cerdas (KS-i)" },
+      { k: "親切", r: "しんせつ", a: "ramah / baik hati (KS-na)" },
+      { k: "おもしろい", r: "おもしろい", a: "menarik / seru (KS-i)" },
+      { k: "辞書", r: "じしょ", a: "kamus" },
+      { k: "かわいい", r: "かわいい", a: "imut / lucu (KS-i)" },
+      { k: "美しい", r: "うつくしい", a: "indah / cantik (KS-i)" },
+      { k: "働きます", r: "はたらきます", a: "bekerja" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 外 の 空 が 急 に 暗く なって、 冷たい 風 も 吹いて きました よ。 ケンジ: 本当 だ ね。 今 にも 雨 が 降り そうです。 ブディ: 洗濯物 を 早く 取り込んだ ほうがいい です ね。",
+        ro: "ブディ: ケンジさん、 そと の そら が きゅう に くらく なって、 つめたい かぜ も ふいて きました よ。 ケンジ: ほんとう だ ね。 いま にも あめ が ふり そうです。 ブディ: せんたくもの を はやく とりこんだ ほうがいい です ね。",
+        id: "Budi: Kenji, langit di luar tiba-tiba menjadi gelap dan angin dingin juga mulai bertiup lho. | Kenji: Benar ya. Sebentar lagi rupanya mau hujan. | Budi: Sebaiknya segera memasukkan jemuran ya.",
+        slots: [
+          { target: "冷たい", opts: ["冷たい|つめたい", "冷たく|つめたく", "冷たくて|つめたくて", "冷たかった|つめたかった"] },
+          { target: "降り", opts: ["降る|ふる", "降り|ふり", "降って|ふって", "降った|ふった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "雨 が 降り そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya mau hujan"
+      }),
+      buildN4Item({
+        jp: "リナ: タロウさん、 ニュース を 見ました か。 昨日 から 大雨 が 続いて 川 の 水 が 増えています。 タロウ: ええ、 とても 危険 な 状態 です ね。 堤防 が 決壊 し そうです。 リナ: 近く の 人 に 早く 避難 して ほしい です。",
+        ro: "リナ: タロウさん、 ニュース を みました か。 きのう から おおあめ が つづいて かわ の みず が ふえています。 タロウ: ええ、 とても きけん な じょうたい です ね。 ていぼう が けっかい し そうです。 リナ: ちかく の ひと に はやく ひなん して ほしい です。",
+        id: "Rina: Taro, apakah kamu sudah melihat berita? Sejak kemarin hujan lebat berlanjut dan air sungai bertambah. | Taro: Ya, keadaan yang sangat berbahaya ya. Rupanya tanggul mau bobol. | Rina: Saya ingin warga sekitar segera mengungsi.",
+        slots: [
+          { target: "危険 な", opts: ["危険|きけん", "危険な|きけんな", "危険で|きけんで", "危険だ|きけんだ"] },
+          { target: "し", opts: ["する|する", "し|し", "して|して", "した|した"] },
+          { target: "避難 して", opts: ["避難する|ひなんする", "避難し|ひなんし", "避難して|ひなんして", "避難した|ひなんした"] }
+        ],
+        u: "堤防 が 決壊 し そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Rupanya tanggul mau bobol"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 お姉さん は もう すぐ お母さん に なる んです ね。 ユミ: はい、 おなか も 大きく なって、 今週 中 に も 子供 が 生まれ そうです。 さくら: 元気 な 赤ちゃん だ と いい です ね！",
+        ro: "さくら: ユミさん、 おねえさん は もう すぐ おかあさん に なる んです ね。 ユミ: はい、 おなか も おおきく なって、 こんしゅう じゅう に も こども が うまれ そうです。 さくら: げんき な あかちゃん だ と いい です ね！",
+        id: "Sakura: Yumi, kakak perempuanmu sebentar lagi akan menjadi ibu ya. | Yumi: Ya, perutnya juga sudah membesar, rupanya bayi mau lahir dalam minggu ini juga. | Sakura: Semoga bayinya sehat ya!",
+        slots: [
+          { target: "大きく", opts: ["大きい|おおきい", "大きく|おおきく", "大きくて|おおきくて", "大きかった|おおきかった"] },
+          { target: "生まれ", opts: ["生まれる|うまれる", "生まれ|うまれ", "生まれて|うまれて", "生まれた|うまれた"] },
+          { target: "元気 な", opts: ["元気|げんき", "元気な|げんきな", "元気で|げんきで", "元気だ|げんきだ"] }
+        ],
+        u: "子供 が 生まれ そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya bayi mau lahir"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 今朝 から とても 嬉しそう です ね。 何 か ありました か。 シタ: わかります か？ 朝 きれい な 花 を 見つけた ので、 今日 は いい こと が あり そうです。",
+        ro: "アユ: シタさん、 けさ から とても うれしそう です ね。 なに か ありました か。 シタ: わかります か？ あさ きれい な はな を みつけた ので、 きょう は いい こと が あり そうです。",
+        id: "Ayu: Sita, sejak pagi kamu tampak sangat senang ya. Ada sesuatu? | Sita: Terlihat ya? Karena pagi tadi menemukan bunga yang indah, rupanya suatu hal yang baik akan terjadi hari ini.",
+        slots: [
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "あり", opts: ["ある|ある", "あり|あり", "あって|あって", "あった|あった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今日 は いい こと が あり そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya suatu hal yang baik akan terjadi hari ini"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 今度 の 発表 の やり方 が 少し 難しい ですね。 ケンジ: よく 説明 を 聞いて みたら、 そんな に 複雑 ではありません よ。 ブディ: 本当 です ね！ 練習 すれば、 私 も でき そうです。",
+        ro: "ブディ: ケンジさん、 こんど の はっぴょう の やりかた が すこし むずかしい ですね。 ケンジ: よく せつめい を きいて みたら、 そんな に ふくざつ ではありません よ。 ブディ: ほんとう です ね！ れんしゅう すれば、 わたし も でき そうです。",
+        id: "Budi: Kenji, cara presentasi nanti agak sulit ya. | Kenji: Setelah mencoba mendengarkan penjelasannya baik-baik, tidak begitu rumit kok. | Budi: Benar ya! Kalau berlatih, rupanya saya juga bisa.",
+        slots: [
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] },
+          { target: "でき", opts: ["できる|できる", "でき|でき", "できて|できて", "できた|できた"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "みます|みます", "つもりです|つもりです"] }
+        ],
+        u: "私 も でき そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya saya juga bisa"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 さっき とても 悲しい 映画 を 見ました ね。 ユミ: ええ、 最後 の シーン を 思い出す と、 悲しくて 泣き そうです。 リナ: ハンカチ を 貸して あげましょう か。",
+        ro: "リナ: ユミさん、 さっき とても かなしい えいが を みました ね。 ユミ: ええ、 さいご の シーン を おもいだす と、 かなしくて なき そうです。 リナ: ハンカチ を かして あげましょう か。",
+        id: "Rina: Yumi, tadi kita menonton film yang sangat sedih ya. | Yumi: Ya, kalau teringat adegan terakhirnya, saya hampir menangis karena sedih. | Rina: Bagaimana kalau saya pinjamkan saputangan?",
+        slots: [
+          { target: "悲しい", opts: ["悲しい|かなしい", "悲しく|かなしく", "悲しくて|かなしくて", "悲しかった|かなしかった"] },
+          { target: "悲しくて", opts: ["悲しい|かなしい", "悲しく|かなしく", "悲しくて|かなしくて", "悲しかった|かなしかった"] },
+          { target: "泣き", opts: ["泣く|なく", "泣き|なき", "泣いて|ないて", "泣いた|ないた"] }
+        ],
+        u: "悲しくて 泣き そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya hampir menangis karena sedih"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 あの デパート の ガラス の 中 に ある 服 を 見て ください。 ユミ: わあ、 デザイン が とても 上品 です ね。 あの 服 は 高 そうです。 さくら: ちょっと 値段 を 見て みましょう。",
+        ro: "さくら: ユミさん、 あの デパート の ガラス の なか に ある ふく を みて ください。 ユミ: わあ、 デザイン が とても じょうひん です ね。 あの ふく は たか そうです。 さくら: ちょっと ねだん を みて みましょう。",
+        id: "Sakura: Yumi, tolong lihat baju yang ada di dalam kaca toserba itu. | Yumi: Wah, desainnya sangat elegan ya. Kelihatannya baju itu mahal. | Sakura: Mari kita coba lihat harganya sebentar.",
+        slots: [
+          { target: "上品 です", opts: ["上品|じょうひん", "上品な|じょうひんな", "上品で|じょうひんで", "上品です|じょうひんです"] },
+          { target: "高", opts: ["高い|たかい", "高|たか", "高く|たかく", "高くて|たかくて"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "みます|みます", "つもりです|つもりです"] }
+        ],
+        u: "あの 服 は 高 そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Kelihatannya baju itu mahal"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 この 赤い インドネシア 料理 は 何 です か。 ブディ: 卵 や 鶏肉 の バラド です よ。 ケンジ: わあ、 真っ赤 です ね！ この バラド は 辛 そうです。 一口 食べて みます。",
+        ro: "ケンジ: ブディさん、 この あかい インドネシア りょうり は なに です か。 ブディ: たまご や とりにく の バラド です よ。 ケンジ: わあ、 まっか です ね！ この バラド は から そうです。 ひとくち たべて みます。",
+        id: "Kenji: Budi, masakan Indonesia yang merah ini apa? | Budi: Ini balado telur dan ayam lho. | Kenji: Wah, merah sekali ya! Kelihatannya balado ini pedas. Saya coba makan sesuap.",
+        slots: [
+          { target: "赤い", opts: ["赤い|あかい", "赤く|あかく", "赤くて|あかくて", "赤かった|あかかった"] },
+          { target: "辛", opts: ["辛い|からい", "辛|から", "辛く|からく", "辛くて|からくて"] },
+          { target: "食べて", opts: ["食べる|たべる", "食べ|たべ", "食べて|たべて", "食べた|たべた"] }
+        ],
+        u: "この バラド は 辛 そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Kelihatannya balado ini pedas"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 その 棚 に ある 本 は おもしろい です か。 ケンジ: まだ 読んで いません が、 表紙 の 絵 が 素敵 です よ。 この 本 は おもしろ そうです。 タロウ: 借りて 読んで みたら いい です よ。",
+        ro: "タロウ: ケンジさん、 その たな に ある ほん は おもしろい です か。 ケンジ: まだ よんで いません が、 ひょうし の え が すてき です よ。 この ほん は おもしろ そうです。 タロウ: かりて よんで みたら いい です よ。",
+        id: "Taro: Kenji, apakah buku yang ada di rak itu menarik? | Kenji: Saya belum membacanya sih, tapi gambar sampulnya bagus lho. Rupanya buku ini menarik. | Taro: Sebaiknya kamu pinjam dan coba baca saja.",
+        slots: [
+          { target: "おもしろい", opts: ["おもしろい|おもしろい", "おもしろ|おもしろ", "おもしろく|おもしろく", "おもしろくて|おもしろくて"] },
+          { target: "おもしろ", opts: ["おもしろい|おもしろい", "おもしろ|おもしろ", "おもしろく|おもしろく", "おもしろかった|おもしろかった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "この 本 は おもしろ そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Rupanya buku ini menarik"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 昨日 入った 新入社員 の 人、 とても かしこい みたい です ね。 シタ: ええ、 あの 人 は かしこ そうです よ。 それに、 いつも 笑顔 で 彼女 は 親切 そうです。",
+        ro: "ブディ: シタさん、 きのう はいった しんにゅうしゃいん の ひと、 とても かしこい みたい です ね。 シタ: ええ、 あの ひと は かしこ そうです よ。 それに、 いつも えがお で かのじょ は しんせつ そうです。",
+        id: "Budi: Sita, karyawan baru yang masuk kemarin tampaknya sangat pintar ya. | Sita: Ya, rupanya orang itu pintar lho. Selain itu, selalu tersenyum sehingga rupanya dia ramah.",
+        slots: [
+          { target: "かしこ", opts: ["かしこい|かしこい", "かしこ|かしこ", "かしこく|かしこく", "かしこかった|かしこかった"] },
+          { target: "親切", opts: ["親切|しんせつ", "親切な|しんせつな", "親切だ|しんせつだ", "親切で|しんせつで"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "彼女 は 親切 そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya dia ramah"
+      }),
+      buildN4Item({
+        jp: "アユ: ブディさん、 箱 が とても 重くて 量 も 多い です ね。 ブディ: ええ、 この 仕事 は 大変 そうです が、 みんな で 手伝えば すぐ 終わる でしょう。 アユ: じゃあ、 私 も 手伝います。",
+        ro: "アユ: ブディさん、 はこ が とても おもくて りょう も おおい です ね。 ブディ: ええ、 この しごと は たいへん そうです が、 みんな で てつだえば すぐ おわる でしょう。 アユ: じゃあ、 わたし も てつだいます。",
+        id: "Ayu: Budi, kotaknya sangat berat dan jumlahnya juga banyak ya. | Budi: Ya, rupanya pekerjaan ini berat, tetapi kalau semua membantu pasti akan segera selesai. | Ayu: Kalau begitu, saya juga ikut membantu.",
+        slots: [
+          { target: "重くて", opts: ["重い|おもい", "重く|おもく", "重くて|おもくて", "重かった|おもかった"] },
+          { target: "大変", opts: ["大変|たいへん", "大変だ|たいへんだ", "大変な|たいへんな", "大変で|たいへんで"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "この 仕事 は 大変 そうです",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya pekerjaan ini berat"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 どの 日本語 の 辞書 を 買ったら いい です か。 ケンジ: これ を 見て ください。 説明 が 丁寧 で 例文 も 多い から、 この 辞書 は とても よさ そうです よ。",
+        ro: "タロウ: ケンジさん、 どの にほんご の じしょ を かったら いい です か。 ケンジ: これ を みて ください。 せつめい が ていねい で れいぶん も おおい から、 この じしょ は とても よさ そうです よ。",
+        id: "Taro: Kenji, sebaiknya saya membeli kamus bahasa Jepang yang mana? | Kenji: Tolong lihat ini. Karena penjelasannya teliti dan contoh kalimatnya juga banyak, rupanya kamus ini sangat bagus lho.",
+        slots: [
+          { target: "買ったら", opts: ["買う|かう", "買って|かって", "買った|かった", "買ったら|かったら"] },
+          { target: "丁寧 で", opts: ["丁寧|ていねい", "丁寧な|ていねいな", "丁寧で|ていねいで", "丁寧だ|ていねいだ"] },
+          { target: "よさ そうです", opts: ["いいそうです|いいそうです", "よさそうです|よさそうです", "よくそうです|よくそうです", "よかったそうです|よかったそうです"] }
+        ],
+        u: "この 辞書 は とても よさ そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya kamus ini sangat bagus lho"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 昨日 デパート で 彼女 を 見かけました よ。 高 そうな 服 を 着て いました。 さくら: 本当 です か。 きっと 特別 な パーティー に 行く ところ だった ん でしょう。",
+        ro: "ゆみ: さくらさん、 きのう デパート で かのじょ を みかけました よ。 たか そうな ふく を きて いました。 さくら: ほんとう です か。 きっと とくべつ な パーティー に いく ところ だった ん でしょう。",
+        id: "Yumi: Sakura, kemarin saya melihat dia di toserba lho. Dia memakai baju yang kelihatannya mahal. | Sakura: Benarkah? Pasti saat itu dia mau pergi ke pesta spesial ya.",
+        slots: [
+          { target: "高", opts: ["高い|たかい", "高|たか", "高く|たかく", "高くて|たかくて"] },
+          { target: "そうな", opts: ["そう|そう", "そうな|そうな", "そうに|そうに", "そうだ|そうだ"] },
+          { target: "特別 な", opts: ["特別|とくべつ", "特別な|とくべつな", "特別で|とくべつで", "特別だ|とくべつだ"] }
+        ],
+        u: "高 そうな 服 を 着て いました。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Dia memakai baju yang kelihatannya mahal"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 あちら の テーブル に 座って いる 女の子 を 見て ください。 ケンジ: うん、 彼女 は いつも おいし そうに 食べます ね。 見ている こちら まで おなか が すきます。",
+        ro: "ブディ: ケンジさん、 あちら の テーブル に すわって いる おんなのこ を みて ください。 ケンジ: うん、 かのじょ は いつも おいし そうに たべます ね。 みている こちら まで おなか が すきます。",
+        id: "Budi: Kenji, tolong lihat anak perempuan yang sedang duduk di meja sana. | Kenji: Ya, dia makan selalu terlihat enak ya. Kita yang melihat di sini ikut lapar jadinya.",
+        slots: [
+          { target: "おいし", opts: ["おいしい|おいしい", "おいし|おいし", "おいしく|おいしく", "おいしくて|おいしくて"] },
+          { target: "そうに", opts: ["そう|そう", "そうな|そうな", "そうに|そうに", "そうで|そうで"] },
+          { target: "食べます", opts: ["食べる|たべる", "食べて|たべて", "食べます|たべます", "食べよう|たべよう"] }
+        ],
+        u: "いつも おいし そうに 食べます ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "makan selalu terlihat enak ya"
+      }),
+      buildN4Item({
+        jp: "シタ: アユさん、 田中さん は さっき から ずっと 難しい 顔 を して います ね。 アユ: ええ、 締切 が 近い から、 彼 は 大変 そうに 働きます ね。 後 で お茶 でも 持って 行って あげましょう。",
+        ro: "シタ: アユさん、 たなかさん は さっき から ずっと むずかしい かお を して います ね。 アユ: ええ、 しめきり が ちかい から、 かれ は たいへん そうに はたらきます ね。 あと で おちゃ でも もって いって あげましょう。",
+        id: "Sita: Ayu, Mas Tanaka sejak tadi terus berwajah serius ya. | Ayu: Ya, karena tenggat waktunya sudah dekat, dia bekerja dengan kelihatan berat ya. Nanti mari kita bawakan teh untuknya.",
+        slots: [
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] },
+          { target: "大変", opts: ["大変|たいへん", "大変だ|たいへんだ", "大変な|たいへんな", "大変で|たいへんで"] },
+          { target: "そうに", opts: ["そう|そう", "そうな|そうな", "そうに|そうに", "そうで|そうで"] }
+        ],
+        u: "彼 は 大変 そうに 働きます ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia bekerja dengan kelihatan berat ya"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 この 猫 は 本当 に かわいい です ね！ でも 「かわいいそうです」 とは 言いません か。 ユミ: いいえ、 目 で 見て わかる から、 そのまま かわいい です と 言う の が 正しい です。 この 山 の 景色 も 美しい です と 言います よ。",
+        ro: "リナ: ユミさん、 この ねこ は ほんとう に かわいい です ね！ でも 「かわいいそうです」 とは いいません か。 ユミ: いいえ、 め で みて わかる から、 そのまま かわいい です と いう の が ただしい です。 この やま の けしき も うつくしい です と いいます よ。",
+        id: "Rina: Yumi, kucing ini benar-benar imut ya! Tapi apakah tidak dibilang 'kawaii soo desu'? | Yumi: Tidak, karena sudah jelas dilihat oleh mata, berkata 'kawaii desu' apa adanya yang benar. Pemandangan gunung ini juga disebut 'utsukushii desu' lho.",
+        slots: [
+          { target: "かわいい です", opts: ["かわいいです|かわいいです", "かわいそうです|かわいそうです", "かわいくそうです|かわいくそうです", "かわいいそうです|かわいいそうです"] },
+          { target: "正しい です", opts: ["正しい|ただしい", "正しく|ただしく", "正しいです|ただしいです", "正しそうです|ただしそうです"] },
+          { target: "美しい です", opts: ["美しいです|うつくしいです", "美しそうです|うつくしそうです", "美しくそうです|うつくしくそうです", "美しいそうです|うつくしいそうです"] }
+        ],
+        u: "そのまま かわいい です と 言う の が 正しい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "berkata 'kawaii desu' apa adanya yang benar"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 外 は 少し 曇って いる けど、 午後 は 雨 が 降る か な。 ケンジ: いや、 雲 が だんだん 白く なって きた から、 今日 は 雨 が 降らなさ そうです よ。",
+        ro: "タロウ: ケンジ、 そと は すこし くもって いる けど、 ごご は あめ が ふる か な。 ケンジ: いや、 くも が だんだん しろく なって きた から、 きょう は あめ が ふらなさ そうです よ。",
+        id: "Taro: Kenji, di luar agak mendung sih, tapi sore nanti kira-kira hujan turun tidak ya. | Kenji: Tidak, karena awannya berangsur-angsur menjadi putih, rupanya hari ini tidak mau hujan lho.",
+        slots: [
+          { target: "白く", opts: ["白い|しろい", "白く|しろく", "白くて|しろくて", "白かった|しろかった"] },
+          { target: "降らなさ", opts: ["降る|ふる", "降り|ふり", "降らなさ|ふらなさ", "降った|ふった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今日 は 雨 が 降らなさ そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya hari ini tidak mau hujan lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 天気予報 では 午後 に 雨 が 降る と 言って いました ね。 シタ: ええ、 でも 今 は 青空 が 見えて いて、 雨 が 降り そうにも ありません ね。 ブディ: じゃあ、 傘 は いらない かもしれません。",
+        ro: "ブディ: シタさん、 てんきよほう では ごご に あめ が ふる と いって いました ね。 シタ: ええ、 でも いま は あおぞら が みえて いて、 あめ が ふり そうにも ありません ね。 ブディ: じゃあ、 かさ は いらない かもしれません。",
+        id: "Budi: Sita, di ramalan cuaca tadi dibilang sore akan turun hujan ya. | Sita: Ya, tetapi sekarang langit biru terlihat sehingga rupanya tidak mau hujan sama sekali ya. | Budi: Kalau begitu, mungkin payung tidak diperlukan.",
+        slots: [
+          { target: "降る", opts: ["降る|ふる", "降り|ふり", "降って|ふって", "降った|ふった"] },
+          { target: "降り", opts: ["降る|ふる", "降り|ふり", "降って|ふって", "降らない|ふらない"] },
+          { target: "そうにも ありません", opts: ["そうです|そうです", "そうにもありません|そうにもありません", "そうではありません|そうではありません", "ほしいです|ほしいです"] }
+        ],
+        u: "雨 が 降り そうにも ありません ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya tidak mau hujan sama sekali ya"
+      }),
+      buildN4Item({
+        jp: "ケンジ: リナさん、 その 古い 本 は もう 読み終わりました か。 リナ: いいえ、 まだ 十ページ しか 読んで いません。 絵 も なくて、 この 本 は おもしろく なさ そうです。 ケンジ: そう です か、 残念 です ね。",
+        ro: "ケンジ: リナさん、 その ふるい ほん は もう よみおわりました か。 リナ: いいえ、 まだ じゅうページ しか よんで いません。 え も なくて、 この ほん は おもしろく なさ そうです。 ケンジ: そう です か、 ざんねん です ね。",
+        id: "Kenji: Rina, apakah buku tua itu sudah selesai dibaca? | Rina: Belum, baru membaca sepuluh halaman saja. Gambarnya juga tidak ada, rupanya buku ini tidak menarik. | Kenji: Begitu ya, sayang sekali ya.",
+        slots: [
+          { target: "古い", opts: ["古い|ふるい", "古く|ふるく", "古くて|ふるくて", "古かった|ふるかった"] },
+          { target: "おもしろく", opts: ["おもしろい|おもしろい", "おもしろ|おもしろ", "おもしろく|おもしろく", "おもしろくて|おもしろくて"] },
+          { target: "なさ そうです", opts: ["そうです|そうです", "なさそうです|なさそうです", "よさそうです|よさそうです", "ほしいです|ほしいです"] }
+        ],
+        u: "この 本 は おもしろく なさ そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya buku ini tidak menarik"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 今度 借りよう と 思って いる 小説 は どう です か。 タロウ: うーん、 文字 が とても 小さい から、 この 本 は おもしろ そうではありません ね。 ブディ: じゃあ、 もっと 読みやすそうな 本 を 選びましょう。",
+        ro: "ブディ: タロウさん、 こんど かりよう と おもって いる しょうせつ は どう です か。 タロウ: うーん、 もじ が とても ちいさい から、 この ほん は おもしろ そうではありません ね。 ブディ: じゃあ、 もっと よみやすそうな ほん を えらびましょう。",
+        id: "Budi: Taro, bagaimana novel yang bermaksud kupinjam nanti? | Taro: Hmm, karena hurufnya sangat kecil, rupanya buku ini tidak menarik ya. | Budi: Kalau begitu, mari kita pilih buku yang kelihatannya lebih mudah dibaca.",
+        slots: [
+          { target: "小さい", opts: ["小さい|ちいさい", "小さく|ちいさく", "小さくて|ちいさくて", "小さかった|ちいさかった"] },
+          { target: "おもしろ", opts: ["おもしろい|おもしろい", "おもしろ|おもしろ", "おもしろく|おもしろく", "おもしろくて|おもしろくて"] },
+          { target: "そうではありません", opts: ["そうです|そうです", "そうではありません|そうではありません", "そうにもありません|そうにもありません", "ほしいです|ほしいです"] }
+        ],
+        u: "この 本 は おもしろ そうではありません ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya buku ini tidak menarik ya"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "アユ: シタさん、 あの 机 の 上 に 置いて ある ケーキ を 見て ください。 シタ: わあ、 とても おいし そうな ケーキ です ね！ すぐ 買って 食べて みましょう。",
+        ro: "アユ: シタさん、 あの つくえ の うえ に おいて ある ケーキ を みて ください。 シタ: わあ、 とても おいし そうな ケーキ です ね！ すぐ かって たべて みましょう。",
+        id: "Ayu: Sita, tolong lihat kue yang diletakkan di atas meja itu. | Sita: Wah, kue yang kelihatannya sangat enak ya! Ayo segera beli dan coba makan.",
+        slots: [
+          { target: "おいし", opts: ["おいしい|おいしい", "おいし|おいし", "おいしく|おいしく", "おいしくて|おいしくて"] },
+          { target: "そうな", opts: ["そう|そう", "そうな|そうな", "そうに|そうに", "そうだ|そうだ"] },
+          { target: "食べて", opts: ["食べる|たべる", "食べて|たべて", "食べた|たべた", "食べよう|たべよう"] }
+        ],
+        u: "とても おいし そうな ケーキ です ね！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "kue yang kelihatannya sangat enak ya!"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 この カバン は 軽い し 色 も きれい です よ。 ブディ: 本当 です ね！ 毎日 大学 へ 持って 行く の に とても よさ そうです。 これ に 決めます。",
+        ro: "ケンジ: ブディさん、 この カバン は かるい し いろ も きれい です よ。 ブディ: ほんとう です ね！ まいにち だいがく へ もって いく の に とても よさ そうです。 これ に きめます。",
+        id: "Kenji: Budi, tas ini ringan dan warnanya juga cantik lho. | Budi: Benar ya! Kelihatannya sangat bagus untuk dibawa pergi ke kampus setiap hari. Saya putuskan pilih yang ini.",
+        slots: [
+          { target: "軽い", opts: ["軽い|かるい", "軽く|かるく", "軽くて|かるくて", "軽かった|かるかった"] },
+          { target: "きれい です", opts: ["きれいです|きれいです", "きれいそうです|きれいそうです", "きれいな|きれいな", "きれいで|きれいで"] },
+          { target: "よさ そうです", opts: ["いいそうです|いいそうです", "よさそうです|よさそうです", "よくそうです|よくそうです", "よかったそうです|よかったそうです"] }
+        ],
+        u: "とても よさ そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Kelihatannya sangat bagus"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 子供 たち が 公園 で 楽し そうに 遊んで います ね。 ユミ: ええ、 元気 が いっぱい で、 見ている だけ で こちら も 幸せ な 気持ち に なります。",
+        ro: "さくら: ユミさん、 こども たち が こうえん で たのし そうに あそんで います ね。 ユミ: ええ、 げんき が いっぱい で、 みている だけ で こちら も しあわせ な きもち に なります。",
+        id: "Sakura: Yumi, anak-anak di taman bermain dengan terlihat senang ya. | Yumi: Ya, penuh semangat sehingga melihatnya saja hati kita ikut merasa bahagia.",
+        slots: [
+          { target: "楽し", opts: ["楽しい|たのしい", "楽し|たのし", "楽しく|たのしく", "楽しくて|たのしくて"] },
+          { target: "そうに", opts: ["そう|そう", "そうな|そうな", "そうに|そうに", "そうだ|そうだ"] },
+          { target: "幸せ な", opts: ["幸せ|しあわせ", "幸せな|しあわせな", "幸せで|しあわせで", "幸せだ|しあわせだ"] }
+        ],
+        u: "楽し そうに 遊んで います ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "bermain dengan terlihat senang ya"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 午後 から 大切 な 会議 が ある から、 部長 は 今 暇 でしょう か。 ケンジ: 机 の 上 に 資料 が 山 ほど あります から、 暇 じゃ なさ そうです よ。",
+        ro: "タロウ: ケンジさん、 ごご から たいせつ な かいぎ が ある から、 ぶちょう は いま ひま でしょう か。 ケンジ: つくえ の うえ に しりょう が やま ほど あります から、 ひま じゃ なさ そうです よ。",
+        id: "Taro: Kenji, karena mulai siang ada rapat penting, apakah kepala departemen sekarang senggang? | Kenji: Karena di atas meja dokumennya menumpuk setinggi gunung, kelihatannya beliau tidak senggang lho.",
+        slots: [
+          { target: "大切 な", opts: ["大切|たいせつ", "大切な|たいせつな", "大切で|たいせつで", "大切だ|たいせつだ"] },
+          { target: "暇", opts: ["暇|ひま", "暇だ|ひまだ", "暇な|ひまな", "暇で|ひまで"] },
+          { target: "なさ そうです", opts: ["そうです|そうです", "なさそうです|なさそうです", "よさそうです|よさそうです", "そうにもありません|そうにもありません"] }
+        ],
+        u: "暇 じゃ なさ そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "kelihatannya beliau tidak senggang lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: リナさん、 さっき から 道 が 全然 動きません ね。 電車 に 間に合う でしょう か。 リナ: 前 に 事故 が あった らしくて、 この バス は まだ 動き そうにも ありません。",
+        ro: "ブディ: リナさん、 さっき から みち が ぜんぜん うごきません ね。 でんしゃ に まにあう でしょう か。 リナ: まえ に じこ が あった らしくて、 この バス は まだ うごき そうにも ありません。",
+        id: "Budi: Rina, sejak tadi jalannya sama sekali tidak bergerak ya. Apakah kita sempat mengejar kereta? | Rina: Kabarnya di depan ada kecelakaan, sehingga bus ini sama sekali belum ada tanda-tanda akan bergerak.",
+        slots: [
+          { target: "動きません", opts: ["動く|うごく", "動きます|うごきます", "動きません|うごきません", "動いて|うごいて"] },
+          { target: "動き", opts: ["動く|うごく", "動き|うごき", "動いて|うごいて", "動かない|うごかない"] },
+          { target: "そうにも ありません", opts: ["そうです|そうです", "そうにもありません|そうにもありません", "そうではありません|そうではありません", "ほしいです|ほしいです"] }
+        ],
+        u: "この バス は まだ 動き そうにも ありません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "bus ini sama sekali belum ada tanda-tanda akan bergerak"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Rumus Dugaan / Gejala: KK(Masu) / KS + そうです (N4-012)",
+        content: "• KK(Bentuk Masu) + そうです → gejala / kemungkinan yang terasa akan terjadi:\n  Contoh: 雨が降りそうです (Rupanya mau hujan) / 泣きそうです (Hampir menangis).\n• KS-i(hapus i) / KS-na + そうです → dugaan/kesan dari pandangan luar:\n  Contoh: 高そうです (Kelihatannya mahal) / 親切そうです (Rupanya ramah).\n• PENGECUALIAN: いい → よさそうです (この辞書はとてもよさそうです)."
+      },
+      {
+        title: "2. Pewatas (~そうな KB / ~そうに KK) & KS yang Dilarang",
+        content: "• Menerangkan Kata Benda: pakai そうな\n  Contoh: 高そうな服を着ています / おもしろそうな本.\n• Menerangkan Kata Kerja: pakai そうに\n  Contoh: おいしそうに食べます / 大変そうに働きます.\n• HATI-HATI: Jangan tambahkan そうです pada KS yang sifatnya sudah jelas tampak langsung di mata seperti かわいい, 美しい, 赤い, きれい (cukup pakai かわいいです, きれいです)."
+      },
+      {
+        title: "3. Bentuk Negatif dari 〜そうです",
+        content: "1) Untuk Kata Kerja ('rupanya tidak akan KK'):\n   • KK(Nai hapus i) + な(さ)そうです → 雨が降らなさそうです.\n   • KK(Masu) + そうにもありません → 雨が降りそうにもありません.\n\n2) Untuk Kata Sifat ('rupanya tidak KS'):\n   • KS-i(ku) / KS-na(じゃ) + なさそうです → おもしろくなさそうです / 暇じゃなさそうです.\n   • KS + そうではありません → おもしろそうではありません."
+      }
+    ]
+  },
+
+  day9: {
+    hafalan: [
+      { k: "ようです", r: "ようです", a: "rupanya / seperti (dugaan situasi atau perumpamaan)" },
+      { k: "ような", r: "ような", a: "yang seperti ... (menerangkan kata benda)" },
+      { k: "ように", r: "ように", a: "seperti ... (menerangkan kata kerja / kata sifat)" },
+      { k: "みたい", r: "みたい", a: "seperti / rupanya (gaya percakapan dari ようです)" },
+      { k: "まるで", r: "まるで", a: "seolah-olah / benar-benar seperti" },
+      { k: "性格", r: "せいかく", a: "sifat / kepribadian" },
+      { k: "真面目", r: "まじめ", a: "tekun / serius (KS-na)" },
+      { k: "問題", r: "もんだい", a: "soal / masalah" },
+      { k: "夢", r: "ゆめ", a: "mimpi" },
+      { k: "お客さん", r: "おきゃくさん", a: "tamu / pelanggan" },
+      { k: "日本人", r: "にほんじん", a: "orang Jepang" },
+      { k: "ホテル", r: "ホテル", a: "hotel" },
+      { k: "アパートメント", r: "アパートメント", a: "apartemen" },
+      { k: "ラーメン", r: "ラーメン", a: "ramen (mi Jepang)" },
+      { k: "ソト", r: "ソト", a: "soto (masakan berkuah Indonesia)" },
+      { k: "もう", r: "もう", a: "sudah / lagi" },
+      { k: "寝ています", r: "ねています", a: "sedang tidur" },
+      { k: "住んでいます", r: "すんでいます", a: "tinggal / menetap" },
+      { k: "玄関", r: "げんかん", a: "pintu masuk rumah (genkan)" },
+      { k: "情報", r: "じょうほう", a: "informasi" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 朝 早く ケンさん に 電話 を かけました が、 出ません ね。 ケンジ: まだ 七時 です し、 静か です から、 ケンさん は まだ 寝て いる ようです。 ブディ: 後 で また かけ直して みます。",
+        ro: "ブディ: ケンジさん、 あさ はやく ケンさん に でんわ を かけました が、 でません ね。 ケンジ: まだ しちじ です し、 しずか です から、 ケンさん は まだ ねて いる ようです。 ブディ: あと で また かけなおして みます。",
+        id: "Budi: Kenji, pagi-pagi saya menelepon Ken, tetapi tidak diangkat ya. | Kenji: Karena masih jam tujuh dan suasananya sepi, rupanya Ken masih sedang tidur. | Budi: Nanti saya coba menelepon ulang lagi.",
+        slots: [
+          { target: "静か です", opts: ["静か|しずか", "静かな|しずかな", "静かで|しずかで", "静かです|しずかです"] },
+          { target: "寝て いる", opts: ["寝る|ねる", "寝ている|ねている", "寝た|ねた", "寝よう|ねよう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "ケンさん は まだ 寝て いる ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya Ken masih sedang tidur"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 もう 夜中 です が、 デウィさん の 部屋 の 電気 が まだ ついて います よ。 ユミ: もうすぐ 大事 な テスト が あります から、 デウィさん は まだ 勉強 して いる ようです。 さくら: 無理 しないで ほしい です ね。",
+        ro: "さくら: ユミさん、 もう よなか です が、 デウィさん の へや の でんき が まだ ついて います よ。 ユミ: もうすぐ だいじ な テスト が あります から、 デウィさん は まだ べんきょう して いる ようです。 さくら: むり しないで ほしい です ね。",
+        id: "Sakura: Yumi, sudah tengah malam, tapi lampu kamar Dewi masih menyala lho. | Yumi: Karena sebentar lagi ada ujian penting, rupanya Dewi masih sedang belajar. | Sakura: Saya harap dia tidak memaksakan diri ya.",
+        slots: [
+          { target: "大事 な", opts: ["大事|だいじ", "大事な|だいじな", "大事で|だいじで", "大事だ|だいじだ"] },
+          { target: "勉強 して いる", opts: ["勉強する|べんきょうする", "勉強している|べんきょうしている", "勉強した|べんきょうした", "勉強しよう|べんきょうしよう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "デウィさん は まだ 勉強 して いる ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya Dewi masih sedang belajar"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 職員室 の 前 が 暗く て 先生 が いません ね。 タロウ: もう 夜 の 七時 過ぎ です から、 先生 は もう 家 に 帰った ようです。 ブディ: じゃあ、 明日 の 朝 質問 しに 来ましょう。",
+        ro: "ブディ: タロウさん、 しょくいんしつ の まえ が くらく て せんせい が いません ね。 タロウ: もう よる の しちじ すぎ です から、 せんせい は もう いえ に かえった ようです。 ブディ: じゃあ、 あした の あさ しつもん しに きましょう。",
+        id: "Budi: Taro, depan ruang guru gelap dan gurunya tidak ada ya. | Taro: Karena sudah lewat jam tujuh malam, rupanya guru sudah pulang ke rumah. | Budi: Kalau begitu, besok pagi ayo datang untuk bertanya.",
+        slots: [
+          { target: "暗く て", opts: ["暗い|くらい", "暗く|くらく", "暗くて|くらくて", "暗かった|くらかった"] },
+          { target: "帰った", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰ろう|かえろう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "先生 は もう 家 に 帰った ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya guru sudah pulang ke rumah"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 さっき 玄関 の ほう から 声 と チャイム の 音 が 聞こえました よ。 シタ: ああ、 今日 の 夕方 に 来る 約束 でした から、 お客さん が 来た ようです。 アユ: すぐ 出ましょう！",
+        ro: "アユ: シタさん、 さっき げんかん の ほう から こえ と チャイム の おと が きこえました よ。 シタ: ああ、 きょう の ゆうがた に くる やくそく でした から、 おきゃくさん が きた ようです。 アユ: すぐ でましょう！",
+        id: "Ayu: Sita, tadi dari arah pintu masuk terdengar suara orang dan bunyi bel lho. | Sita: Ah, karena janjinya datang sore ini, rupanya tamu sudah datang. | Ayu: Ayo segera keluar!",
+        slots: [
+          { target: "来た", opts: ["来る|くる", "来て|きて", "来た|きた", "来よう|こよう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "出ましょう", opts: ["出る|でる", "出て|でて", "出よう|でよう", "出ましょう|でましょう"] }
+        ],
+        u: "お客さん が 来た ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya tamu sudah datang"
+      }),
+      buildN4Item({
+        jp: "リナ: ケンジさん、 昨日 雨 に 濡れた せい か、 ちょっと 熱 が あって 頭 も 重い です。 ケンジ: それ は いけません ね。 情報 に よる と インフルエンザ も 流行って います から、 風邪をひいた ようです よ。",
+        ro: "リナ: ケンジさん、 きのう あめ に ぬれた せい か、 ちょっと ねつ が あって あたま も おもい です。 ケンジ: それ は いけません ね。 じょうほう に よる と インフルエンザ も はやって います から、 かぜをひいた ようです よ。",
+        id: "Rina: Kenji, entah karena kemarin kehujanan, saya agak demam dan kepala juga terasa berat. | Kenji: Waduh itu tidak bagus ya. Menurut informasi influenza juga sedang merebak, jadi rupanya kamu sudah masuk angin lho.",
+        slots: [
+          { target: "重い です", opts: ["重い|おもい", "重く|おもく", "重くて|おもくて", "重いです|おもいです"] },
+          { target: "風邪をひいた", opts: ["風邪をひく|かぜをひく", "風邪をひいて|かぜをひいて", "風邪をひいた|かぜをひいた", "風邪をひこう|かぜをひこう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "風邪をひいた ようです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya kamu sudah masuk angin lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 ケンさん は さっき から ずっと ペン が 止まって います ね。 ケンジ: ええ、 この 問題 は ケンさん には 難しい ようです。 ヒント を 出して あげた ほうがいい でしょう か。",
+        ro: "タロウ: ケンジさん、 ケンさん は さっき から ずっと ペン が とまって います ね。 ケンジ: ええ、 この もんだい は ケンさん には むずかしい ようです。 ヒント を だして あげた ほうがいい でしょう か。",
+        id: "Taro: Kenji, sejak tadi pena Ken terus berhenti ya. | Kenji: Ya, rupanya soal ini terasa berat bagi Ken. Apakah sebaiknya kita beri petunjuk?",
+        slots: [
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しいな|むずかしいな"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "あげた", opts: ["あげる|あげる", "あげて|あげて", "あげた|あげた", "あげよう|あげよう"] }
+        ],
+        u: "この 問題 は ケンさん には 難しい ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya soal ini terasa berat bagi Ken"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 新しい アルバイト の 子 は いつも 時間 の 前 に 来て、 仕事 も 丁寧 です ね。 シタ: ええ、 ノート も しっかり 取って います から、 性格 は 真面目 な ようです。",
+        ro: "ブディ: シタさん、 あたらしい アルバイト の こ は いつも じかん の まえ に きて、 しごと も ていねい です ね。 シタ: ええ、 ノート も しっかり とって います から、 せいかく は まじめ な ようです。",
+        id: "Budi: Sita, anak pekerja paruh waktu yang baru selalu datang sebelum waktunya dan kerjanya juga teliti ya. | Sita: Ya, karena dia juga mencatat dengan baik, rupanya sifatnya tekun.",
+        slots: [
+          { target: "丁寧 です", opts: ["丁寧|ていねい", "丁寧な|ていねいな", "丁寧で|ていねいで", "丁寧です|ていねいです"] },
+          { target: "真面目", opts: ["真面目|まじめ", "真面目だ|まじめだ", "真面目で|まじめで", "真面目に|まじめに"] },
+          { target: "な ようです", opts: ["なようです|なようです", "のようです|のようです", "だようです|だようです", "ようです|ようです"] }
+        ],
+        u: "性格 は 真面目 な ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya sifatnya tekun"
+      }),
+      buildN4Item({
+        jp: "アユ: ユミさん、 あそこ で 部長 と 話して いる スーツ の 男性 は 誰 です か。 ユミ: 先週 連絡 が あった 新しい 人 です よ。 彼 が 新しい 先生 の ようです。",
+        ro: "アユ: ユミさん、 あそこ で ぶちょう と はなして いる スーツ の だんせい は だれ です か。 ユミ: せんしゅう れんらく が あった あたらしい ひと です よ。 かれ が あたらしい せんせい の ようです。",
+        id: "Ayu: Yumi, pria berjas yang sedang berbicara dengan kepala bagian di sana siapa ya? | Yumi: Orang baru yang ada pemberitahuannya minggu lalu lho. Rupanya dia guru baru.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "先生", opts: ["先生|せんせい", "先生だ|せんせいだ", "先生な|せんせいな", "先生で|せんせいで"] },
+          { target: "の ようです", opts: ["のようです|のようです", "なようです|なようです", "だようです|だようです", "ようです|ようです"] }
+        ],
+        u: "彼 が 新しい 先生 の ようです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Rupanya dia guru baru"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 ブディさん の 発音 と 漢字 の 知識 は 本当 に すごい です ね。 ケンジ: ええ、 彼 は 日本語 が とても 上手 です。 まるで 日本人 の ようです ね。",
+        ro: "タロウ: ケンジさん、 ブディさん の はつおん と かんじ の ちしき は ほんとう に すごい です ね。 ケンジ: ええ、 かれ は にほんご が とても じょうず です。 まるで にほんじん の ようです ね。",
+        id: "Taro: Kenji, pelafalan dan pengetahuan Kanji Budi benar-benar hebat ya. | Kenji: Ya, dia sangat pintar berbahasa Jepang. Seolah-olah seperti orang Jepang ya.",
+        slots: [
+          { target: "上手 です", opts: ["上手|じょうず", "上手な|じょうずな", "上手で|じょうずで", "上手です|じょうずです"] },
+          { target: "日本人", opts: ["日本人|にほんじん", "日本人だ|にほんじんだ", "日本人で|にほんじんで", "日本人な|にほんじんな"] },
+          { target: "の ようです", opts: ["のようです|のようです", "なようです|なようです", "だようです|だようです", "ようです|ようです"] }
+        ],
+        u: "まるで 日本人 の ようです ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Seolah-olah seperti orang Jepang ya"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 ついに ずっと 行きたかった アメリカ に 来ました ね！ ケンジ: ええ、 景色 も きれい で 空気 も 新鮮 です。 まるで 夢 の ようです！",
+        ro: "ブディ: ケンジさん、 ついに ずっと いきたかった アメリカ に きました ね！ ケンジ: ええ、 けしき も きれい で くうき も しんせん です。 まるで ゆめ の ようです！",
+        id: "Budi: Kenji, akhirnya kita datang ke Amerika yang sejak dulu ingin kita kunjungi ya! | Kenji: Ya, pemandangannya indah dan udaranya juga segar. Benar-benar seperti mimpi!",
+        slots: [
+          { target: "きれい で", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "夢", opts: ["夢|ゆめ", "夢だ|ゆめだ", "夢な|ゆめな", "夢で|ゆめで"] },
+          { target: "の ようです", opts: ["のようです|のようです", "なようです|なようです", "だようです|だようです", "ようです|ようです"] }
+        ],
+        u: "まるで 夢 の ようです！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Benar-benar seperti mimpi!"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 昨日 インドネシア 町 の 店 で 珍しい 麺 を 食べました よ。 ブディ: へえ、 どんな 味 でした か。 ケンジ: レモングラス の 香り が して、 ソト の ような ラーメン を 食べました。",
+        ro: "ケンジ: ブディさん、 きのう インドネシア まち の みせ で めずらしい めん を たべました よ。 ブディ: へえ、 どんな あじ でした か。 ケンジ: レモングラス の かおり が して、 ソト の ような ラーメン を たべました。",
+        id: "Kenji: Budi, kemarin saya makan mi yang unik di toko kota Indonesia lho. | Budi: Wah, bagaimana rasanya? | Kenji: Beraroma serai, saya makan ramen yang seperti soto.",
+        slots: [
+          { target: "珍しい", opts: ["珍しい|めずらしい", "珍しく|めずらしく", "珍しくて|めずらしくて", "珍しかった|めずらしかった"] },
+          { target: "ような", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] },
+          { target: "食べました", opts: ["食べる|たべる", "食べて|たべて", "食べました|たべました", "食べよう|たべよう"] }
+        ],
+        u: "ソト の ような ラーメン を 食べました。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya makan ramen yang seperti soto"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 この 前 田中さん の 家 に 遊び に 行きました が、 とても 立派 でした よ。 ユミ: すごい です ね！ 彼女 は まるで ホテル の ような アパートメント に 住んで います ね。",
+        ro: "さくら: ユミさん、 この まえ たなかさん の いえ に あそび に いきました が、 とても りっぱ でした よ。 ユミ: すごい です ね！ かのじょ は まるで ホテル の ような アパートメント に すんで います ね。",
+        id: "Sakura: Yumi, beberapa waktu lalu saya main ke rumah Tanaka, dan rumahnya sangat megah lho. | Yumi: Hebat ya! Dia tinggal di apartemen yang seolah-olah seperti hotel ya.",
+        slots: [
+          { target: "立派 でした", opts: ["立派|りっぱ", "立派な|りっぱな", "立派で|りっぱで", "立派でした|りっぱでした"] },
+          { target: "ような", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] },
+          { target: "住んで", opts: ["住む|すむ", "住んで|すんで", "住んだ|すんだ", "住もう|すもう"] }
+        ],
+        u: "ホテル の ような アパートメント に 住んで います ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tinggal di apartemen yang seolah-olah seperti hotel ya"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 将来 は どんな 男性 と 結婚 したい と 思って います か。 アユ: 親切 で いつ も 話 を よく 聞いて くれる、 あなた の ような 人 と 結婚 したい です。",
+        ro: "リナ: アユさん、 しょうらい は どんな だんせい と けっこん したい と おもって います か。 アユ: しんせつ で いつ も はなし を よく きいて くれる、 あなた の ような ひと と けっこん したい です。",
+        id: "Rina: Ayu, di masa depan kamu berpikir ingin menikah dengan pria seperti apa? | Ayu: Saya ingin menikah dengan orang seperti Anda, yang ramah dan selalu mendengarkan cerita dengan baik.",
+        slots: [
+          { target: "親切 で", opts: ["親切|しんせつ", "親切な|しんせつな", "親切で|しんせつで", "親切だ|しんせつだ"] },
+          { target: "ような", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] },
+          { target: "結婚 したい", opts: ["結婚する|けっこんする", "結婚したい|けっこんしたい", "結婚しよう|けっこんしよう", "結婚して|けっこんして"] }
+        ],
+        u: "あなた の ような 人 と 結婚 したい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "ingin menikah dengan orang seperti Anda"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 昨日 の 天気 は 本当 に 変わりやすかった です ね。 シタ: ええ、 朝 の 天気予報 が 伝えた ように、 今日 は 雨 でした ね。 ブディ: 傘 を 持って きて よかったです。",
+        ro: "ブディ: シタさん、 きのう の てんき は ほんとう に かわりやすかった です ね。 シタ: ええ、 あさ の てんきよほう が つたえた ように、 きょう は あめ でした ね。 ブディ: かさ を もって きて よかったです。",
+        id: "Budi: Sita, cuaca kemarin benar-benar mudah berubah ya. | Sita: Ya, hari ini hujan seperti disampaikan perkiraan cuaca pagi tadi ya. | Budi: Syukurlah saya membawa payung.",
+        slots: [
+          { target: "変わりやすかった", opts: ["変わりやすい|かわりやすい", "変わりやすく|かわりやすく", "変わりやすくて|かわりやすくて", "変わりやすかった|かわりやすかった"] },
+          { target: "伝えた", opts: ["伝える|つたえる", "伝えて|つたえて", "伝えた|つたえた", "伝えよう|つたえよう"] },
+          { target: "ように", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] }
+        ],
+        u: "天気予報 が 伝えた ように、 今日 は 雨 でした ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "hari ini hujan seperti disampaikan perkiraan cuaca"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 さっき ケン に メッセージ を 送った けど、 全然 返事 が 来ない な。 ケンジ: 部屋 の 電気 も 消えて いる から、 ケンさん は まだ 寝て いる みたいです よ。",
+        ro: "タロウ: ケンジ、 さっき ケン に メッセージ を おくった けど、 ぜんぜん へんじ が こない な。 ケンジ: へや の でんき も きえて いる から、 ケンさん は まだ ねて いる みたいです よ。",
+        id: "Taro: Kenji, tadi aku kirim pesan ke Ken, tapi sama sekali tidak ada balasan nih. | Kenji: Karena lampu kamarnya juga padam, rupanya Ken masih sedang tidur lho.",
+        slots: [
+          { target: "送った", opts: ["送る|おくる", "送って|おくって", "送った|おくった", "送ろう|おくろう"] },
+          { target: "寝て いる", opts: ["寝る|ねる", "寝ている|ねている", "寝た|ねた", "寝よう|ねよう"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "ケンさん は まだ 寝て いる みたいです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya Ken masih sedang tidur lho"
+      }),
+      buildN4Item({
+        jp: "ユミ: リナさん、 さっき 廊下 で 先生 を 見かけました か。 リナ: いいえ、 車 も 駐車場 に ありません から、 先生 は もう 家 に 帰った みたいです。 ユミ: じゃあ、 メール で 連絡 しましょう。",
+        ro: "ゆみ: リナさん、 さっき ろうか で せんせい を みかけました か。 リナ: いいえ、 くるま も ちゅうしゃじょう に ありません から、 せんせい は もう いえ に かえった みたいです。 ゆみ: じゃあ、 メール で れんらく しましょう。",
+        id: "Yumi: Rina, apakah tadi kamu melihat guru di lorong? | Rina: Tidak, karena mobilnya juga tidak ada di tempat parkir, rupanya guru sudah pulang ke rumah. | Yumi: Kalau begitu, mari kita hubungi lewat email.",
+        slots: [
+          { target: "帰った", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰ろう|かえろう"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "連絡 しましょう", opts: ["連絡する|れんらくする", "連絡して|れんらくして", "連絡しよう|れんらくしよう", "連絡しましょう|れんらくしましょう"] }
+        ],
+        u: "先生 は もう 家 に 帰った みたいです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya guru sudah pulang ke rumah"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 あそこ で 学生 と 笑顔 で 話して いる 人 は 誰 です か。 ケンジ: 昨日 日本 から 着いた ばかり の 人 で、 彼 が 新しい 先生 みたいです よ。",
+        ro: "ブディ: ケンジさん、 あそこ で がくせい と えがお で はなして いる ひと は だれ です か。 ケンジ: きのう にほん から ついた ばかり の ひと で、 かれ が あたらしい せんせい みたいです よ。",
+        id: "Budi: Kenji, orang yang sedang berbicara sambil tersenyum bersama murid di sana siapa ya? | Kenji: Orang yang baru saja tiba dari Jepang kemarin, rupanya dia guru baru lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "先生", opts: ["先生|せんせい", "先生の|せんせいの", "先生だ|せんせいだ", "先生な|せんせいな"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "のようです|のようです", "なようです|なようです", "ほしいです|ほしいです"] }
+        ],
+        u: "彼 が 新しい 先生 みたいです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya dia guru baru lho"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 留学試験 に 合格 して ついに 東京 へ 行く 日 が 来ました ね！ シタ: ええ、 ずっと 準備 して きた から、 まるで 夢 みたいです！ アユ: 体 に 気をつけて 頑張って ください。",
+        ro: "アユ: シタさん、 りゅうがくしけん に ごうかく して ついに とうきょう へ いく ひ が きました ね！ シタ: ええ、 ずっと じゅんび して きた から、 まるで ゆめ みたいです！ アユ: からだ に きをつけて がんばって ください。",
+        id: "Ayu: Sita, kamu lulus ujian beasiswa dan akhirnya hari berangkat ke Tokyo pun tiba ya! | Sita: Ya, karena sudah bersiap sejak lama, rasanya benar-benar seperti mimpi! | Ayu: Jaga kesehatan dan berjuanglah.",
+        slots: [
+          { target: "夢", opts: ["夢|ゆめ", "夢の|ゆめの", "夢だ|ゆめだ", "夢な|ゆめな"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "のようです|のようです", "ほしいです|ほしいです", "つもりです|つもりです"] },
+          { target: "頑張って", opts: ["頑張る|がんばる", "頑張って|がんばって", "頑張った|がんばった", "頑張ろう|がんばろう"] }
+        ],
+        u: "まるで 夢 みたいです！",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "rasanya benar-benar seperti mimpi!"
+      }),
+      buildN4Item({
+        jp: "タロウ: リナさん、 さっき 部長 に 聞いた 情報 だ けど、 田中さん は どんな 人 です か。 リナ: いつも 丁寧 に 仕事 を する から、 とても 真面目 みたいです よ。 ただ、 忙しい 時 は 厳しい ようです。",
+        ro: "タロウ: リナさん、 さっき ぶちょう に きいた じょうほう だ けど、 たなかさん は どんな ひと です か。 リナ: いつも ていねい に しごと を する から、 とても まじめ みたいです よ。 ただ、 いそがしい とき は きびしい ようです。",
+        id: "Taro: Rina, ini informasi yang kudengar dari kepala bagian tadi, Tanaka itu orang yang seperti apa? | Rina: Karena selalu bekerja dengan teliti, rupanya sangat tekun lho. Hanya saja, saat sibuk rupanya tegas.",
+        slots: [
+          { target: "丁寧 に", opts: ["丁寧|ていねい", "丁寧な|ていねいな", "丁寧に|ていねいに", "丁寧で|ていねいで"] },
+          { target: "真面目", opts: ["真面目|まじめ", "真面目だ|まじめだ", "真面目な|まじめな", "真面目の|まじめの"] },
+          { target: "厳しい", opts: ["厳しい|きびしい", "厳しく|きびしく", "厳しくて|きびしくて", "厳しいな|きびしいな"] }
+        ],
+        u: "とても 真面目 みたいです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya sangat tekun lho"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 先生 が 書いた ように きれい な 漢字 を 書きたい です。 ブディ: じゃあ、 まず お手本 を よく 見て 書いて みた ほうがいい です よ。 毎日 練習 すれば できる ように なります。",
+        ro: "ケンジ: ブディさん、 せんせい が かいた ように きれい な かんじ を かきたい です。 ブディ: じゃあ、 まず おてほん を よく みて かいて みた ほうがいい です よ。 まいにち れんしゅう すれば できる ように なります。",
+        id: "Kenji: Budi, saya ingin menulis Kanji yang rapi seperti yang ditulis Guru. | Budi: Kalau begitu, sebaiknya pertama lihat contoh tulisan baik-baik lalu coba menulis lho. Kalau berlatih setiap hari akan menjadi bisa.",
+        slots: [
+          { target: "ように", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] },
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "みた", opts: ["みる|みる", "みて|みて", "みた|みた", "みよう|みよう"] }
+        ],
+        u: "先生 が 書いた ように きれい な 漢字 を 書きたい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "ingin menulis Kanji yang rapi seperti yang ditulis Guru"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "ブディ: シタさん、 昨日 駅 の 近く に 新しい レストラン が 開いた みたいです よ。 シタ: 本当 です か。 とても にぎやか な ようです から、 今度 行って みたいです。",
+        ro: "ブディ: したさん、 きのう えき の ちかく に あたらしい レストラン が ひらいた みたいです よ。 シタ: ほんとう です か。 とても にぎやか な ようです から、 こんど いって みたいです。",
+        id: "Budi: Sita, rupanya kemarin restoran baru buka di dekat stasiun lho. | Sita: Benarkah? Karena rupanya sangat ramai, lain kali saya ingin mencoba pergi.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "にぎやか", opts: ["にぎやか|にぎやか", "にぎやかだ|にぎやかだ", "にぎやかで|にぎやかで", "にぎやかな|にぎやかな"] },
+          { target: "な ようです", opts: ["なようです|なようです", "のようです|のようです", "だようです|だようです", "ようです|ようです"] }
+        ],
+        u: "とても にぎやか な ようです から",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Karena rupanya sangat ramai"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 玄関 に きれい な 靴 が 置いて あります ね。 ユミ: ええ、 母 の 友達 の お客さん が 来た ようです。 お茶 を 入れて きましょう。",
+        ro: "さくら: ユミさん、 げんかん に きれい な くつ が おいて あります ね。 ユミ: ええ、 はは の ともだち の おきゃくさん が きた ようです。 おちゃ を いれて きましょう。",
+        id: "Sakura: Yumi, di pintu masuk rumah diletakkan sepatu yang cantik ya. | Yumi: Ya, rupanya tamu teman ibu sudah datang. Saya akan membuatkan teh dulu.",
+        slots: [
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "来た", opts: ["来る|くる", "来て|きて", "来た|きた", "来よう|こよう"] },
+          { target: "ようです", opts: ["ようです|ようです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "お客さん が 来た ようです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya tamu teman ibu sudah datang"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 バリ の 新しい ホテル は どう でした か。 ケンジ: 部屋 が 広くて サービス も 最高 で、 まるで 王様 に なった ような 気分 でした よ。",
+        ro: "タロウ: ケンジさん、 バリ の あたらしい ホテル は どう でした か。 ケンジ: へや が ひろくて サービス も さいこう で、 まるで おうさま に なった ような きぶん でした よ。",
+        id: "Taro: Kenji, bagaimana hotel baru di Bali? | Kenji: Kamarnya luas dan layanannya juga terbaik, rasanya seolah-olah seperti menjadi raja lho.",
+        slots: [
+          { target: "広くて", opts: ["広い|ひろい", "広く|ひろく", "広くて|ひろくて", "広かった|ひろかった"] },
+          { target: "なった", opts: ["なる|なる", "なって|なって", "なった|なった", "なろう|なろう"] },
+          { target: "ような", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] }
+        ],
+        u: "まるで 王様 に なった ような 気分 でした よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rasanya seolah-olah seperti menjadi raja lho"
+      }),
+      buildN4Item({
+        jp: "アユ: リナさん、 デウィさん が 作った あの ソト は 本当 に 美味しかった です ね。 リナ: ええ、 まるで お店 の 料理 みたいです！ 私 も 同じ ように 作って みたいです。",
+        ro: "アユ: リナさん、 デウィさん が つくった あの ソト は ほんとう に おいしかった です ね。 リナ: ええ、 まるで おみせ の りょうり みたいです！ わたし も おなじ ように つくって みたいです。",
+        id: "Ayu: Rina, soto yang dibuat Dewi itu benar-benar enak ya. | Rina: Ya, rasanya seolah-olah seperti masakan restoran! Saya juga ingin mencoba membuatnya dengan cara yang sama.",
+        slots: [
+          { target: "美味しかった", opts: ["美味しい|おいしい", "美味しく|おいしく", "美味しくて|おいしくて", "美味しかった|おいしかった"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "のようです|のようです", "ほしいです|ほしいです", "つもりです|つもりです"] },
+          { target: "ように", opts: ["よう|よう", "ような|ような", "ように|ように", "ようだ|ようだ"] }
+        ],
+        u: "私 も 同じ ように 作って みたいです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Saya juga ingin mencoba membuatnya dengan cara yang sama"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 この 漢字 の 問題 は とても 複雑 です ね。 ケンジ: うん、 初めて 見る 人 には 難しい みたいです ね。 でも、 丁寧 に 読めば 大丈夫 です よ。",
+        ro: "ブディ: ケンジさん、 この かんじ の もんだい は とても ふくざつ です ね。 ケンジ: うん、 はじめて みる ひと には むずかしい みたいです ね。 でも、 ていねい に よめば だいじょうぶ です よ。",
+        id: "Budi: Kenji, soal Kanji ini sangat rumit ya. | Kenji: Ya, bagi orang yang pertama kali melihatnya rupanya sulit ya. Tetapi, kalau dibaca dengan teliti tidak apa-apa kok.",
+        slots: [
+          { target: "複雑 です", opts: ["複雑|ふくざつ", "複雑な|ふくざつな", "複雑で|ふくざつで", "複雑です|ふくざつです"] },
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しいな|むずかしいな"] },
+          { target: "みたいです", opts: ["みたいです|みたいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "初めて 見る 人 には 難しい みたいです ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "bagi orang yang pertama kali melihatnya rupanya sulit ya"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Dugaan Situasi: Kalimat(Biasa) + ようです vs みたいです (N4-013)",
+        content: "Digunakan untuk menyatakan dugaan/perkiraan dari situasi, pengalaman, atau pengetahuan pembicara (lebih subjektif dari らしいです):\n\n• ようです = umum & cocok untuk lisan maupun tulisan.\n• みたいです = gaya percakapan/lisan (umumnya tidak dipakai pada tulisan resmi).\n\nPERHATIAN Sambungan Positif Non-Lampau:\n• ようです → KS-na + な + ようです (真面目なようです) | KB + の + ようです (先生のようです)\n• みたいです → KS-na / KB (hapus だ!) + みたいです (真面目みたいです / 先生みたいです)"
+      },
+      {
+        title: "2. Perumpamaan & Penunjukan: ような / ように ('Seperti')",
+        content: "Selain di akhir kalimat, よう berfungsi seperti KS-na untuk menyatakan perumpamaan atau penunjukan ('seperti ...'):\n\n• XXX + ような + Kata Benda:\n  ソトのようなラーメン (ramen yang seperti soto) / あなたのような人 (orang seperti Anda).\n• XXX + ように + Kata Kerja / Kata Sifat:\n  天気予報が伝えたように、今日は雨でした (Seperti disampaikan perkiraan cuaca, hari ini hujan).\n• Sering dipadukan dengan kata keterangan まるで (seolah-olah): まるで夢のようです / まるで夢みたいです."
+      },
+      {
+        title: "3. Beda そうです (N4-012) vs ようです・みたいです (N4-013)",
+        content: "• KK(Masu) / KS + そうです → dugaan langsung sekilas dari penglihatan/gejala luar TANPA mengecek atau menganalisis situasi (例: この料理は辛そうです = dari warnanya kelihatan pedas).\n• Kalimat(Biasa) + ようです / みたいです → dugaan berdasarkan informasi situasi, bukti pengamatan, atau pengalaman pembicara (例: 電気も消えているから寝ているようです = karena lampu mati & tak angkat telepon, rupanya sedang tidur)."
+      }
+    ]
+  },
+
+  day10: {
+    hafalan: [
+      { k: "らしい", r: "らしい", a: "katanya / rupanya (atau: ciri khas '... banget!')" },
+      { k: "らしくない", r: "らしくない", a: "tidak seperti sifat khasnya / bukan ... banget" },
+      { k: "原田さん", r: "はらださん", a: "Sdr./Pak Harada" },
+      { k: "会社", r: "かいしゃ", a: "perusahaan" },
+      { k: "腹切り", r: "はらきり", a: "harakiri (ritual bunuh diri samurai)" },
+      { k: "けっこう", r: "けっこう", a: "lumayan / cukup" },
+      { k: "真剣", r: "しんけん", a: "serius / sungguh-sungguh (KS-na)" },
+      { k: "中国人", r: "ちゅうごくじん", a: "orang Tiongkok" },
+      { k: "あきらめます", r: "あきらめます", a: "menyerah / putus asa / membatalkan" },
+      { k: "嫌い", r: "きらい", a: "benci / tidak suka (KS-na)" },
+      { k: "サンバル", r: "サンバル", a: "sambal" },
+      { k: "田舎", r: "いなか", a: "kampung halaman / pedesaan" },
+      { k: "バイク", r: "バイク", a: "sepeda motor" },
+      { k: "寿司", r: "すし", a: "sushi" },
+      { k: "インドネシア人", r: "インドネシアじん", a: "orang Indonesia" },
+      { k: "男らしい", r: "おとこらしい", a: "jantan / laki-laki banget" },
+      { k: "春", r: "はる", a: "musim semi" },
+      { k: "失敗", r: "しっぱい", a: "kegagalan / kesalahan" },
+      { k: "ニュージーランド", r: "ニュージーランド", a: "Selandia Baru (New Zealand)" },
+      { k: "アグスさん", r: "アグスさん", a: "Sdr. Agus" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: シタさん、 昨日 聞いた 噂 です が、 本当 でしょう か。 シタ: 何 です か。 ブディ: 同僚 の 話 では、 原田さん が 会社 を 辞める らしい です よ。",
+        ro: "ブディ: シタさん、 きのう きいた うわさ です が、 ほんとう でしょう か。 シタ: なに です か。 ブディ: どうりょう の はなし では、 はらださん が かいしゃ を やめる らしい です よ。",
+        id: "Budi: Sita, ini rumor yang kudengar kemarin sih, apakah benar ya? | Sita: Apa itu? | Budi: Menurut cerita rekan sekantor, katanya Pak Harada akan berhenti bekerja dari perusahaan lho.",
+        slots: [
+          { target: "聞いた", opts: ["聞く|きく", "聞いて|きいて", "聞いた|きいた", "聞こう|きこう"] },
+          { target: "辞める", opts: ["辞める|やめる", "辞めます|やめます", "辞めて|やめて", "辞めた|やめた"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "原田さん が 会社 を 辞める らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Pak Harada akan berhenti bekerja dari perusahaan lho"
+      }),
+      buildN4Item({
+        jp: "アユ: ケンジさん、 今日 は いい 天気 です から、 午後 も 散歩 できそう です ね。 ケンジ: いえ、 隣 の 人 が 朝 の ニュース で 聞いたらしく、 午後 から 雨 が 降る らしい です よ。",
+        ro: "アユ: ケンジさん、 きょう は いい てんき です から、 ごご も さんぽ できそう です ね。 ケンジ: いえ、 となり の ひと が あさ の ニュース で きいたらしく、 ごご から あめ が ふる らしい です よ。",
+        id: "Ayu: Kenji, karena hari ini cuacanya bagus, kelihatannya sore juga bisa jalan-jalan ya. | Kenji: Tidak, tetangga sepertinya mendengarnya di berita pagi, katanya hujan akan turun mulai siang lho.",
+        slots: [
+          { target: "いい", opts: ["いい|いい", "よく|よく", "よくて|よくて", "よかった|よかった"] },
+          { target: "降る", opts: ["降る|ふる", "降ります|ふります", "降って|ふって", "降った|ふった"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "午後 から 雨 が 降る らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya hujan akan turun mulai siang lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 来週 から 始まる クラス の 話 は 聞きました か。 ユミ: ええ、 友達 の 話 に よる と、 今日 新しい 先生 が 学校 に 来る らしい です。 さくら: どんな 先生 か 楽しみ です ね。",
+        ro: "さくら: ユミさん、 らいしゅう から はじまる クラス の はなし は ききました か。 ユミ: ええ、 ともだち の はなし に よる と、 きょう あたらしい せんせい が がっこう に くる らしい です。 さくら: どんな せんせい か たのしみ です ね。",
+        id: "Sakura: Yumi, apakah kamu sudah mendengar kabar kelas yang mulai minggu depan? | Yumi: Ya, menurut cerita teman sekolah, katanya guru baru akan datang ke sekolah hari ini. | Sakura: Jadi tidak sabar menunggu guru seperti apa ya.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "来る", opts: ["来る|くる", "来ます|きます", "来て|きて", "来よう|こよう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "今日 新しい 先生 が 学校 に 来る らしい です。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya guru baru akan datang ke sekolah hari ini"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウさん、 インターネット で 昔 の 侍 の 記事 を 読みました よ。 タロウ: どんな こと が 書いて ありました か。 ブディ: 日本人 は みんな 腹切り を する らしい です が、 本当 です か。 タロウ: いえ、 それ は 昔 の 話 で 今 は しません よ！",
+        ro: "ブディ: タロウさん、 インターネット で むかし の さむらい の きじ を よみました よ。 タロウ: どんな こと が かいて ありました か。 ブディ: にほんじん は みんな はらきり を する らしい です が、 ほんとう です か。 タロウ: いえ、 それ は むかし の はなし で いま は しません よ！",
+        id: "Budi: Taro, saya membaca artikel samurai zaman dulu di internet lho. | Taro: Tertulis hal seperti apa? | Budi: Katanya orang Jepang semua suka melakukan harakiri, apakah benar? | Taro: Tidak, itu cerita zaman dulu dan sekarang tidak melakukannya kok!",
+        slots: [
+          { target: "昔 の", opts: ["昔|むかし", "昔の|むかしの", "昔だ|むかしだ", "昔で|むかしで"] },
+          { target: "する", opts: ["する|する", "します|します", "して|して", "した|した"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "日本人 は みんな 腹切り を する らしい です",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Katanya orang Jepang semua suka melakukan harakiri"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 旅行 した 友達 に 世界 の 天気 に ついて 聞きました よ。 アユ: どう でした か。 リナ: インドネシア は 暑い らしい です。 でも、 ニュージーランド は 暑くない らしい です。",
+        ro: "リナ: アユさん、 りょこう した ともだち に せかい の てんき に ついて ききました よ。 アユ: どう でした か。 リナ: インドネシア は あつい らしい です。 でも、 ニュージーランド は あつくない らしい です。",
+        id: "Rina: Ayu, saya bertanya kepada teman yang pernah berwisata mengenai cuaca dunia lho. | Ayu: Bagaimana katanya? | Rina: Katanya Indonesia panas. Tetapi, katanya Selandia Baru tidak panas.",
+        slots: [
+          { target: "暑い", opts: ["暑い|あつい", "暑く|あつく", "暑いだ|あついだ", "暑かった|あつかった"] },
+          { target: "暑くない", opts: ["暑い|あつい", "暑くない|あつくない", "暑くて|あつくて", "暑かった|あつかった"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "ニュージーランド は 暑くない らしい です。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Selandia Baru tidak panas"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 今回 の コンテスト で ケンさん は どう です か。 いつも は あまり 練習 しません よ ね。 ケンジ: いや、 彼 の 話 では、 今回 は けっこう 真剣 らしい です よ。",
+        ro: "タロウ: ケンジさん、 こんかい の コンテスト で ケンさん は どう です か。 いつも は あまり れんしゅう しません よ ね。 ケンジ: いえ、 かれ の はなし では、 こんかい は けっこう しんけん らしい です よ。",
+        id: "Taro: Kenji, bagaimana Ken di kontes kali ini? Biasanya dia tidak begitu berlatih kan. | Kenji: Tidak, menurut ceritanya, katanya kali ini dia lumayan serius lho.",
+        slots: [
+          { target: "練習 しません", opts: ["練習する|れんしゅうする", "練習しない|れんしゅうしない", "練習しません|れんしゅうしません", "練習しよう|れんしゅうしよう"] },
+          { target: "真剣", opts: ["真剣|しんけん", "真剣だ|しんけんだ", "真剣な|しんけんな", "真剣で|しんけんで"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "なようです|なようです", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "今回 は けっこう 真剣 らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya kali ini dia lumayan serius lho"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 あの 教室 で 話して いる 留学生 は どこの 国 の 人 です か。 さくら: 噂 に よる と、 彼 は 日本人 じゃない らしい です。 中国人 らしい です よ。",
+        ro: "ゆみ: さくらさん、 あの きょうしつ で はなして いる りゅうがくせい は どこの くに の ひと です か。 さくら: うわさ に よる と、 かれ は にほんじん じゃない らしい です。 ちゅうごくじん らしい です よ。",
+        id: "Yumi: Sakura, mahasiswa asing yang sedang berbicara di kelas itu orang negara mana? | Sakura: Menurut kabar angin, katanya dia bukan orang Jepang. Katanya dia orang Tiongkok lho.",
+        slots: [
+          { target: "日本人 じゃない", opts: ["日本人だ|にほんじんだ", "日本人じゃない|にほんじんじゃない", "日本人の|にほんじんの", "日本人な|にほんじんな"] },
+          { target: "中国人", opts: ["中国人|ちゅうごくじん", "中国人だ|ちゅうごくじんだ", "中国人の|ちゅうごくじんの", "中国人な|ちゅうごくじんな"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "彼 は 日本人 じゃない らしい です。 中国人 らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dia bukan orang Jepang. Katanya dia orang Tiongkok lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: タロウ、 ケン は 最近 全然 勉強 しない し、 進学 の 話 も 避けて いる よ ね。 タロウ: うん、 あの 様子 を 見る と、 彼 は 大学 に 行く こと を あきらめた らしい よ。",
+        ro: "ブディ: タロウ、 ケン は さいきん ぜんぜん べんきょう しない し、 しんがく の はなし も さけて いる よ ね。 タロウ: うん、 あの ようす を みる と、 かれ は だいがく に いく こと を あきらめた らしい よ。",
+        id: "Budi: Taro, akhir-akhir ini Ken sama sekali tidak belajar dan menghindari pembicaraan tentang lanjut kuliah ya. | Taro: Ya, melihat gelagatnya itu, rupanya dia sudah menyerah untuk masuk universitas lho.",
+        slots: [
+          { target: "行く", opts: ["行く|いく", "行きます|いきます", "行って|いって", "行った|いった"] },
+          { target: "あきらめた", opts: ["あきらめる|あきらめる", "あきらめて|あきらめて", "あきらめた|あきらめた", "あきらめない|あきらめない"] },
+          { target: "らしい", opts: ["らしい|らしい", "つもり|つもり", "ほしい|ほしい", "みよう|みよう"] }
+        ],
+        u: "彼 は 大学 に 行く こと を あきらめた らしい よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya dia sudah menyerah untuk masuk universitas lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 ケンさん は さっき から 辛い ソース に 全然 手 を つけません ね。 シタ: ええ、 毎回 残して います から、 ケンさん は サンバル が 嫌い らしい です よ。",
+        ro: "ブディ: シタさん、 ケンさん は さっき から からい ソース に ぜんぜん て を つけません ね。 シタ: ええ、 まいかい のこして います から、 ケンさん は サンバル が きらい らしい です よ。",
+        id: "Budi: Sita, sejak tadi Ken sama sekali tidak menyentuh saus pedas ya. | Sita: Ya, karena setiap kali selalu disisakan, rupanya Ken tidak suka sambal lho.",
+        slots: [
+          { target: "辛い", opts: ["辛い|からい", "辛く|からく", "辛くて|からくて", "辛かった|からかった"] },
+          { target: "嫌い", opts: ["嫌い|きらい", "嫌いだ|きらいだ", "嫌いな|きらいな", "嫌いで|きらいで"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "なようです|なようです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "ケンさん は サンバル が 嫌い らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya Ken tidak suka sambal lho"
+      }),
+      buildN4Item({
+        jp: "ケンジ: リナさん、 レバラン 休暇 が 近づいて きました ね。 アグスさん は どう します か。 リナ: さっき 家族 の 写真 を 見て いました から、 アグスさん は 田舎 に 帰りたい らしい です。",
+        ro: "ケンジ: リナさん、 レバラン きゅうか が ちかづいて きました ね。 アグスさん は どう します か。 リナ: さっき かぞく の しゃしん を みて いました から、 アグスさん は いなか に かえりたい らしい です。",
+        id: "Kenji: Rina, liburan Lebaran sudah mendekat ya. Bagaimana dengan Agus? | Rina: Karena tadi dia sedang melihat foto keluarga, katanya Agus ingin pulang ke kampungnya.",
+        slots: [
+          { target: "どう します か", opts: ["どうしますか|どうしますか", "どうしましたか|どうしましたか", "どうしようか|どうしようか", "どうですか|どうですか"] },
+          { target: "帰りたい", opts: ["帰る|かえる", "帰りたい|かえりたい", "帰って|かえって", "帰ろう|かえろう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "アグスさん は 田舎 に 帰りたい らしい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Agus ingin pulang ke kampungnya"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 デシさん は 毎日 スマホ で オートバイ の ページ を 見て います ね。 シタ: ええ、 通勤 に 使いたい から、 デシさん は 新しい バイク が 欲しい らしい です よ。",
+        ro: "アユ: シタさん、 デシさん は まいにち スマホ で オートバイ の ページ を みて います ね。 シタ: ええ、 つうきん に つかいたい から、 デシさん は あたらしい バイク が ほしい らしい です よ。",
+        id: "Ayu: Sita, setiap hari Desi melihat halaman sepeda motor di ponsel ya. | Sita: Ya, karena ingin dipakai untuk pulang-pergi kerja, rupanya Desi menginginkan sepeda motor baru lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "欲しい", opts: ["欲しい|ほしい", "欲しく|ほしく", "欲しくて|ほしくて", "欲しかった|ほしかった"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "つもりです|つもりです", "みます|みます", "ほしいです|ほしいです"] }
+        ],
+        u: "デシさん は 新しい バイク が 欲しい らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya Desi menginginkan sepeda motor baru lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 タロウさん の 様子 が いつも と 違います ね。 ケンジ: さあ、 少し 元気 が ない から、 早く 家 に 帰って ゆっくり 休みたい らしい です。",
+        ro: "ブディ: ケンジさん、 タロウさん の ようす が いつも と ちがいます ね。 ケンジ: さあ、 すこし げんき が ない から、 はやく いえ に かえって ゆっくり やすみたい らしい です。",
+        id: "Budi: Kenji, keadaan Taro berbeda dari biasanya ya. | Kenji: Entahlah, karena agak tidak bersemangat, rupanya dia ingin cepat pulang ke rumah dan beristirahat dengan santai.",
+        slots: [
+          { target: "帰って", opts: ["帰る|かえる", "帰って|かえって", "帰った|かえった", "帰ろう|かえろう"] },
+          { target: "休みたい", opts: ["休む|やすむ", "休みたい|やすみたい", "休んで|やすんで", "休もう|やすもう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "ゆっくり 休みたい らしい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya dia ingin cepat pulang ke rumah dan beristirahat dengan santai"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 課長 は 忙しい のに、 今日 も お手伝い を 探して います ね。 さくら: ええ、 資料作り が 大変 です から、 誰 か に 手伝って ほしい らしい です よ。",
+        ro: "ゆみ: さくらさん、 かちょう は いそがしい のに、 きょう も おてつだい を さがして います ね。 さくら: ええ、 しりょうづくり が たいへん です から、 だれ か に てつだって ほしい らしい です よ。",
+        id: "Yumi: Sakura, padahal kepala bagian sibuk, hari ini juga mencari bantuan ya. | Sakura: Ya, karena pembuatan dokumennya berat, rupanya beliau ingin seseorang membantunya lho.",
+        slots: [
+          { target: "忙しい", opts: ["忙しい|いそがしい", "忙しく|いそがしく", "忙しくて|いそがしくて", "忙しかった|いそがしかった"] },
+          { target: "大変 です", opts: ["大変|たいへん", "大変な|たいへんな", "大変で|たいへんで", "大変です|たいへんです"] },
+          { target: "ほしい らしい です", opts: ["ほしいです|ほしいです", "ほしいらしいです|ほしいらしいです", "ほしいそうです|ほしいそうです", "みたいです|みたいです"] }
+        ],
+        u: "誰 か に 手伝って ほしい らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya beliau ingin seseorang membantunya lho"
+      }),
+      buildN4Item({
+        jp: "リナ: タロウさん、 見て ください！ アグスさん は サンバル で 寿司 を 食べます よ。 タロウ: わあ、 本当 に 辛そう です ね。 でも、 インドネシア人 らしい です ね！",
+        ro: "リナ: タロウさん、 みて ください！ アグスさん は サンバル で すし を たべます よ。 タロウ: わあ、 ほんとう に からそう です ね。 でも、 インドネシアじん らしい です ね！",
+        id: "Rina: Taro, tolong lihat! Agus makan sushi dengan sambal lho. | Taro: Wah, kelihatan sangat pedas ya. Tapi, orang Indonesia banget ya!",
+        slots: [
+          { target: "食べます", opts: ["食べる|たべる", "食べて|たべて", "食べます|たべます", "食べよう|たべよう"] },
+          { target: "辛そう です", opts: ["辛い|からい", "辛く|からく", "辛そうです|からそうです", "辛かった|からかった"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "インドネシア人 らしい です ね！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "orang Indonesia banget ya!"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 ケンさん は 土曜日 も 日曜日 も 会社 に 来て 働きます ね。 シタ: ええ、 仕事 が とても 真面目 です から。 わあ、 日本人 らしい です ね。",
+        ro: "ブディ: シタさん、 ケンさん は どようび も にちようび も かいしゃ に きて はたらきます ね。 シタ: ええ、 しごと が とても まじめ です から。 わあ、 にほんじん らしい です ね。",
+        id: "Budi: Sita, Ken datang ke perusahaan dan bekerja baik pada hari Sabtu maupun hari Minggu ya. | Sita: Ya, karena pekerjaannya sangat tekun. Wah, orang Jepang banget ya.",
+        slots: [
+          { target: "働きます", opts: ["働く|はたらく", "働いて|はたらいて", "働きます|はたらきます", "働こう|はたらこう"] },
+          { target: "真面目 です", opts: ["真面目|まじめ", "真面目な|まじめな", "真面目で|まじめで", "真面目です|まじめです"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "日本人 らしい です ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "orang Jepang banget ya"
+      }),
+      buildN4Item({
+        jp: "ケンジ: タロウさん、 ケンさん が 昨日 の テスト で ケアレスミス を した の は 珍しい です ね。 タロウ: 本当 に そう です ね。 いつも 正確 な の に、 今回 の 失敗 は ケンさん らしくない です ね。",
+        ro: "ケンジ: タロウさん、 ケンさん が きのう の テスト で ケアレスミス を した の は めずらしい です ね。 タロウ: ほんとう に そう です ね。 いつも せいかく な の に、 こんかい の しっぱい は ケンさん らしくない です ね。",
+        id: "Kenji: Taro, langka sekali Ken membuat kesalahan ceroboh di ujian kemarin ya. | Taro: Benar sekali ya. Padahal biasanya teliti, kesalahan kali ini bukan Ken banget ya.",
+        slots: [
+          { target: "珍しい です", opts: ["珍しい|めずらしい", "珍しく|めずらしく", "珍しくて|めずらしくて", "珍しいです|めずらしいです"] },
+          { target: "正確 な", opts: ["正確|せいかく", "正確な|せいかくな", "正確で|せいかくで", "正確だ|せいかくだ"] },
+          { target: "らしくない", opts: ["らしい|らしい", "らしくない|らしくない", "らしかった|らしかった", "らしくて|らしくて"] }
+        ],
+        u: "今回 の 失敗 は ケンさん らしくない です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "kesalahan kali ini bukan Ken banget ya"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 昨日 アリさん が 重い 荷物 を 一人 で 運んで くれて 助かりました よ。 ユミ: ええ、 約束 も 必ず 守ります し、 アリさん の 性格 は 本当 に 男らしい です ね。",
+        ro: "さくら: ユミさん、 きのう アリさん が おもい にもつ を ひとり で はこんで くれて たすかりました よ。 ユミ: ええ、 やくそく も かならず まもります し、 アリさん の せいかく は ほんとう に おとこらしい です ね。",
+        id: "Sakura: Yumi, kemarin Ali membawakan barang berat sendirian sehingga sangat terbantu lho. | Yumi: Ya, janji juga selalu ditepati, sifat Ali benar-benar laki-laki banget ya.",
+        slots: [
+          { target: "重い", opts: ["重い|おもい", "重く|おもく", "重くて|おもくて", "重かった|おもかった"] },
+          { target: "守ります", opts: ["守る|まもる", "守って|まもって", "守ります|まもります", "守ろう|まもろう"] },
+          { target: "男らしい です", opts: ["男らしいです|おとこらしいです", "男らしくないです|おとこらしくないです", "男だらしいです|おとこだらしいです", "男のようです|おとこのようです"] }
+        ],
+        u: "アリさん の 性格 は 本当 に 男らしい です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sifat Ali benar-benar laki-laki banget ya"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 外 は 風 が 暖かくて 桜 の 花 も きれい に 咲いて います よ。 シタ: 本当 です ね！ 今日 は 春 らしい 天気 です から、 公園 へ 散歩 に 行きましょう。",
+        ro: "アユ: シタさん、 そと は かぜ が あたたかくて さくら の はな も きれい に さいて います よ。 シタ: ほんとう です ね！ きょう は はる らしい てんき です から、 こうえん へ さんぽ に いきましょう。",
+        id: "Ayu: Sita, di luar anginnya hangat dan bunga sakura juga mekar dengan indah lho. | Sita: Benar sekali! Karena hari ini cuacanya musim semi banget, ayo pergi jalan-jalan ke taman.",
+        slots: [
+          { target: "暖かくて", opts: ["暖かい|あたたかい", "暖かく|あたたかく", "暖かくて|あたたかくて", "暖かかった|あたたかかった"] },
+          { target: "きれい に", opts: ["きれい|きれい", "きれいな|きれいな", "きれいに|きれいに", "きれいで|きれいで"] },
+          { target: "らしい", opts: ["らしい|らしい", "らしく|らしく", "らしいな|らしいな", "らしいの|らしいの"] }
+        ],
+        u: "今日 は 春 らしい 天気 です",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "hari ini cuacanya musim semi banget"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 最近 新しい レストラン が 駅 の 前 に できた らしい です よ。 ケンジ: へえ、 毎日 お客さん が いっぱい で にぎやか な ようです から、 今度 食べて みましょう。",
+        ro: "ブディ: ケンジさん、 さいきん あたらしい レストラン が えき の まえ に できた らしい です よ。 ケンジ: へえ、 まいにち おきゃくさん が いっぱい で にぎやか な ようです から、 こんど たべて みましょう。",
+        id: "Budi: Kenji, katanya akhir-akhir ini restoran baru buka di depan stasiun lho. | Kenji: Wah, karena setiap hari penuh pelanggan dan rupanya ramai, lain kali mari kita coba makan di sana.",
+        slots: [
+          { target: "できた", opts: ["できる|できる", "できて|できて", "できた|できた", "できよう|できよう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "なようです|なようです", "ほしいです|ほしいです"] },
+          { target: "にぎやか な", opts: ["にぎやか|にぎやか", "にぎやかな|にぎやかな", "にぎやかで|にぎやかで", "にぎやかだ|にぎやかだ"] }
+        ],
+        u: "新しい レストラン が 駅 の 前 に できた らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "restoran baru buka di depan stasiun lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 さっき 部長 が 嬉しそうな 顔 で 会議室 から 出て きました ね。 ケンジ: ニュース に よる と、 会社 の 大きな プロジェクト が 成功 した らしい です よ。",
+        ro: "タロウ: ケンジさん、 さっき ぶちょう が うれしそうな かお で かいぎしつ から でて きました ね。 ケンジ: ニュース に よる と、 かいしゃ の おおきな プロジェクト が せいこう した らしい です よ。",
+        id: "Taro: Kenji, tadi kepala departemen keluar dari ruang rapat dengan wajah tampak gembira ya. | Kenji: Menurut berita, katanya proyek besar perusahaan telah berhasil lho.",
+        slots: [
+          { target: "大きな", opts: ["大きい|おおきい", "大きな|おおきな", "大きく|おおきく", "大きくて|おおきくて"] },
+          { target: "成功 した", opts: ["成功する|せいこうする", "成功して|せいこうして", "成功した|せいこうした", "成功しよう|せいこうしよう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "会社 の 大きな プロジェクト が 成功 した らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "proyek besar perusahaan telah berhasil lho"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "リナ: ユミさん、 原田さん が 来月 東京 へ 引っ越す って 聞きました か。 ユミ: ええ、 新しい 会社 で 働く ため に 引っ越す らしい です よ。",
+        ro: "リナ: ユミさん、 はらださん が らいげつ とうきょう へ ひっこす って ききました か。 ユミ: ええ、 あたらしい かいしゃ で はたらく ため に ひっこす らしい です よ。",
+        id: "Rina: Yumi, apakah kamu mendengar kabar bahwa Pak Harada bulan depan pindah ke Tokyo? | Yumi: Ya, katanya dia pindah demi bekerja di perusahaan baru lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "引っ越す", opts: ["引っ越す|ひっこす", "引っ越して|ひっこして", "引っ越した|ひっこした", "引っ越そう|ひっこそう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "のようです|のようです", "ほしいです|ほしいです", "みます|みます"] }
+        ],
+        u: "新しい 会社 で 働く ため に 引っ越す らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia pindah demi bekerja di perusahaan baru lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 あの 部屋 の 学生 たち は とても 静か に 勉強 して います ね。 シタ: 来週 大きな 試験 が ある ので、 みんな けっこう 真剣 らしい です。",
+        ro: "ブディ: シタさん、 あの へや の がくせい たち は とても しずか に べんきょう して います ね。 シタ: らいしゅう おおきな しけん が ある ので、 みんな けっこう しんけん らしい です。",
+        id: "Budi: Sita, murid-murid di ruangan itu sedang belajar dengan sangat tenang ya. | Sita: Karena minggu depan ada ujian besar, rupanya semuanya lumayan serius.",
+        slots: [
+          { target: "静か に", opts: ["静か|しずか", "静かな|しずかな", "静かに|しずかに", "静かで|しずかで"] },
+          { target: "真剣", opts: ["真剣|しんけん", "真剣だ|しんけんだ", "真剣な|しんけんな", "真剣の|しんけんの"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "なようです|なようです", "ほしいです|ほしいです", "つもりです|つもりです"] }
+        ],
+        u: "みんな けっこう 真剣 らしい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "rupanya semuanya lumayan serius"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 デシさん は 今度 の 休暇 に 何 を する 予定 です か。 ケンジ: さあ、 家族 と バリ の 海 を 見に行き たい らしい です よ。",
+        ro: "タロウ: ケンジさん、 デシさん は こんど の きゅうか に なに を する よてい です か。 ケンジ: さあ、 かぞく と バリ の うみ を みにいき たい らしい です よ。",
+        id: "Taro: Kenji, apa rencana kegiatan Desi saat liburan nanti? | Kenji: Entahlah, katanya dia ingin pergi melihat laut Bali bersama keluarga lho.",
+        slots: [
+          { target: "見に行き", opts: ["見に行く|みにいく", "見に行き|みにいき", "見に行って|みにいって", "見に行った|みにいった"] },
+          { target: "たい", opts: ["たい|たい", "ほしい|ほしい", "つもり|つもり", "みよう|みよう"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "バリ の 海 を 見に行き たい らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia ingin pergi melihat laut Bali"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 今日 の テスト の 結果 を 見て ケンジさん が がっかり して います よ。 ユミ: あんな 簡単 な 失敗 は ケンジさん らしくない です ね。 慰めて あげましょう。",
+        ro: "さくら: ユミさん、 きょう の テスト の けっか を みて ケンジさん が がっかり して います よ。 ユミ: あんな かんたん な しっぱい は ケンジさん らしくない です ね。 なぐさめて あげましょう。",
+        id: "Sakura: Yumi, melihat hasil tes hari ini Kenji sedang kecewa lho. | Yumi: Kegagalan semudah itu bukan Kenji banget ya. Mari kita hibur dia.",
+        slots: [
+          { target: "簡単 な", opts: ["簡単|かんたん", "簡単な|かんたんな", "簡単で|かんたんで", "簡単だ|かんたんだ"] },
+          { target: "らしくない", opts: ["らしい|らしい", "らしくない|らしくない", "らしかった|らしかった", "らしくて|らしくて"] },
+          { target: "あげましょう", opts: ["あげる|あげる", "あげて|あげて", "あげよう|あげよう", "あげましょう|あげましょう"] }
+        ],
+        u: "あんな 簡単 な 失敗 は ケンジさん らしくない です ね。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Kegagalan semudah itu bukan Kenji banget ya"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 この カバン は どんな 季節 に 合いそう です か。 シタ: 明るい 花 の デザイン が ついて いて、 とても 春 らしい カバン です ね。",
+        ro: "アユ: シタさん、 この カバン は どんな きせつ に あいそう です か。 シタ: あかるい はな の デザイン が ついて いて、 とても はる らしい カバン です ね。",
+        id: "Ayu: Sita, tas ini kelihatannya cocok untuk musim apa ya? | Sita: Ada motif bunga yang cerah, tas yang terasa musim semi banget ya.",
+        slots: [
+          { target: "明るい", opts: ["明るい|あかるい", "明るく|あかるく", "明るくて|あかるくて", "明るかった|あかるかった"] },
+          { target: "春", opts: ["春|はる", "春だ|はるだ", "春な|はるな", "春の|はるの"] },
+          { target: "らしい", opts: ["らしい|らしい", "らしく|らしく", "らしいな|らしいな", "らしいの|らしいの"] }
+        ],
+        u: "とても 春 らしい カバン です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tas yang terasa musim semi banget ya"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Kalimat(Biasa) + らしいです (Kabar Angin & Situasi, N4-014)",
+        content: "Digunakan untuk dugaan berdasarkan kabar angin/media/perkataan orang lain atau situasi secara objektif dan tidak langsung:\n\n• Bentuk sambungan (KS-na & KB di non-lampau MENGHILANGKAN 'だ'):\n  - KK: 辞めるらしいです / あきらめたらしいです\n  - KS-i: 暑いらしいです / 暑くないらしいです\n  - KS-na: 真剣らしいです / 嫌いらしいです (tanpa だ)\n  - KB: 中国人らしいです / 日本人じゃないらしいです (tanpa だ)"
+      },
+      {
+        title: "2. Menduga Perasaan Orang Ketiga (~たいらしい / ~ほしいらしい)",
+        content: "Bentuk perasaan langsung seperti たいです dan ほしいです hanya boleh diucapkan langsung oleh pelaku ('saya'). Untuk menduga atau menyampaikan perasaan orang lain, tambahkan らしいです:\n\n• アグスさんは田舎に帰りたいらしいです (Katanya Agus ingin pulang ke kampung).\n• デシさんは新しいバイクが欲しいらしいです (Katanya Desi menginginkan motor baru)."
+      },
+      {
+        title: "3. KB + らしい / らしくない ('... Banget!')",
+        content: "Jika langsung menempel di belakang Kata Benda sebagai sifat khas/lambang:\n\n• KB + らしい → 'ciri khas ... banget': インドネシア人らしい / 男らしいです.\n• KB + らしくない → 'bukan ... banget': ケンさんらしくないですね.\n• Menerangkan Kata Benda langsung sebagai KS-i: 春らしい天気です (Cuaca yang musim semi banget)."
+      }
+    ]
+  },
+
+  day11: {
+    hafalan: [
+      { k: "だそうです", r: "だそうです", a: "katanya ... (sambungan KB / KS-na + そうです kutipan)" },
+      { k: "だったそうです", r: "だったそうです", a: "katanya dulu ... (kutipan lampau KB / KS-na)" },
+      { k: "によると", r: "によると", a: "menurut ... (sumber informasi)" },
+      { k: "退学します", r: "たいがくします", a: "mengundurkan diri / keluar dari universitas" },
+      { k: "大学", r: "だいがく", a: "universitas" },
+      { k: "英語", r: "えいご", a: "bahasa Inggris" },
+      { k: "以前", r: "いぜん", a: "dahulu / sebelumnya" },
+      { k: "この辺り", r: "このあたり", a: "sekitar sini" },
+      { k: "地震", r: "じしん", a: "gempa bumi" },
+      { k: "ニュース", r: "ニュース", a: "berita" },
+      { k: "ラジオ", r: "ラジオ", a: "radio" },
+      { k: "新聞", r: "しんぶん", a: "koran / surat kabar" },
+      { k: "暑い", r: "あつい", a: "panas (cuaca / udara)" },
+      { k: "静か", r: "しずか", a: "tenang / sepi (KS-na)" },
+      { k: "ボヨラリ", r: "ボヨラリ", a: "Boyolali" },
+      { k: "ディズニーランド", r: "ディズニーランド", a: "Disneyland" },
+      { k: "インボックスさん", r: "インボックスさん", a: "Sdr. Inbox" },
+      { k: "デシさん", r: "デシさん", a: "Sdri. Desi" },
+      { k: "噂", r: "うわさ", a: "rumor / desas-desus" },
+      { k: "デウィさん", r: "デウィさん", a: "Sdri. Dewi" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 明日 の ピクニック は 大丈夫 でしょう か。 ケンジ: さっき ラジオ の 予報 を 聞きました が、 明日 は 雨 が 降る そうです。 ブディ: そう です か、 残念 です ね。",
+        ro: "ブディ: ケンジさん、 あした の ピクニック は だいじょうぶ でしょう か。 ケンジ: さっき ラジオ の よほう を ききました が、 あした は あめ が ふる そうです。 ブディ: そう です か、 ざんねん です ね。",
+        id: "Budi: Kenji, apakah piknik besok tidak apa-apa? | Kenji: Tadi saya mendengar prakiraan radio, katanya akan turun hujan besok. | Budi: Begitu ya, sayang sekali ya.",
+        slots: [
+          { target: "聞きました", opts: ["聞く|きく", "聞いて|きいて", "聞きました|ききました", "聞こう|きこう"] },
+          { target: "降る", opts: ["降る|ふる", "降り|ふり", "降って|ふって", "降った|ふった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "明日 は 雨 が 降る そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya akan turun hujan besok"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 昨日 デウィさん から 嬉しい 電話 が ありました よ。 シタ: へえ、 何 です か。 アユ: デウィさん は 来年 結婚 する そうです。 お祝い を 準備 しましょう！",
+        ro: "アユ: シタさん、 きのう デウィさん から うれしい でんわ が ありました よ。 シタ: へえ、 なに です か。 アユ: デウィさん は らいねん けっこん する そうです。 おいわい を じゅんび しましょう！",
+        id: "Ayu: Sita, kemarin ada telepon gembira dari Dewi lho. | Sita: Wah, apa itu? | Ayu: Katanya Dewi akan menikah tahun depan. Ayo siapkan hadiah perayaan!",
+        slots: [
+          { target: "嬉しい", opts: ["嬉しい|うれしい", "嬉しく|うれしく", "嬉しくて|うれしくて", "嬉しかった|うれしかった"] },
+          { target: "結婚 する", opts: ["結婚する|けっこんする", "結婚し|けっこんし", "結婚して|けっこんして", "結婚した|けっこんした"] },
+          { target: "準備 しましょう", opts: ["準備する|じゅんびする", "準備して|じゅんびして", "準備しよう|じゅんびしよう", "準備しましょう|じゅんびしましょう"] }
+        ],
+        u: "デウィさん は 来年 結婚 する そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Katanya Dewi akan menikah tahun depan"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 最近 ケンさん が 学校 に 来ません ね。 ケンジ: ええ、 友達 の 話 では、 彼 は 大学 を 退学 した そうです。 タロウ: えっ、 そんなに 大変 だった ん です か。",
+        ro: "タロウ: ケンジさん、 さいきん ケンさん が がっこう に きません ね。 ケンジ: ええ、 ともだち の はなし では、 かれ は だいがく を たいがく した そうです。 タロウ: えっ、 そんなに たいへん だった ん です か。",
+        id: "Taro: Kenji, akhir-akhir ini Ken tidak datang ke sekolah ya. | Kenji: Ya, menurut cerita temannya, katanya dia sudah mengundurkan diri dari universitasnya. | Taro: Hah, apakah seberat itu.",
+        slots: [
+          { target: "退学 した", opts: ["退学する|たいがくする", "退学し|たいがくし", "退学して|たいがくして", "退学した|たいがくした"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] },
+          { target: "大変 だった", opts: ["大変|たいへん", "大変な|たいへんな", "大変で|たいへんで", "大変だった|たいへんだった"] }
+        ],
+        u: "彼 は 大学 を 退学 した そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dia sudah mengundurkan diri dari universitasnya"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 ジャカルタ に 住んで いる 友達 は 何 と 言って いました か。 ユミ: 毎日 とても 太陽 が 強くて、 インドネシア は 暑い そうです。 さくら: 涼しい 服 を 持って 行った ほうがいい です ね。",
+        ro: "さくら: ユミさん、 ジャカルタ に すんで いる ともだち は なに と いって いました か。 ユミ: まいにち とても たいよう が つよくて、 インドネシア は あつい そうです。 さくら: すずしい ふく を もって いった ほうがいい です ね。",
+        id: "Sakura: Yumi, apa yang dikatakan temanmu yang tinggal di Jakarta? | Yumi: Setiap hari mataharinya sangat terik, katanya Indonesia panas. | Sakura: Sebaiknya membawa baju yang sejuk ya.",
+        slots: [
+          { target: "強くて", opts: ["強い|つよい", "強く|つよく", "強くて|つよくて", "強かった|つよかった"] },
+          { target: "暑い", opts: ["暑い|あつい", "暑|あつ", "暑く|あつく", "暑くて|あつくて"] },
+          { target: "涼しい", opts: ["涼しい|すずしい", "涼しく|すずしく", "涼しくて|すずしくて", "涼しかった|すずしかった"] }
+        ],
+        u: "インドネシア は 暑い そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Indonesia panas"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 今 は 店 が たくさん あって にぎやか です ね。 ケンジ: ええ、 でも 昔 住んで いた 人 に 聞く と、 この辺り は 静か だったそうです。 ブディ: へえ、 時代 と 一緒 に 変わった ん です ね。",
+        ro: "ブディ: ケンジさん、 いま は みせ が たくさん あって にぎやか です ね。 ケンジ: ええ、 でも むかし すんで いた ひと に きく と、 このあたり は しずか だったそうです。 ブディ: へえ、 じだい と いっしょ に かわった ん です ね。",
+        id: "Budi: Kenji, sekarang ada banyak toko dan ramai ya. | Kenji: Ya, tetapi kalau bertanya kepada orang yang dulu tinggal di sini, katanya dulu sepi di sekitar sini. | Budi: Wah, berubah seiring zaman ya.",
+        slots: [
+          { target: "にぎやか です", opts: ["にぎやか|にぎやか", "にぎやかな|にぎやかな", "にぎやかで|にぎやかで", "にぎやかです|にぎやかです"] },
+          { target: "静か", opts: ["静か|しずか", "静かな|しずかな", "静かで|しずかで", "静かに|しずかに"] },
+          { target: "だったそうです", opts: ["だそうです|だそうです", "だったそうです|だったそうです", "らしいです|らしいです", "みたいです|みたいです"] }
+        ],
+        u: "この辺り は 静か だったそうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dulu sepi di sekitar sini"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 廊下 で 挨拶 した あの 背 の 高い 人 は 誰 です か。 アユ: 他 の 先生 に 聞きました が、 彼 は 英語 の 先生 だそうです。 リナ: なるほど、 発音 が きれい な わけ です ね。",
+        ro: "リナ: アユさん、 ろうか で あいさつ した あの せ の たかい ひと は だれ です か。 アユ: ほか の せんせい に ききました が、 かれ は えいご の せんせい だそうです。 リナ: なるほど、 はつおん が きれい な わけ です ね。",
+        id: "Rina: Ayu, orang tinggi yang menyapa di lorong itu siapa? | Ayu: Saya bertanya kepada guru lain, katanya dia guru bahasa Inggris. | Rina: Oh begitu, pantas saja pelafalannya bagus ya.",
+        slots: [
+          { target: "高い", opts: ["高い|たかい", "高く|たかく", "高くて|たかくて", "高かった|たかかった"] },
+          { target: "だそうです", opts: ["そうです|そうです", "だそうです|だそうです", "なようです|なようです", "みたいです|みたいです"] },
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] }
+        ],
+        u: "彼 は 英語 の 先生 だそうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dia guru bahasa Inggris"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 田中さん は 今 の 会社 で ずっと 働いて いた ん です か。 シタ: いいえ、 昔 の 友達 に よる と、 彼 は 以前 先生 だったそうです よ。 ブディ: わあ、 知りませんでした！",
+        ro: "ブディ: シタさん、 たなかさん は いま の かいしゃ で ずっと はたらいて いた ん です か。 シタ: いいえ、 むかし の ともだち に よる と、 かれ は いぜん せんせい だったそうです よ。 ブディ: わあ、 しりませんでした！",
+        id: "Budi: Sita, apakah Mas Tanaka sejak dulu bekerja di perusahaan sekarang? | Sita: Bukan, menurut teman lamanya, katanya dulu dia adalah seorang guru lho. | Budi: Wah, saya tidak tahu!",
+        slots: [
+          { target: "働いて", opts: ["働く|はたらく", "働いて|はたらいて", "働いた|はたらいた", "働こう|はたらこう"] },
+          { target: "先生", opts: ["先生|せんせい", "先生の|せんせいの", "先生な|せんせいな", "先生で|せんせいで"] },
+          { target: "だったそうです", opts: ["だそうです|だそうです", "だったそうです|だったそうです", "らしいです|らしいです", "のようです|のようです"] }
+        ],
+        u: "彼 は 以前 先生 だったそうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dulu dia adalah seorang guru lho"
+      }),
+      buildN4Item({
+        jp: "アユ: ケンジさん、 今度 の 土曜日 の 山登り は 予定 どおり 行きます か。 ケンジ: 今朝 の 天気予報 によると、 明日 は 雨 が 降る そうです よ。 アユ: じゃあ、 日程 を 変えた ほうがいい です ね。",
+        ro: "アユ: ケンジさん、 こんど の どようび の やまのぼり は よてい どおり いきます か。 ケンジ: けさ の てんきよほう によると、 あした は あめ が ふる そうです よ。 アユ: じゃあ、 にってい を かえた ほうがいい です ね。",
+        id: "Ayu: Kenji, pendakian hari Sabtu depan jadi berangkat sesuai jadwal? | Kenji: Menurut prakiraan cuaca pagi ini, besok akan turun hujan lho. | Ayu: Kalau begitu, sebaiknya ubah jadwalnya ya.",
+        slots: [
+          { target: "によると", opts: ["によると|によると", "について|について", "のようです|のようです", "みたいです|みたいです"] },
+          { target: "降る", opts: ["降る|ふる", "降り|ふり", "降って|ふって", "降った|ふった"] },
+          { target: "変えた", opts: ["変える|かえる", "変えて|かえて", "変えた|かえた", "変えよう|かえよう"] }
+        ],
+        u: "天気予報 によると、 明日 は 雨 が 降る そうです よ。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Menurut prakiraan cuaca pagi ini, besok akan turun hujan lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: リナさん、 東京 に 住んで いる 知り合い から 連絡 が ありました か。 リナ: ええ、 日本 の 友達 によると、 今 日本 は とても 暑い そうです。 タロウ: エアコン が 必要 です ね。",
+        ro: "タロウ: リナさん、 とうきょう に すんで いる しりあい から れんらく が ありました か。 リナ: ええ、 にほん の ともだち によると、 いま にほん は とても あつい そうです。 タロウ: エアコン が ひつよう です ね。",
+        id: "Taro: Rina, apakah ada kabar dari kenalanmu yang tinggal di Tokyo? | Rina: Ya, menurut teman Jepang saya, sekarang Jepang sangat panas. | Taro: Perlu pendingin ruangan ya.",
+        slots: [
+          { target: "によると", opts: ["によると|によると", "のようです|のようです", "みたいです|みたいです", "つもりです|つもりです"] },
+          { target: "暑い", opts: ["暑い|あつい", "暑|あつ", "暑く|あつく", "暑くて|あつくて"] },
+          { target: "必要 です", opts: ["必要|ひつよう", "必要な|ひつような", "必要で|ひつようで", "必要です|ひつようです"] }
+        ],
+        u: "日本 の 友達 によると、 今 日本 は とても 暑い そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "menurut teman Jepang saya, sekarang Jepang sangat panas"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 今朝 の 新聞 を 読みました か。 ユミ: いいえ、 まだ です。 何 か ありました か。 さくら: ニュース によると、 昨日 日本 で 大きな 地震 が あった そうです。",
+        ro: "さくら: ユミさん、 けさ の しんぶん を よみました か。 ユミ: いいえ、 まだ です。 なに か ありました か。 さくら: ニュース によると、 きのう にほん で おおきな じしん が あった そうです。",
+        id: "Sakura: Yumi, apakah kamu sudah membaca koran pagi ini? | Yumi: Belum. Ada kejadian apa? | Sakura: Menurut berita, kemarin ada gempa besar di Jepang.",
+        slots: [
+          { target: "ニュース によると", opts: ["ニュースによると|ニュースによると", "ニュースのようです|ニュースのようです", "ニュースみたいです|ニュースみたいです", "ニュースそうです|ニュースそうです"] },
+          { target: "大きな", opts: ["大きい|おおきい", "大きな|おおきな", "大きく|おおきく", "大きくて|おおきくて"] },
+          { target: "あった", opts: ["ある|ある", "あり|あり", "あって|あって", "あった|あった"] }
+        ],
+        u: "ニュース によると、 昨日 日本 で 大きな 地震 が あった そうです。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Menurut berita, kemarin ada gempa besar di Jepang"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 アグスさん は もうすぐ 長い 休暇 が 始まる と 喜んで いました ね。 シタ: ええ、 家族 の 話 では、 アグスさん は 田舎 に 帰りたい そうです よ。",
+        ro: "ブディ: シタさん、 アグスさん は もうすぐ ながい きゅうか が はじまる と よろこんで いました ね。 シタ: ええ、 かぞく の はなし では、 アグスさん は いなか に かえりたい そうです よ。",
+        id: "Budi: Sita, Agus tadi senang sekali karena liburan panjang sebentar lagi dimulai ya. | Sita: Ya, menurut cerita keluarganya, katanya Agus ingin pulang ke kampungnya lho.",
+        slots: [
+          { target: "長い", opts: ["長い|ながい", "長く|ながく", "長くて|ながくて", "長かった|ながかった"] },
+          { target: "帰りたい", opts: ["帰る|かえる", "帰りたい|かえりたい", "帰って|かえって", "帰ろう|かえろう"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "アグスさん は 田舎 に 帰りたい そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Agus ingin pulang ke kampungnya lho"
+      }),
+      buildN4Item({
+        jp: "アユ: リナさん、 デシさん は 先月 から 毎日 アルバイト を 頑張って 貯金 して います ね。 リナ: ええ、 彼女 に 直接 聞きました が、 デシさん は 新しい バイク が 欲しい そうです。",
+        ro: "アユ: リナさん、 デシさん は せんげつ から まいにち アルバイト を がんばって ちょきん して います ね。 リナ: ええ、 かのじょ に ちょくせつ ききました が、 デシさん は あたらしい バイク が ほしい そうです。",
+        id: "Ayu: Rina, sejak bulan lalu Desi giat kerja paruh waktu setiap hari dan menabung ya. | Rina: Ya, saya bertanya langsung kepadanya, katanya Desi menginginkan sepeda motor baru.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "欲しい", opts: ["欲しい|ほしい", "欲しく|ほしく", "欲しくて|ほしくて", "欲しかった|ほしかった"] },
+          { target: "そうです", opts: ["そうです|そうです", "らしいです|らしいです", "みたいです|みたいです", "つもりです|つもりです"] }
+        ],
+        u: "デシさん は 新しい バイク が 欲しい そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Desi menginginkan sepeda motor baru"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 最近 ボヨラリ の 噂 を 聞いた か。 ケンジ: いや、 どんな 噂 だ？ タロウ: インターネット で 見た けど、 ボヨラリ に ディズニーランド が できる らしい です よ。",
+        ro: "タロウ: ケンジ、 さいきん ボヨラリ の うわさ を きいた か。 ケンジ: いや、 どんな うわさ だ？ タロウ: インターネット で みた けど、 ボヨラリ に ディズニーランド が できる らしい です よ。",
+        id: "Taro: Kenji, apakah kamu dengar rumor Boyolali belakangan ini? | Kenji: Belum, rumor seperti apa? | Taro: Kulihat di internet sih, katanya Disneyland akan dibangun di Boyolali lho.",
+        slots: [
+          { target: "聞いた", opts: ["聞く|きく", "聞いて|きいて", "聞いた|きいた", "聞こう|きこう"] },
+          { target: "できる", opts: ["できる|できる", "でき|でき", "できて|できて", "できた|できた"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "ボヨラリ に ディズニーランド が できる らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Disneyland akan dibangun di Boyolali lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 クラス で 変 な 噂 が 広がって います ね。 シタ: ええ、 出どころ が よく わからない 話 ですが、 インボックスさん は 田中さん の 子供 らしい です。",
+        ro: "ブディ: シタさん、 クラス で へん な うわさ が ひろがって います ね。 シタ: ええ、 でどころ が よく わからない はなし ですが、 インボックスさん は たなかさん の こども らしい です。",
+        id: "Budi: Sita, di kelas sedang menyebar rumor yang aneh ya. | Sita: Ya, cerita yang sumbernya kurang jelas sih, tapi katanya Sdr. Inbox adalah anaknya Mas Tanaka.",
+        slots: [
+          { target: "変 な", opts: ["変|へん", "変な|へんな", "変で|へんで", "変だ|へんだ"] },
+          { target: "子供", opts: ["子供|こども", "子供だ|こどもだ", "子供な|こどもな", "子供の|こどもの"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "だそうです|だそうです", "のようです|のようです", "ほしいです|ほしいです"] }
+        ],
+        u: "インボックスさん は 田中さん の 子供 らしい です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya Sdr. Inbox adalah anaknya Mas Tanaka"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 今日 の ケーキ は 見た目 が とても おいしそう です ね！ ユミ: ええ、 料理 本 によると、 とても 甘い そうです よ。 一緒 に 食べて みましょう。",
+        ro: "さくら: ユミさん、 きょう の ケーキ は みため が とても おいしそう です ね！ ユミ: ええ、 りょうり ほん によると、 とても あまい そうです よ。 いっしょ に たべて みましょう。",
+        id: "Sakura: Yumi, kue hari ini tampilannya sangat kelihatan enak ya! | Yumi: Ya, menurut buku resep masakan, katanya sangat manis lho. Mari kita coba makan bersama.",
+        slots: [
+          { target: "おいしそう です", opts: ["おいしいです|おいしいです", "おいしそうです|おいしそうです", "おいしくそうです|おいしくそうです", "おいしかったそうです|おいしかったそうです"] },
+          { target: "甘い", opts: ["甘い|あまい", "甘|あま", "甘く|あまく", "甘くて|あまくて"] },
+          { target: "食べて", opts: ["食べる|たべる", "食べ|たべ", "食べて|たべて", "食べた|たべた"] }
+        ],
+        u: "とても 甘い そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya sangat manis lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 バンドン に できた 新しい 図書館 は とても 便利 だそうです よ。 ケンジ: へえ、 本当 です か！ 新聞 に よる と、 席 も 広く て 快適 だそうです。",
+        ro: "ブディ: ケンジさん、 バンドン に できた あたらしい としょかん は とても べんり だそうです よ。 ケンジ: へえ、 ほんとう です か！ しんぶん に よる と、 せき も ひろく て かいてき だそうです。",
+        id: "Budi: Kenji, katanya perpustakaan baru yang dibuka di Bandung sangat praktis lho. | Kenji: Wah, benarkah! Menurut koran, tempat duduknya juga luas dan katanya nyaman.",
+        slots: [
+          { target: "便利", opts: ["便利|べんり", "便利な|べんりな", "便利で|べんりで", "便利に|べんりに"] },
+          { target: "だそうです", opts: ["そうです|そうです", "だそうです|だそうです", "なようです|なようです", "みたいです|みたいです"] },
+          { target: "快適", opts: ["快適|かいてき", "快適な|かいてきな", "快適で|かいてきで", "快適に|かいてきに"] }
+        ],
+        u: "新しい 図書館 は とても 便利 だそうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya perpustakaan baru yang dibuka di Bandung sangat praktis lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: リナさん、 デウィさん が さっき から 病院 に 行く 準備 を して います よ。 リナ: えっ、 何 か あった ん です か。 タロウ: さっき の メッセージ によると、 お母さん が 元気 じゃない そうです。",
+        ro: "タロウ: リナさん、 デウィさん が さっき から びょういん に いく じゅんび を して います よ。 リナ: えっ、 なに か あった ん です か。 タロウ: さっき の メッセージ によると、 おかあさん が げんき じゃない そうです。",
+        id: "Taro: Rina, sejak tadi Dewi sedang bersiap pergi ke rumah sakit lho. | Rina: Hah, ada apa memangnya? | Taro: Menurut pesan tadi, katanya ibunya sedang tidak sehat.",
+        slots: [
+          { target: "行く", opts: ["行く|いく", "行き|いき", "行って|いって", "行った|いった"] },
+          { target: "元気 じゃない", opts: ["元気だ|げんきだ", "元気じゃない|げんきじゃない", "元気な|げんきな", "元気で|げんきで"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "お母さん が 元気 じゃない そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya ibunya sedang tidak sehat"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 あの 駅 の 前 に ある 古い 喫茶店 は 昔 人気 だったそうです ね。 シタ: ええ、 学生 が よく 集まる 場所 だったそうです よ。",
+        ro: "アユ: シタさん、 あの えき の まえ に ある ふるい きっさてん は むかし にんき だったそうです ね。 シタ: ええ、 がくせい が よく あつまる ばしょ だったそうです よ。",
+        id: "Ayu: Sita, kedai kopi tua di depan stasiun itu katanya dulu populer ya. | Sita: Ya, katanya dulu tempat yang sering dikumpulkan mahasiswa lho.",
+        slots: [
+          { target: "古い", opts: ["古い|ふるい", "古く|ふるく", "古くて|ふるくて", "古かった|ふるかった"] },
+          { target: "人気", opts: ["人気|にんき", "人気な|にんきな", "人気で|にんきで", "人気の|にんきの"] },
+          { target: "だったそうです", opts: ["だそうです|だそうです", "だったそうです|だったそうです", "らしいです|らしいです", "のようです|のようです"] }
+        ],
+        u: "昔 人気 だったそうです ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya dulu populer ya"
+      }),
+      buildN4Item({
+        jp: "ケンジ: ブディさん、 ラジオ の 交通 情報 を 聞きました か。 ブディ: はい、 さっき の 放送 によると、 高速道路 は 事故 の せい で とても 混んで いる そうです。",
+        ro: "ケンジ: ブディさん、 ラジオ の こうつう じょうほう を ききました か。 ブディ: はい、 さっき の ほうそう によると、 こうそくどうろ は じこ の せい で とても こんで いる そうです。",
+        id: "Kenji: Budi, apakah kamu mendengarkan info lalu lintas di radio? | Budi: Ya, menurut siaran tadi, katanya jalan tol sangat macet karena kecelakaan.",
+        slots: [
+          { target: "放送 によると", opts: ["放送によると|ほうそうによると", "放送のようです|ほうそうのようです", "放送みたいです|ほうそうみたいです", "放送そうです|ほうそうそうです"] },
+          { target: "混んで いる", opts: ["混む|こむ", "混み|こみ", "混んでいる|こんでいる", "混もう|こもう"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "高速道路 は 事故 の せい で とても 混んで いる そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya jalan tol sangat macet karena kecelakaan"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 さっき 部長 が 会議室 で 厳しい 顔 を して いました ね。 ユミ: 噂 によると、 会社 の 規則 が 来月 から 少し 変わる らしい です よ。",
+        ro: "リナ: ユミさん、 さっき ぶちょう が かいぎしつ で きびしい かお を して いました ね。 ユミ: うわさ によると、 かいしゃ の きそく が らいげつ から すこし かわる らしい です よ。",
+        id: "Rina: Yumi, tadi kepala departemen berwajah serius di ruang rapat ya. | Yumi: Menurut rumor, katanya peraturan perusahaan akan sedikit berubah mulai bulan depan lho.",
+        slots: [
+          { target: "厳しい", opts: ["厳しい|きびしい", "厳しく|きびしく", "厳しくて|きびしくて", "厳しかった|きびしかった"] },
+          { target: "変わる", opts: ["変わる|かわる", "変わり|かわり", "変わって|かわって", "変わった|かわった"] },
+          { target: "らしい です", opts: ["らしいです|らしいです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "会社 の 規則 が 来月 から 少し 変わる らしい です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya peraturan perusahaan akan sedikit berubah mulai bulan depan lho"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 今度 の 週末 は 海 へ 泳ぎ に 行きません か。 ケンジ: 天気予報 によると、 週末 は 風 が 強い そうです から、 危ない かもしれません。",
+        ro: "ブディ: ケンジさん、 こんど の しゅうまつ は うみ へ およぎ に いきません か。 ケンジ: てんきよほう によると、 しゅうまつ は かぜ が つよい そうです から、 あぶない かもしれません。",
+        id: "Budi: Kenji, akhir pekan ini mau pergi berenang ke pantai tidak? | Kenji: Menurut prakiraan cuaca, katanya akhir pekan anginnya kencang, jadi mungkin berbahaya.",
+        slots: [
+          { target: "によると", opts: ["によると|によると", "について|について", "のようです|のようです", "みたいです|みたいです"] },
+          { target: "強い", opts: ["強い|つよい", "強|つよ", "強く|つよく", "強くて|つよくて"] },
+          { target: "危ない", opts: ["危ない|あぶない", "危なく|あぶなく", "危なくて|あぶなくて", "危ないだ|あぶないだ"] }
+        ],
+        u: "週末 は 風 が 強い そうです",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya akhir pekan anginnya kencang"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 新しい 日本語 の 先生 は どんな 人 です か。 ユミ: もう 授業 を 受けた 学生 によると、 とても 親切 だそうです よ。",
+        ro: "さくら: ユミさん、 あたらしい にほんご の せんせい は どんな ひと です か。 ユミ: もう じゅぎょう を うけた がくせい によると、 とても しんせつ だそうです よ。",
+        id: "Sakura: Yumi, guru bahasa Jepang yang baru orangnya seperti apa? | Yumi: Menurut murid yang sudah mengikuti kelasnya, katanya sangat ramah lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "親切", opts: ["親切|しんせつ", "親切な|しんせつな", "親切で|しんせつで", "親切に|しんせつに"] },
+          { target: "だそうです", opts: ["そうです|そうです", "だそうです|だそうです", "なようです|なようです", "みたいです|みたいです"] }
+        ],
+        u: "とても 親切 だそうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya sangat ramah lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 バリ の 新しい 美術館 に ついて 聞きました か。 ケンジ: ええ、 新聞 によると、 建物 が とても きれい だったそうです が、 先月 で 閉まった そうです。",
+        ro: "タロウ: ケンジさん、 バリ の あたらしい びじゅつかん に ついて ききました か。 ケンジ: ええ、 しんぶん によると、 たてもの が とても きれい だったそうです が、 せんげつ で しまった そうです。",
+        id: "Taro: Kenji, apakah kamu mendengar tentang museum seni baru di Bali? | Kenji: Ya, menurut koran, katanya bangunannya dulu sangat indah, tetapi katanya sudah tutup bulan lalu.",
+        slots: [
+          { target: "きれい", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "だったそうです", opts: ["だそうです|だそうです", "だったそうです|だったそうです", "らしいです|らしいです", "のようです|のようです"] },
+          { target: "閉まった", opts: ["閉まる|しまる", "閉まり|しまり", "閉まって|しまって", "閉まった|しまった"] }
+        ],
+        u: "先月 で 閉まった そうです。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "katanya sudah tutup bulan lalu"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 デシさん は 来月 の カメラ 教室 に 参加 します か。 シタ: はい、 新しい カメラ で 風景 を 撮りたい そうです よ。",
+        ro: "アユ: シタさん、 デシさん は らいげつ の カメラ きょうしつ に さんか します か。 シタ: はい、 あたらしい カメラ で ふうけい を とりたい そうです よ。",
+        id: "Ayu: Sita, apakah Desi ikut serta dalam kelas kamera bulan depan? | Sita: Ya, katanya dia ingin memotret pemandangan dengan kamera baru lho.",
+        slots: [
+          { target: "新しい", opts: ["新しい|あたらしい", "新しく|あたらしく", "新しくて|あたらしくて", "新しかった|あたらしかった"] },
+          { target: "撮りたい", opts: ["撮る|とる", "撮りたい|とりたい", "撮って|とって", "撮った|とった"] },
+          { target: "そうです", opts: ["そうです|そうです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "風景 を 撮りたい そうです よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "ingin memotret pemandangan"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 昨日 インドネシア で 大きな 祭り が あった ん です ね。 ケンジ: ええ、 テレビ の ニュース によると、 十万人 も 集まった そうです！",
+        ro: "ブディ: ケンジさん、 きのう インドネシア で おおきな まつり が あった ん です ね。 ケンジ: ええ、 テレビ の ニュース によると、 じゅうまんにん も あつまった そうです！",
+        id: "Budi: Kenji, kemarin di Indonesia ada festival besar ya. | Kenji: Ya, menurut berita TV, katanya seratus ribu orang juga berkumpul!",
+        slots: [
+          { target: "大きな", opts: ["大きい|おおきい", "大きな|おおきな", "大きく|おおきく", "大きくて|おおきくて"] },
+          { target: "ニュース によると", opts: ["ニュースによると|ニュースによると", "ニュースのようです|ニュースのようです", "ニュースみたいです|ニュースみたいです", "ニュースそうです|ニュースそうです"] },
+          { target: "集まった", opts: ["集まる|あつまる", "集まり|あつまり", "集まって|あつまって", "集まった|あつまった"] }
+        ],
+        u: "十万人 も 集まった そうです！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seratus ribu orang juga berkumpul!"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Kutipan Langsung: Kalimat(Biasa) + そうです (N4-015)",
+        content: "Menyampaikan informasi langsung dari media, buku, atau orang lain tanpa dugaan pribadi:\n\n• Sambungan Bentuk Biasa (KS-na & KB WAJIB pakai だ / だった):\n  - KK: 降るそうです / 退学したそうです\n  - KS-i: 暑いそうです (pertahankan い! Beda dengan 暑そうです = kelihatan panas)\n  - KS-na / KB: 静かだそうです / 先生だそうです / 以前先生だったそうです\n• Sumber info: [KB] によると、〜 (天気予報によると、明日は雨が降るそうです).\n• Perasaan orang ke-3: 帰りたいそうです / 欲しいそうです (hoaks/rumor kurang jelas tetap pakai らしいです)."
+      },
+      {
+        title: "2. Review Seri Hujan (#1-#4): そうです (Gejala) & ようです (Situasi)",
+        content: "1. 雨が降りそうです [KK(Masu) + そうです]\n   → Rupanya mau turun hujan sebentar lagi (ada gejala langsung seperti mendung, petir).\n\n2. 雨が降るようです [Kalimat Biasa + ようです (KS-na+な / KB+の)]\n   → Rupanya akan turun hujan (dugaan dari situasi & pengalaman: udara lembap, badan kurang enak).\n\n3. 雨が降っているようです\n   → Rupanya sedang turun hujan (mendengar suara hujan dari luar).\n\n4. 雨が降ったようです\n   → Rupanya sudah turun hujan (melihat bekas genangan air, jemuran basah, teman kehujanan)."
+      },
+      {
+        title: "3. Review Seri Hujan (#5-#8): らしいです (Kabar Angin) vs そうです (Kutipan)",
+        content: "5. 雨が降るらしいです [Kalimat Biasa + らしいです (KS-na/KB tanpa だ)]\n   → Katanya akan turun hujan (kabar angin tak langsung, mis. kata tetangga yg dengar ramalan cuaca).\n\n6. 雨が降ったらしいです\n   → Katanya sudah turun hujan saat itu (kata orang lain; pembicara tidak menyaksikan langsung).\n\n7. 雨が降るそうです [Kalimat Biasa + そうです]\n   → Katanya akan turun hujan (menyampaikan info langsung dari prakiraan cuaca radio).\n\n8. 雨が降ったそうです\n   → Katanya sudah turun hujan saat itu (menyampaikan info langsung dari penduduk setempat)."
+      }
+    ]
+  },
+
+  day12: {
+    hafalan: [
+      { k: "はずがありません", r: "はずがありません", a: "tidak mungkin ... (menyangkal kemungkinan secara keras)" },
+      { k: "はずでした", r: "はずでした", a: "seharusnya ... (tetapi kenyataannya berlawanan)" },
+      { k: "約束します", r: "やくそくします", a: "berjanji" },
+      { k: "本当", r: "ほんとう", a: "sebenarnya / sungguhan" },
+      { k: "豚肉", r: "ぶたにく", a: "daging babi" },
+      { k: "休みます", r: "やすみます", a: "tidak masuk / libur / beristirahat" },
+      { k: "バナナ", r: "バナナ", a: "pisang" },
+      { k: "さっき", r: "さっき", a: "tadi / baru saja" },
+      { k: "パスポート", r: "パスポート", a: "paspor" },
+      { k: "アスカさん", r: "アスカさん", a: "Sdri. Asuka" },
+      { k: "シンタさん", r: "シンタさん", a: "Sdri. Sinta" },
+      { k: "ムスリム", r: "ムスリム", a: "muslim" },
+      { k: "証拠", r: "しょうこ", a: "bukti" },
+      { k: "記憶", r: "きおく", a: "ingatan" },
+      { k: "鍵", r: "かぎ", a: "kunci" },
+      { k: "閉めます", r: "しめます", a: "menutup / mengunci" },
+      { k: "確認します", r: "かくにんします", a: "memastikan / mengecek" },
+      { k: "準備します", r: "じゅんびします", a: "mempersiapkan" },
+      { k: "送ります", r: "おくります", a: "mengirim" },
+      { k: "忘れます", r: "わすれます", a: "lupa / melupakan" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: アスカさん、 もう 九時 五分 過ぎ です が、 デシさん は まだ 来ません ね。 アスカさん: でも、 昨日 九時 に 駅 の 前 で 会う 約束 を しました から、 デシさん は もうすぐ 来る はず です。",
+        ro: "ブディ: アスカさん、 もう くじ ごふん すぎ です が、 デシさん は まだ きません ね。 アスカさん: でも、 きのう くじ に えき の まえ で あう やくそく を しました から、 デシさん は もうすぐ くる はず です。",
+        id: "Budi: Asuka, sekarang sudah lewat jam sembilan lima menit, tetapi Desi belum datang ya. | Asuka: Tapi, kemarin kami berjanji bertemu di depan stasiun jam sembilan, jadi Desi pasti datang sebentar lagi.",
+        slots: [
+          { target: "会う", opts: ["会う|あう", "会って|あって", "会った|あった", "会おう|あおう"] },
+          { target: "来る", opts: ["来る|くる", "来て|きて", "来た|きた", "来よう|こよう"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みたいです|みたいです"] }
+        ],
+        u: "デシさん は もうすぐ 来る はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Desi pasti datang sebentar lagi"
+      }),
+      buildN4Item({
+        jp: "アユ: シンタさん、 机 の 上 を 探して います が、 何 が ない ん です か。 シンタさん: おかしい です ね。 さっき ここ に バナナ が あった はず です。 誰 か 食べた んでしょう か。",
+        ro: "アユ: シンタさん、 つくえ の うえ を さがして います が、 なに が ない ん です か。 シンタさん: おかしい です ね。 さっき ここ に バナナ が あった はず です。 だれ か たべた んでしょう か。",
+        id: "Ayu: Sinta, kamu sedang mencari sesuatu di atas meja, apa yang tidak ada? | Sinta: Aneh ya. Tadi pasti ada pisang di sini. Siapa gerangan yang memakannya ya.",
+        slots: [
+          { target: "おかしい です", opts: ["おかしい|おかしい", "おかしく|おかしく", "おかしかった|おかしかった", "おかしいです|おかしいです"] },
+          { target: "あった", opts: ["ある|ある", "あり|あり", "あって|あって", "あった|あった"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "さっき ここ に バナナ が あった はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Tadi pasti ada pisang di sini"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 ケンさん に 書類 を 渡したい です が、 もう 帰りました か。 ケンジ: さっき 廊下 で 見かけました から、 ケンさん は まだ 会社 に いる はず です。 確認 して みましょう。",
+        ro: "タロウ: ケンジさん、 ケンさん に しょるい を わたしたい です が、 もう かえりました か。 ケンジ: さっき ろうか で みかけました から、 ケンさん は まだ かいしゃ に いる はず です。 かくにん して みましょう。",
+        id: "Taro: Kenji, saya ingin menyerahkan dokumen kepada Ken, apakah dia sudah pulang? | Kenji: Karena tadi saya melihatnya di lorong, Ken pasti masih ada di kantor. Mari kita coba pastikan.",
+        slots: [
+          { target: "渡したい", opts: ["渡す|わたす", "渡したい|わたしたい", "渡して|わたして", "渡した|わたした"] },
+          { target: "いる", opts: ["いる|いる", "いて|いて", "いた|いた", "いよう|いよう"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みたいです|みたいです"] }
+        ],
+        u: "ケンさん は まだ 会社 に いる はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Ken pasti masih ada di kantor"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 田中さん は 来月 から 長い 休暇 を 取る らしい です ね。 ユミ: ええ、 前 に 本人 から 聞きました が、 今年 彼 は 結婚 する はず です よ。",
+        ro: "さくら: ユミさん、 たなかさん は らいげつ から ながい きゅうか を とる らしい です ね。 ユミ: ええ、 まえ に ほんにん から ききました が、 ことし かれ は けっこん する はず です よ。",
+        id: "Sakura: Yumi, kabarnya Mas Tanaka akan mengambil cuti panjang mulai bulan depan ya. | Yumi: Ya, sebelumnya saya dengar dari orangnya langsung, tahun ini dia pasti menikah lho.",
+        slots: [
+          { target: "長い", opts: ["長い|ながい", "長く|ながく", "長くて|ながくて", "長かった|ながかった"] },
+          { target: "結婚 する", opts: ["結婚する|けっこんする", "結婚し|けっこんし", "結婚して|けっこんして", "結婚した|けっこんした"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "今年 彼 は 結婚 する はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tahun ini dia pasti menikah lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 今日 の 日本 の お客さん と 誰 が 話したら いい でしょう か。 シタ: アグスさん は 長く 日本 に 住んで いました から、 日本語 が できる はず です よ。",
+        ro: "ブディ: シタさん、 きょう の にほん の おきゃくさん と だれ が はなしたら いい でしょう か。 シタ: アグスさん は ながく にほん に すんで いました から、 にほんご が できる はず です よ。",
+        id: "Budi: Sita, sebaiknya siapa yang berbicara dengan tamu Jepang hari ini? | Sita: Karena Agus sudah lama tinggal di Jepang, dia pasti bisa berbahasa Jepang lho.",
+        slots: [
+          { target: "話したら", opts: ["話す|はなす", "話して|はなして", "話した|はなした", "話したら|はなしたら"] },
+          { target: "できる", opts: ["できる|できる", "でき|でき", "できて|できて", "できた|できた"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "日本語 が できる はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti bisa berbahasa Jepang lho"
+      }),
+      buildN4Item({
+        jp: "先生: リナさん、 どうして 昨日 の 宿題 を 出さなかった ん です か。 難しかった です か。 リナ: いいえ、 本当 は できる はず です。 ただ、 忙しくて 少し 忘れて いました。",
+        ro: "せんせい: リナさん、 どうして きのう の しゅくだい を ださなかった ん です か。 むずかしかった です か。 リナ: いいえ、 ほんとう は できる はず です。 ただ、 いそがしくて すこし わすれて いました。",
+        id: "Guru: Rina, kenapa kamu tidak mengumpulkan PR kemarin? Apakah sulit? | Rina: Tidak, sebenarnya seharusnya bisa. Hanya saja, karena sibuk saya agak lupa.",
+        slots: [
+          { target: "出さなかった", opts: ["出す|だす", "出さない|ださない", "出した|だした", "出さなかった|ださなかった"] },
+          { target: "できる", opts: ["できる|できる", "でき|でき", "できて|できて", "できた|できた"] },
+          { target: "忘れて", opts: ["忘れる|わすれる", "忘れ|わすれ", "忘れて|わすれて", "忘れた|わすれた"] }
+        ],
+        u: "本当 は できる はず です。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "sebenarnya seharusnya bisa"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 最近 ジャカルタ で ケン を 全然 見かけない な。 ケンジ: 先週 東京 へ 発つ と 言って いた から、 彼 は 日本 に 行った はず です よ。",
+        ro: "タロウ: ケンジ、 さいきん ジャカルタ で ケン を ぜんぜん みかけない な。 ケンジ: せんしゅう とうきょう へ たつ と いって いた から、 かれ は にほん に いった はず です よ。",
+        id: "Taro: Kenji, akhir-akhir ini aku sama sekali tidak melihat Ken di Jakarta ya. | Kenji: Karena minggu lalu dia bilang akan berangkat ke Tokyo, dia pasti sudah pergi ke Jepang lho.",
+        slots: [
+          { target: "言って いた", opts: ["言う|いう", "言っていた|いっていた", "言った|いった", "言おう|いおう"] },
+          { target: "行った", opts: ["行く|いく", "行って|いって", "行った|いった", "行かない|いかない"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "彼 は 日本 に 行った はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia pasti sudah pergi ke Jepang lho"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 デウィさん は まだ 来ません ね。 もう 三十分 も 待ちました よ。 シタ: 本当 に おかしい です ね。 今日 ここ で 会う と 約束 した はず です のに。",
+        ro: "アユ: シタさん、 デウィさん は まだ きません ね。 もう さんじゅっぷん も まちました よ。 シタ: ほんとう に おかしい です ね。 きょう ここ で あう と やくそく した はず です のに。",
+        id: "Ayu: Sita, Dewi belum juga datang ya. Kita sudah menunggu tiga puluh menit lho. | Sita: Benar-benar aneh ya. Padahal seharusnya kita sudah berjanji bertemu di sini hari ini.",
+        slots: [
+          { target: "待ちました", opts: ["待つ|まつ", "待って|まって", "待ちました|まちました", "待とう|まとう"] },
+          { target: "約束 した", opts: ["約束する|やくそくする", "約束して|やくそくして", "約束した|やくそくした", "約束しよう|やくそくしよう"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "約束 した はず です",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seharusnya kita sudah berjanji"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 新しく 引っ越して きた 隣 の 人 は どんな 人 でしょう か。 ユミ: 昨日 重い 荷物 を 運ぶ の を 手伝って くれました から、 彼 は 親切 な はず です よ。",
+        ro: "リナ: ユミさん、 あたらしく ひっこして きた となり の ひと は どんな ひと でしょう か。 ユミ: きのう おもい にもつ を はこぶ の を てつだって くれました から、 かれ は しんせつ な はず です よ。",
+        id: "Rina: Yumi, kira-kira orang sebelah yang baru pindah itu orang seperti apa ya? | Yumi: Karena kemarin dia membantu membawakan barang berat, saya yakin dia pasti ramah lho.",
+        slots: [
+          { target: "重い", opts: ["重い|おもい", "重く|おもく", "重くて|おもくて", "重かった|おもかった"] },
+          { target: "親切", opts: ["親切|しんせつ", "親切だ|しんせつだ", "親切で|しんせつで", "親切の|しんせつの"] },
+          { target: "な はず です", opts: ["なはずです|なはずです", "のはずです|のはずです", "だはずです|だはずです", "はずです|はずです"] }
+        ],
+        u: "彼 は 親切 な はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya yakin dia pasti ramah lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 あの 留学生 は 中国語 が とても 流暢 です ね。 ケンジ: ええ、 前 に 赤い パスポート を 見ました から、 彼女 は 中国人 の はず です。",
+        ro: "ブディ: ケンジさん、 あの りゅうがくせい は ちゅうごくご が とても りゅうちょう です ね。 ケンジ: ええ、 まえ に あかい パスポート を みました から、 かのじょ は ちゅうごくじん の はず です。",
+        id: "Budi: Kenji, mahasiswa asing itu bahasa Mandarinnya sangat fasih ya. | Kenji: Ya, karena sebelumnya saya pernah melihat paspor merahnya, saya yakin dia pasti orang Tiongkok.",
+        slots: [
+          { target: "赤い", opts: ["赤い|あかい", "赤く|あかく", "赤くて|あかくて", "赤かった|あかかった"] },
+          { target: "中国人", opts: ["中国人|ちゅうごくじん", "中国人だ|ちゅうごくじんだ", "中国人で|ちゅうごくじんで", "中国人な|ちゅうごくじんな"] },
+          { target: "の はず です", opts: ["のはずです|のはずです", "なはずです|なはずです", "だはずです|だはずです", "はずです|はずです"] }
+        ],
+        u: "彼女 は 中国人 の はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya yakin dia pasti orang Tiongkok"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 今度 の パーティー で、 アグスさん は 豚肉 の 料理 を 食べます か。 ケンジ: 前 に 苦手 だ と 聞きました から、 多分 食べない はず です よ。",
+        ro: "タロウ: ケンジさん、 こんど の パーティー で、 アグスさん は ぶたにく の りょうり を たべます か。 ケンジ: まえ に にがて だ と ききました から、 たぶん たべない はず です よ。",
+        id: "Taro: Kenji, di pesta nanti apakah Agus makan masakan daging babi? | Kenji: Karena sebelumnya kudengar dia kurang suka, seingatku dia pasti tidak makan lho.",
+        slots: [
+          { target: "苦手 だ", opts: ["苦手|にがて", "苦手な|にがてな", "苦手で|にがてで", "苦手だ|にがてだ"] },
+          { target: "食べない", opts: ["食べる|たべる", "食べない|たべない", "食べて|たべて", "食べた|たべた"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "多分 食べない はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seingatku dia pasti tidak makan lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 この ポークカレー は アグスさん に も 出して いい です か。 ユミ: だめ です よ！ アグスさん は ムスリム です から、 豚肉 を 食べる はずがありません。",
+        ro: "さくら: ユミさん、 この ポークカレー は アグスさん に も だして いい です か。 ユミ: だめ です よ！ アグスさん は ムスリム です から、 ぶたにく を たべる はずがありません。",
+        id: "Sakura: Yumi, apakah kari babi ini boleh dihidangkan untuk Agus juga? | Yumi: Tidak boleh dong! Karena Agus seorang Muslim, dia tidak mungkin makan daging babi.",
+        slots: [
+          { target: "出して", opts: ["出す|だす", "出して|だして", "出した|だした", "出そう|だそう"] },
+          { target: "食べる", opts: ["食べる|たべる", "食べない|たべない", "食べて|たべて", "食べた|たべた"] },
+          { target: "はずがありません", opts: ["はずです|はずです", "はずがありません|はずがありません", "はずでした|はずでした", "かもしれません|かもしれません"] }
+        ],
+        u: "豚肉 を 食べる はずがありません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak mungkin makan daging babi"
+      }),
+      buildN4Item({
+        jp: "アユ: ブディさん、 今週 ケンさん は 日本 に います か。 ブディ: さっき 友達 から 聞きました が、 今週 は アメリカ へ 出張 中 らしい の で、 日本 に いない はず です。",
+        ro: "アユ: ブディさん、 こんしゅう ケンさん は にほん に います か。 ブディ: さっき ともだち から ききました が、 こんしゅう は アメリカ へ しゅっちょう ちゅう らしい の で、 にほん に いない はず です。",
+        id: "Ayu: Budi, minggu ini apakah Ken ada di Jepang? | Budi: Tadi saya dengar dari teman, kabarnya minggu ini dia sedang dinas ke Amerika, jadi dia pasti tidak ada di Jepang.",
+        slots: [
+          { target: "聞きました", opts: ["聞く|きく", "聞いて|きいて", "聞きました|ききました", "聞こう|きこう"] },
+          { target: "いない", opts: ["いる|いる", "いない|いない", "いて|いて", "いた|いた"] },
+          { target: "はず です", opts: ["はずです|はずです", "ほしいです|ほしいです", "つもりです|つもりです", "みます|みます"] }
+        ],
+        u: "日本 に いない はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti tidak ada di Jepang"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 ケンさん は 今 東京 に いる ん でしょう か。 シタ: いえ、 けさ ジャカルタ の 駅 で 会った ばかり です から、 今 日本 に いる はずがありません よ。",
+        ro: "ブディ: シタさん、 ケンさん は いま とうきょう に いる ん でしょう か。 シタ: いえ、 けさ ジャカルタ の えき で あった ばかり です から、 いま にほん に いる はずがありません よ。",
+        id: "Budi: Sita, apakah Ken sekarang ada di Tokyo? | Sita: Tidak, karena tadi pagi saya baru saja bertemu dengannya di stasiun Jakarta, tidak mungkin dia sekarang ada di Jepang lho.",
+        slots: [
+          { target: "会った", opts: ["会う|あう", "会って|あって", "会った|あった", "会わない|あわない"] },
+          { target: "いる", opts: ["いる|いる", "いない|いない", "いて|いて", "いた|いた"] },
+          { target: "はずがありません", opts: ["はずです|はずです", "はずがありません|はずがありません", "はずでした|はずでした", "みたいです|みたいです"] }
+        ],
+        u: "今 日本 に いる はずがありません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak mungkin dia sekarang ada di Jepang lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 会社 の 部屋 の 鍵 は 閉めました か。 ケンジ: ええ、 私 が 出る 前 に 二 回 も 確認 しました から、 閉める の を 忘れる はずがありません。",
+        ro: "タロウ: ケンジさん、 かいしゃ の へや の かぎ は しめました か。 ケンジ: ええ、 わたし が でる まえ に に かい も かくにん しました から、 しめる の を わすれる はずがありません。",
+        id: "Taro: Kenji, apakah kunci ruangan kantor sudah ditutup? | Kenji: Ya, karena sebelum keluar saya sudah mengeceknya sampai dua kali, tidak mungkin saya lupa menutupnya.",
+        slots: [
+          { target: "確認 しました", opts: ["確認する|かくにんする", "確認して|かくにんして", "確認しました|かくにんしました", "確認しよう|かくにんしよう"] },
+          { target: "忘れる", opts: ["忘れる|わすれる", "忘れて|わすれて", "忘れた|わすれた", "忘れない|わすれない"] },
+          { target: "はずがありません", opts: ["はずです|はずです", "はずがありません|はずがありません", "はずでした|はずでした", "つもりです|つもりです"] }
+        ],
+        u: "閉める の を 忘れる はずがありません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak mungkin saya lupa menutupnya"
+      }),
+      buildN4Item({
+        jp: "ユミ: さくらさん、 今年 田中さん は 結婚 する 予定 だった でしょう？ さくら: ええ、 今年 彼 は 結婚 する はずでした が、 相手 が 急に 遠く へ 転勤 に なった そう です。",
+        ro: "ゆみ: さくらさん、 ことし たなかさん は けっこん する よてい だった でしょう？ さくら: ええ、 ことし かれ は けっこん する はずでした が、 あいて が きゅうに とおく へ てんきん に なった そう です。",
+        id: "Yumi: Sakura, tahun ini Mas Tanaka dijadwalkan menikah kan? | Sakura: Ya, seharusnya tahun ini dia menikah, tetapi katanya pasangannya tiba-tiba dipindah tugas ke tempat jauh.",
+        slots: [
+          { target: "結婚 する", opts: ["結婚する|けっこんする", "結婚し|けっこんし", "結婚して|けっこんして", "結婚した|けっこんした"] },
+          { target: "はずでした", opts: ["はずです|はずです", "はずでした|はずでした", "はずがありません|はずがありません", "ほしいです|ほしいです"] },
+          { target: "遠く へ", opts: ["遠い|とおい", "遠くへ|とおくへ", "遠くて|とおくて", "遠かった|とおかった"] }
+        ],
+        u: "今年 彼 は 結婚 する はずでした",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seharusnya tahun ini dia menikah"
+      }),
+      buildN4Item({
+        jp: "アユ: ブディさん、 今週 の 土曜日 は 休みます よ ね。 一緒 に 出かけましょう。 ブディ: ごめんなさい。 土曜日 は 会社 を 休む はずでした が、 急 な 用事 で 出勤 に なりました。",
+        ro: "アユ: ブディさん、 こんしゅう の どようび は やすみます よ ね。 いっしょ に でかけましょう。 ブディ: ごめんなさい。 どようび は かいしゃ を やすむ はずでした が、 きゅう な ようじ で しゅっきん に なりました。",
+        id: "Ayu: Budi, Sabtu minggu ini kamu libur kan. Ayo pergi jalan bersama. | Budi: Maaf. Seharusnya hari Sabtu saya tidak masuk kerja, tetapi karena urusan mendadak jadi masuk kerja.",
+        slots: [
+          { target: "休む", opts: ["休む|やすむ", "休んで|やすんで", "休んだ|やすんだ", "休もう|やすもう"] },
+          { target: "はずでした", opts: ["はずです|はずです", "はずでした|はずでした", "はずがありません|はずがありません", "つもりです|つもりです"] },
+          { target: "急 な", opts: ["急|きゅう", "急な|きゅうな", "急で|きゅうで", "急だ|きゅうだ"] }
+        ],
+        u: "土曜日 は 会社 を 休む はずでした",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Seharusnya hari Sabtu saya tidak masuk kerja"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 昨日 準備 した 荷物 は もう お客さん に 送りました か。 シタ: はい、 昨日 送る はずでした が、 住所 に 間違い が あって 今日 送る こと に なりました。",
+        ro: "ブディ: シタさん、 きのう じゅんび した にもつ は もう おきゃくさん に おくりました か。 シタ: はい、 きのう おくる はずでした が、 じゅうしょ に まちがい が あって きょう おくる こと に なりました。",
+        id: "Budi: Sita, apakah barang yang disiapkan kemarin sudah dikirim ke pelanggan? | Sita: Ya, seharusnya dikirim kemarin, tetapi ada kesalahan di alamat sehingga jadinya dikirim hari ini.",
+        slots: [
+          { target: "準備 した", opts: ["準備する|じゅんびする", "準備して|じゅんびして", "準備した|じゅんびした", "準備しよう|じゅんびしよう"] },
+          { target: "送る", opts: ["送る|おくる", "送って|おくって", "送った|おくった", "送らない|おくらない"] },
+          { target: "はずでした", opts: ["はずです|はずです", "はずでした|はずでした", "はずがありません|はずがありません", "みます|みます"] }
+        ],
+        u: "昨日 送る はずでした が",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seharusnya dikirim kemarin, tetapi"
+      }),
+      buildN4Item({
+        jp: "ケンジ: タロウさん、 私 の 記憶 では、 ここ に 大事 な 証拠 の 写真 を しまった はず です。 タロウ: 本当 です か！ じゃあ、 この 引き出し の 中 に ある はず です ね。",
+        ro: "ケンジ: タロウさん、 わたし の きおく では、 ここ に だいじ な しょうこ の しゃしん を しまった はず です。 タロウ: ほんとう です か！ じゃあ、 この ひきだし の なか に ある はず です ね。",
+        id: "Kenji: Taro, menurut ingatanku, foto bukti penting seharusnya kusimpan di sini. | Taro: Benarkah! Kalau begitu, pasti ada di dalam laci ini ya.",
+        slots: [
+          { target: "大事 な", opts: ["大事|だいじ", "大事な|だいじな", "大事で|だいじで", "大事だ|だいじだ"] },
+          { target: "しまった", opts: ["しまう|しまう", "しまって|しまって", "しまった|しまった", "しまおう|しまおう"] },
+          { target: "ある", opts: ["ある|ある", "あり|あり", "あって|あって", "あった|あった"] }
+        ],
+        u: "ここ に 大事 な 証拠 の 写真 を しまった はず です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "foto bukti penting seharusnya kusimpan di sini"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 ケンジさん は いつも ルール を きちんと 守る 準備 が できて います ね。 ユミ: ええ、 彼 が 約束 を 破る はずがありません。 信頼 できる 人 です よ。",
+        ro: "リナ: ユミさん、 ケンジさん は いつも ルール を きちんと まもる じゅんび が できて います ね。 ユミ: ええ、 かれ が やくそく を やぶる はずがありません。 しんらい できる ひと です よ。",
+        id: "Rina: Yumi, Kenji selalu siap mematuhi aturan dengan rapi ya. | Yumi: Ya, tidak mungkin dia melanggar janji. Dia orang yang bisa dipercaya lho.",
+        slots: [
+          { target: "守る", opts: ["守る|まもる", "守って|まもって", "守った|まもった", "守ろう|まもろう"] },
+          { target: "破る", opts: ["破る|やぶる", "破って|やぶって", "破った|やぶった", "破らない|やぶらない"] },
+          { target: "はずがありません", opts: ["はずです|はずです", "はずがありません|はずがありません", "はずでした|はずでした", "つもりです|つもりです"] }
+        ],
+        u: "彼 が 約束 を 破る はずがありません。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak mungkin dia melanggar janji"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "アスカさん: シンタさん、 デシさん は さっき 駅 に 着いた と 連絡 しました よ。 シンタさん: よかった！ じゃあ、 あと 五分 で ここ に 着く はず です ね。",
+        ro: "アスカさん: シンタさん、 デシさん は さっき えき に ついた と れんらく しました よ。 シンタさん: よかった！ じゃあ、 あと ごふん で ここ に つく はず です ね。",
+        id: "Asuka: Sinta, Desi tadi menghubungi bahwa dia sudah tiba di stasiun lho. | Sinta: Syukurlah! Kalau begitu, dalam lima menit lagi dia pasti tiba di sini ya.",
+        slots: [
+          { target: "連絡 しました", opts: ["連絡する|れんらくする", "連絡して|れんらくして", "連絡しました|れんらくしました", "連絡しよう|れんらくしよう"] },
+          { target: "着く", opts: ["着く|つく", "着いて|ついて", "着いた|ついた", "着こう|つこう"] },
+          { target: "はず です", opts: ["はずです|はずです", "はずでした|はずでした", "はずがありません|はずがありません", "ほしいです|ほしいです"] }
+        ],
+        u: "あと 五分 で ここ に 着く はず です ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dalam lima menit lagi dia pasti tiba di sini ya"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 あの レストラン の 新しい 店員 は 仕事 が とても 丁寧 です ね。 ケンジ: ええ、 お客さん へ の 態度 も とても 真面目 な はず です よ。",
+        ro: "ブディ: ケンジさん、 あの レストラン の あたらしい てんいん は しごと が とても ていねい です ね。 ケンジ: ええ、 おきゃくさん へ の たいど も とても まじめ な はず です よ。",
+        id: "Budi: Kenji, pelayan baru di restoran itu kerjanya sangat teliti ya. | Kenji: Ya, sikapnya terhadap pelanggan juga pasti sangat tekun lho.",
+        slots: [
+          { target: "丁寧 です", opts: ["丁寧|ていねい", "丁寧な|ていねいな", "丁寧で|ていねいで", "丁寧です|ていねいです"] },
+          { target: "真面目", opts: ["真面目|まじめ", "真面目だ|まじめだ", "真面目で|まじめで", "真面目の|まじめの"] },
+          { target: "な はず です", opts: ["なはずです|なはずです", "のはずです|のはずです", "だはずです|だはずです", "はずです|はずです"] }
+        ],
+        u: "とても 真面目 な はず です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "pasti sangat tekun lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 玄関 に 置いて ある あの 大きな スーツケース は 誰 の です か。 ユミ: 明日 出発 する 先生 の はず です よ。",
+        ro: "さくら: ユミさん、 げんかん に おいて ある あの おおきな スーツケース は だれ の です か。 ユミ: あした しゅっぱつ する せんせい の はず です よ。",
+        id: "Sakura: Yumi, koper besar yang diletakkan di pintu masuk itu milik siapa? | Yumi: Pasti milik guru yang berangkat besok lho.",
+        slots: [
+          { target: "大きな", opts: ["大きい|おおきい", "大きな|おおきな", "大きく|おおきく", "大きくて|おおきくて"] },
+          { target: "先生", opts: ["先生|せんせい", "先生だ|せんせいだ", "先生な|せんせいな", "先生で|せんせいで"] },
+          { target: "の はず です", opts: ["のはずです|のはずです", "なはずです|なはずです", "だはずです|だはずです", "はずです|はずです"] }
+        ],
+        u: "明日 出発 する 先生 の はず です よ。",
+        qA: "Apa arti kalimat yang digaris bawah pada percakapan di atas?",
+        ansA: "Pasti milik guru yang berangkat besok lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 昨日 は 一緒 に 映画 を 見る 予定 だった でしょう？ ケンジ: はい、 楽しい 時間 を 過ごす はずでした が、 急 に 残業 が 入って しまいました。",
+        ro: "タロウ: ケンジさん、 きのう は いっしょ に えいが を みる よてい だった でしょう？ ケンジ: はい、 たのしい じかん を すごす はずでした が、 きゅう に ざんぎょう が はいって しまいました。",
+        id: "Taro: Kenji, kemarin dijadwalkan menonton film bersama kan? | Kenji: Ya, seharusnya kami menghabiskan waktu yang menyenangkan, tetapi tiba-tiba ada lembur.",
+        slots: [
+          { target: "楽しい", opts: ["楽しい|たのしい", "楽しく|たのしく", "楽しくて|たのしくて", "楽しかった|たのしかった"] },
+          { target: "過ごす", opts: ["過ごす|すごす", "過ごして|すごして", "過ごした|すごした", "過ごそう|すごそう"] },
+          { target: "はずでした", opts: ["はずです|はずです", "はずでした|はずでした", "はずがありません|はずがありません", "つもりです|つもりです"] }
+        ],
+        u: "楽しい 時間 を 過ごす はずでした が",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "seharusnya kami menghabiskan waktu yang menyenangkan, tetapi"
+      }),
+      buildN4Item({
+        jp: "ブディ: リナさん、 さっき 試験 の 結果 を 見ました が、 ケンジさん が 落ちた そう です。 リナ: えっ！ 毎日 あんなに 勉強 した のに、 落ちる はずがありません よ！",
+        ro: "ブディ: リナさん、 さっき しけん の けっか を みました が、 ケンジさん が おちた そう です。 リナ: えっ！ まいにち あんなに べんきょう した のに、 おちる はずがありません よ！",
+        id: "Budi: Rina, tadi saya melihat hasil ujian, katanya Kenji tidak lulus. | Rina: Hah! Padahal setiap hari belajar sekeras itu, tidak mungkin dia tidak lulus lho!",
+        slots: [
+          { target: "勉強 した", opts: ["勉強する|べんきょうする", "勉強して|べんきょうして", "勉強した|べんきょうした", "勉強しよう|べんきょうしよう"] },
+          { target: "落ちる", opts: ["落ちる|おちる", "落ちて|おちて", "落ちた|おちた", "落ちない|おちない"] },
+          { target: "はずがありません", opts: ["はずです|はずです", "はずがありません|はずがありません", "はずでした|はずでした", "かもしれません|かもしれません"] }
+        ],
+        u: "落ちる はずがありません よ！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak mungkin dia tidak lulus lho!"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Keyakinan Kuat Berdasarkan Alasan/Bukti: はずです (N4-018)",
+        content: "Menunjukkan keyakinan pembicara bahwa sesuatu 'pasti' atau 'seharusnya' terjadi karena ada bukti/alasan yang jelas:\n\n• Sambungan Bentuk Biasa (perhatikan KS-na & KB!):\n  - KK: 来るはずです / 行ったはずです / できるはずです\n  - KS-i: 忙しいはずです / 忙しくないはずです\n  - KS-na (+ な): 親切なはずです\n  - KB (+ の): 中国人のはずです"
+      },
+      {
+        title: "2. Kalimat Negatif: 〜ないはずです vs 〜はずがありません",
+        content: "Ada 2 cara menyangkal dengan tingkat penegasan berbeda:\n\n1) Kalimat(Bentuk Biasa Negatif) + はずです → 'seharusnya/pasti tidak ...'\n   Contoh: 豚肉を食べないはずです (seingat saya dia tidak suka).\n   Contoh: いないはずです (katanya pergi ke Amerika minggu ini).\n2) Kalimat(Bentuk Biasa) + はずがありません → 'tidak mungkin ...!' (penolakan keras)\n   Contoh: 食べるはずがありません (karena dia seorang Muslim)."
+      },
+      {
+        title: "3. Bentuk Lampau: 〜はずでした ('Seharusnya, Tapi Kenyataannya Lain')",
+        content: "Bentuk lampau はずでした menyatakan bahwa rencana atau keyakinan pembicara di masa lalu ternyata TIDAK terjadi seperti yang diharapkan:\n\n• 今年、彼は結婚するはずでした (Seharusnya tahun ini dia menikah, tapi ternyata batal).\n• 土曜日は会社を休むはずでした (Seharusnya Sabtu libur, tapi ternyata masuk kerja karena urusan mendadak)."
+      }
+    ]
+  },
+
+  day13: {
+    hafalan: [
+      { k: "すぎます", r: "すぎます", a: "terlalu ... / berlebihan (KK Masu / KS)" },
+      { k: "すぎました", r: "すぎました", a: "terlalu banyak melakukan (lampau)" },
+      { k: "すぎないで", r: "すぎないで", a: "jangan terlalu ... (dengan ください)" },
+      { k: "すぎては", r: "すぎては", a: "tidak boleh terlalu ... (dengan いけません)" },
+      { k: "遊びます", r: "あそびます", a: "bermain / jalan-jalan" },
+      { k: "寝ます", r: "ねます", a: "tidur" },
+      { k: "やせます", r: "やせます", a: "menjadi kurus" },
+      { k: "やせすぎ", r: "やせすぎ", a: "terlalu kurus (kata benda)" },
+      { k: "食べすぎ", r: "たべすぎ", a: "terlalu banyak makan (kata benda)" },
+      { k: "飲みすぎ", r: "のみすぎ", a: "terlalu banyak minum (kata benda)" },
+      { k: "注意します", r: "ちゅういします", a: "memperhatikan / mewaspadai" },
+      { k: "コーヒー", r: "コーヒー", a: "kopi" },
+      { k: "甘い", r: "あまい", a: "manis (KS-i)" },
+      { k: "牛肉", r: "ぎゅうにく", a: "daging sapi" },
+      { k: "複雑", r: "ふくざつ", a: "rumit / kompleks (KS-na)" },
+      { k: "生意気", r: "なまいき", a: "sombong / sok (KS-na)" },
+      { k: "昼", r: "ひる", a: "siang hari" },
+      { k: "太ります", r: "ふとります", a: "bertambah gemuk" },
+      { k: "健康", r: "けんこう", a: "kesehatan" },
+      { k: "買います", r: "かいます", a: "membeli" }
+    ],
+
+    materi: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 さっき から ずっと せき が 出て いて つらそう です ね。 ケンジ: ええ、 昨日 仕事 で ストレス が たまって、 タバコ を 吸い すぎました。 ブディ: 体 に 悪い です よ。",
+        ro: "ブディ: ケンジさん、 さっき から ずっと せき が でて いて つらそう です ね。 ケンジ: ええ、 きのう しごと で ストレス が たまって、 タバコ を すい すぎました。 ブディ: からだ に わるい です よ。",
+        id: "Budi: Kenji, sejak tadi kamu terus batuk dan terlihat tidak enak badan ya. | Kenji: Ya, kemarin karena stres menumpuk akibat pekerjaan, saya terlalu banyak merokok. | Budi: Tidak baik bagi tubuh lho.",
+        slots: [
+          { target: "吸い", opts: ["吸う|すう", "吸い|すい", "吸って|すって", "吸った|すった"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] },
+          { target: "悪い", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪かった|わるかった"] }
+        ],
+        u: "タバコ を 吸い すぎました。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu banyak merokok"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 今日 は 少し 眠そう で 元気 が ない ね。 ケンジ: うん、 昨日 は テスト の 前 なのに、 ゲーム で 遊び すぎました。 タロウ: 今日 は 早く 寝た ほうがいい よ。",
+        ro: "タロウ: ケンジ、 きょう は すこし ねむそう で げんき が ない ね。 ケンジ: うん、 きのう は テスト の まえ なのに、 ゲーム で あそび すぎました。 タロウ: きょう は はやく ねた ほうがいい よ。",
+        id: "Taro: Kenji, hari ini kamu terlihat agak mengantuk dan kurang bersemangat ya. | Kenji: Ya, kemarin padahal sebelum ujian, aku terlalu banyak main game. | Taro: Hari ini sebaiknya cepat tidur lho.",
+        slots: [
+          { target: "遊び", opts: ["遊ぶ|あそぶ", "遊び|あそび", "遊んで|あそんで", "遊んだ|あそんだ"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] },
+          { target: "寝た", opts: ["寝る|ねる", "寝て|ねて", "寝た|ねた", "寝よう|ねよう"] }
+        ],
+        u: "ゲーム で 遊び すぎました。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu banyak main game"
+      }),
+      buildN4Item({
+        jp: "母: ブディ、 もう 昼 です よ！ いつ まで 寝て いる ん です か。 ブディ: ふわあ、 本当 だ。 昨日 の 夜 遅く まで 起きて いた せい で、 寝 すぎました。",
+        ro: "はは: ブディ、 もう ひる です よ！ いつ まで ねて いる ん です か。 ブディ: ふわあ、 ほんとう だ。 きのう の よる おそく まで おきて いた せい で、 ね すぎました。",
+        id: "Ibu: Budi, sudah siang lho! Sampai kapan kamu mau tidur? | Budi: Huaah, benar juga. Gara-gara begadang sampai larut malam kemarin, saya terlalu banyak tidur.",
+        slots: [
+          { target: "寝て", opts: ["寝る|ねる", "寝|ね", "寝て|ねて", "寝た|ねた"] },
+          { target: "寝", opts: ["寝る|ねる", "寝|ね", "寝て|ねて", "寝た|ねた"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "もう 昼 です よ！",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "sudah siang lho!"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 レバラン の 料理 が とても 美味しそう で、 お皿 に いっぱい 取って しまいました。 シタ: 健康 に よくない です から、 一度 に 食べ すぎないで ください ね。",
+        ro: "アユ: シタさん、 レバラン の りょうり が とても おいしそう で、 おさら に いっぱい とって しまいました。 シタ: けんこう に よくない です から、 いちど に たべ すぎないで ください ね。",
+        id: "Ayu: Sita, masakan Lebaran kelihatan sangat enak sehingga saya mengambil penuh di piring. | Sita: Karena tidak baik bagi kesehatan, jangan terlalu banyak makan sekaligus ya.",
+        slots: [
+          { target: "よくない です", opts: ["いいです|いいです", "よくないです|よくないです", "よかったです|よかったです", "よさそうです|よさそうです"] },
+          { target: "食べ", opts: ["食べる|たべる", "食べ|たべ", "食べて|たべて", "食べた|たべた"] },
+          { target: "すぎないで", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "一度 に 食べ すぎないで ください ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "jangan terlalu banyak makan sekaligus ya"
+      }),
+      buildN4Item({
+        jp: "医者: ケンジさん、 最近 のど の 痛み が 続いて いる みたい です ね。 ケンジ: はい、 つい 吸って しまいます。 医者: 治る まで、 タバコ を 吸い すぎないで ください。",
+        ro: "いしゃ: ケンジさん、 さいきん のど の いたみ が つづいて いる みたい です ね。 ケンジ: はい、 つい すって しまいます。 いしゃ: なおる まで、 タバコ を すい すぎないで ください。",
+        id: "Dokter: Kenji, belakangan ini sakit tenggorokannya rupanya terus berlanjut ya. | Kenji: Ya, tanpa sadar saya merokok terus. | Dokter: Sampai sembuh, jangan terlalu banyak merokok.",
+        slots: [
+          { target: "吸って", opts: ["吸う|すう", "吸い|すい", "吸って|すって", "吸った|すった"] },
+          { target: "吸い", opts: ["吸う|すう", "吸い|すい", "吸って|すって", "吸わない|すわない"] },
+          { target: "すぎないで", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "タバコ を 吸い すぎないで ください。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "jangan terlalu banyak merokok"
+      }),
+      buildN4Item({
+        jp: "先生: みなさん、 来月 は いよいよ 大切 な 卒業 試験 です よ。 学生: はい！ でも、 毎日 少し くらい は 休んで も いい です か。 先生: ええ、 ただ 遊び すぎては いけません。",
+        ro: "せんせい: みなさん、 らいげつ は いよいよ たいせつ な そつぎょう しけん です よ。 がくせい: はい！ でも、 まいにち すこし くらい は やすんで も いい です か。 先生: ええ、 ただ あそび すぎては いけません。",
+        id: "Guru: Semuanya, bulan depan akhirnya ujian kelulusan yang penting lho. | Murid: Baik! Tapi, setiap hari apakah boleh beristirahat sebentar? | Guru: Ya, hanya saja tidak boleh terlalu banyak bermain.",
+        slots: [
+          { target: "大切 な", opts: ["大切|たいせつ", "大切な|たいせつな", "大切で|たいせつで", "大切だ|たいせつだ"] },
+          { target: "遊び", opts: ["遊ぶ|あそぶ", "遊び|あそび", "遊んで|あそんで", "遊んだ|あそんだ"] },
+          { target: "すぎては", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "遊び すぎては いけません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak boleh terlalu banyak bermain"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 最近 ケンさん が 前 より ずっと 細く 見えます ね。 ユミ: ええ、 あまり ご飯 を 食べない ので、 彼 は やせすぎ です よ。 もっと 食べて ほしい です。",
+        ro: "さくら: ユミさん、 さいきん ケンさん が まえ より ずっと ほそく みえます ね。 ユミ: ええ、 あまり ごはん を たべない ので、 かれ は やせすぎ です よ。 もっと たべて ほしい です。",
+        id: "Sakura: Yumi, akhir-akhir ini Ken terlihat jauh lebih kurus daripada sebelumnya ya. | Yumi: Ya, karena dia tidak begitu makan nasi, dia terlalu kurus lho. Saya ingin dia makan lebih banyak.",
+        slots: [
+          { target: "細く", opts: ["細い|ほそい", "細く|ほそく", "細くて|ほそくて", "細かった|ほそかった"] },
+          { target: "食べない", opts: ["食べる|たべる", "食べない|たべない", "食べて|たべて", "食べた|たべた"] },
+          { target: "やせすぎ", opts: ["やせる|やせる", "やせて|やせて", "やせすぎ|やせすぎ", "やせました|やせました"] }
+        ],
+        u: "彼 は やせすぎ です よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia terlalu kurus lho"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 年末 の パーティー が 多くて、 最近 少し 太りました。 シタ: 私も です。 健康 の ため に、 食べすぎ、 飲みすぎ に 注意 しましょう ね。",
+        ro: "ブディ: シタさん、 ねんまつ の パーティー が おおくて、 さいきん すこし ふとりました。 シタ: わたしも です。 けんこう の ため に、 たべすぎ、 のみすぎ に ちゅうい しましょう ね。",
+        id: "Budi: Sita, akhir tahun pestanya banyak sehingga belakangan ini berat badanku agak naik. | Sita: Saya juga. Demi kesehatan, mari perhatikan jangan sampai terlalu banyak makan dan terlalu banyak minum ya.",
+        slots: [
+          { target: "多くて", opts: ["多い|おおい", "多く|おおく", "多くて|おおくて", "多かった|おおかった"] },
+          { target: "太りました", opts: ["太る|ふとる", "太って|ふとって", "太りました|ふとりました", "太ろう|ふとろう"] },
+          { target: "注意 しましょう", opts: ["注意する|ちゅういする", "注意して|ちゅういして", "注意しよう|ちゅういしよう", "注意しましょう|ちゅういしましょう"] }
+        ],
+        u: "食べすぎ、 飲みすぎ に 注意 しましょう ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "mari perhatikan jangan sampai terlalu banyak makan dan terlalu banyak minum ya"
+      }),
+      buildN4Item({
+        jp: "リナ: アユさん、 甘い 食べ物 は 好き です か。 この 店 の ドリンク は どう です か。 アユ: 砂糖 が いっぱい 入っていて、 この コーヒー は 甘 すぎます ね。",
+        ro: "リナ: アユさん、 あまい たべもの は すき です か。 この みせ の ドリンク は どう です か。 アユ: さとう が いっぱい はいっていて、 この コーヒー は あま すぎます ね。",
+        id: "Rina: Ayu, apakah kamu suka makanan manis? Bagaimana minuman di toko ini? | Ayu: Gulanya dimasukkan banyak sekali, kopi ini terlalu manis ya.",
+        slots: [
+          { target: "甘い", opts: ["甘い|あまい", "甘|あま", "甘く|あまく", "甘くて|あまくて"] },
+          { target: "甘", opts: ["甘い|あまい", "甘|あま", "甘く|あまく", "甘かった|あまかった"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "この コーヒー は 甘 すぎます ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "kopi ini terlalu manis ya"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 今日 は 豪華 な すき焼き を 作りましょう か。 ケンジ: うーん、 値段 を 見ました が、 この 牛肉 は 高 すぎます よ。 鶏肉 に しましょう。",
+        ro: "ブディ: ケンジさん、 きょう は ごうか な すきやき を つくりましょう か。 ケンジ: うーん、 ねだん を みました が、 この ぎゅうにく は たか すぎます よ。 とりにく に しましょう。",
+        id: "Budi: Kenji, hari ini bagaimana kalau kita membuat sukiyaki mewah? | Kenji: Hmm, tadi kulihat harganya, daging sapi ini terlalu mahal lho. Ayo ganti daging ayam saja.",
+        slots: [
+          { target: "豪華 な", opts: ["豪華|ごうか", "豪華な|ごうかな", "豪華で|ごうかで", "豪華だ|ごうかだ"] },
+          { target: "高", opts: ["高い|たかい", "高|たか", "高く|たかく", "高くて|たかくて"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "この 牛肉 は 高 すぎます よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "daging sapi ini terlalu mahal lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジさん、 さっき から ずっと 難しい 顔 で 考え込んで います ね。 ケンジ: ええ、 条件 が 多くて、 この 問題 は 複雑 すぎます よ。",
+        ro: "タロウ: ケンジさん、 さっき から ずっと むずかしい かお で かんがえこんで います ね。 ケンジ: ええ、 じょうけん が おおくて、 この もんだい は ふくざつ すぎます よ。",
+        id: "Taro: Kenji, sejak tadi kamu terus berpikir keras dengan wajah serius ya. | Kenji: Ya, syaratnya banyak sekali, masalah ini terlalu rumit lho.",
+        slots: [
+          { target: "難しい", opts: ["難しい|むずかしい", "難しく|むずかしく", "難しくて|むずかしくて", "難しかった|むずかしかった"] },
+          { target: "複雑", opts: ["複雑|ふくざつ", "複雑な|ふくざつな", "複雑で|ふくざつで", "複雑だ|ふくざつだ"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "この 問題 は 複雑 すぎます よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "masalah ini terlalu rumit lho"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 あの 新入社員 は 先輩 の アドバイス も 全然 聞きません ね。 シタ: ええ、 まだ 入った ばかり なのに、 彼 は 生意気 すぎます よ。",
+        ro: "アユ: シタさん、 あの しんにゅうしゃいん は せんぱい の アドバイス も ぜんぜん ききません ね。 シタ: ええ、 まだ はいった ばかり なのに、 かれ は なまいき すぎます よ。",
+        id: "Ayu: Sita, karyawan baru itu nasihat senior pun sama sekali tidak didengarkan ya. | Sita: Ya, padahal baru saja masuk kerja, dia terlalu sombong lho.",
+        slots: [
+          { target: "聞きません", opts: ["聞く|きく", "聞いて|きいて", "聞きません|ききません", "聞いた|きいた"] },
+          { target: "生意気", opts: ["生意気|なまいき", "生意気な|なまいきな", "生意気で|なまいきで", "生意気だ|なまいきだ"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "彼 は 生意気 すぎます よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "dia terlalu sombong lho"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 セール で たくさん 安い 服 を 買いました ね！ ユミ: ええ、 でも クローゼット に 入らない くらい 買い すぎました。 お金 を 使い すぎないで ほしい です ね。",
+        ro: "さくら: ユミさん、 セール で たくさん やすい ふく を かいました ね！ ユミ: ええ、 でも クローゼット に はいらない くらい かい すぎました。 おかね を つかい すぎないで ほしい です ね。",
+        id: "Sakura: Yumi, kamu membeli banyak baju murah saat obral ya! | Yumi: Ya, tetapi saya terlalu banyak membeli sampai tidak muat di lemari. Saya berharap tidak terlalu banyak menghabiskan uang ya.",
+        slots: [
+          { target: "安い", opts: ["安い|やすい", "安く|やすく", "安くて|やすくて", "安かった|やすかった"] },
+          { target: "買い", opts: ["買う|かう", "買い|かい", "買って|かって", "買った|かった"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "クローゼット に 入らない くらい 買い すぎました。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "saya terlalu banyak membeli sampai tidak muat di lemari"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 最近 残業 が 多くて 体 が だるい です。 ケンジ: 毎日 遅く まで 働き すぎました ね。 もう少し 休んだ ほうがいい です よ。",
+        ro: "ブディ: ケンジさん、 さいきん ざんぎょう が おおくて からだ が だるい です。 ケンジ: まいにち おそく まで はたらき すぎました ね。 もうすこし やすんだ ほうがいい です よ。",
+        id: "Budi: Kenji, belakangan ini lemburnya banyak sehingga badanku terasa lemas. | Kenji: Kamu terlalu banyak bekerja sampai larut setiap hari ya. Sebaiknya beristirahat sedikit lagi lho.",
+        slots: [
+          { target: "働き", opts: ["働く|はたらく", "働き|はたらき", "働いて|はたらいて", "働いた|はたらいた"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] },
+          { target: "休んだ", opts: ["休む|やすむ", "休んで|やすんで", "休んだ|やすんだ", "休まない|やすまない"] }
+        ],
+        u: "毎日 遅く まで 働き すぎました ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Kamu terlalu banyak bekerja sampai larut setiap hari ya"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 さっき 買った ラーメン を もう 食べました か。 シタ: いえ、 唐辛子 を 入れ すぎた せい か、 辛 すぎて 食べられません。",
+        ro: "アユ: シタさん、 さっき かった ラーメン を もう たべました か。 シタ: いえ、 とうがらし を いれ すぎた せい か、 から すぎて たべられません。",
+        id: "Ayu: Sita, apakah kamu sudah makan ramen yang dibeli tadi? | Sita: Belum, entah karena terlalu banyak memasukkan cabai, terlalu pedas sampai tidak bisa dimakan.",
+        slots: [
+          { target: "入れ", opts: ["入れる|いれる", "入れ|いれ", "入れて|いれて", "入れた|いれた"] },
+          { target: "辛", opts: ["辛い|からい", "辛|から", "辛く|からく", "辛くて|からくて"] },
+          { target: "すぎて", opts: ["すぎる|すぎる", "すぎて|すぎて", "すぎます|すぎます", "すぎた|すぎた"] }
+        ],
+        u: "辛 すぎて 食べられません。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu pedas sampai tidak bisa dimakan"
+      }),
+      buildN4Item({
+        jp: "タロウ: ケンジ、 この カバン は 荷物 を 入れ すぎて、 とても 重く なった よ。 ケンジ: 本当 だ！ 重 すぎます から、 いらない 物 は 出した ほうがいい ね。",
+        ro: "タロウ: ケンジ、 この カバン は にもつ を いれ すぎて、 とても おもく なった よ。 ケンジ: ほんとう だ！ おも すぎます から、 いらない もの は だした ほうがいい ね。",
+        id: "Taro: Kenji, tas ini karena terlalu banyak memasukkan barang jadi sangat berat lho. | Kenji: Benar ya! Karena terlalu berat, sebaiknya keluarkan barang yang tidak perlu ya.",
+        slots: [
+          { target: "入れ", opts: ["入れる|いれる", "入れ|いれ", "入れて|いれて", "入れた|いれた"] },
+          { target: "重く", opts: ["重い|おもい", "重|おも", "重く|おもく", "重くて|おもくて"] },
+          { target: "重", opts: ["重い|おもい", "重|おも", "重く|おもく", "重かった|おもかった"] }
+        ],
+        u: "重 すぎます から",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "Karena terlalu berat"
+      }),
+      buildN4Item({
+        jp: "リナ: ユミさん、 新しい アパートメント は どう です か。 ユミ: 部屋 は とても きれい な の ですが、 駅 から 遠 すぎて 通勤 が 大変 です。",
+        ro: "リナ: ユミさん、 あたらしい アパートメント は どう です か。 ユミ: へや は とても きれい な の ですが、 えき から とお すぎて つうきん が たいへん です。",
+        id: "Rina: Yumi, bagaimana apartemen barumu? | Yumi: Kamarnya sangat bersih sih, tetapi karena terlalu jauh dari stasiun perjalanan ke kantornya berat.",
+        slots: [
+          { target: "きれい な", opts: ["きれい|きれい", "きれいな|きれいな", "きれいで|きれいで", "きれいだ|きれいだ"] },
+          { target: "遠", opts: ["遠い|とおい", "遠|とお", "遠く|とおく", "遠くて|とおくて"] },
+          { target: "すぎて", opts: ["すぎる|すぎる", "すぎて|すぎて", "すぎます|すぎます", "すぎた|すぎた"] }
+        ],
+        u: "駅 から 遠 すぎて 通勤 が 大変 です。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu jauh dari stasiun perjalanan ke kantornya berat"
+      }),
+      buildN4Item({
+        jp: "ブディ: シタさん、 冬 の 日本 の 部屋 は とても 寒い らしい です よ。 シタ: ええ、 でも エアコン を つけ すぎては いけません よ。 電気代 が 高く なります から。",
+        ro: "ブディ: シタさん、 ふゆ の にほん の へや は とても さむい らしい です よ。 シタ: ええ、 でも エアコン を つけ すぎては いけません よ。 でんきだい が たかく なります から。",
+        id: "Budi: Sita, kabarnya kamar Jepang saat musim dingin sangat dingin lho. | Sita: Ya, tetapi tidak boleh terlalu berlebihan menyalakan AC lho. Karena tagihan listriknya akan menjadi mahal.",
+        slots: [
+          { target: "つけ", opts: ["つける|つける", "つけ|つけ", "つけて|つけて", "つけた|つけた"] },
+          { target: "すぎては", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] },
+          { target: "高く", opts: ["高い|たかい", "高|たか", "高く|たかく", "高くて|たかくて"] }
+        ],
+        u: "エアコン を つけ すぎては いけません よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak boleh terlalu berlebihan menyalakan AC lho"
+      }),
+      buildN4Item({
+        jp: "先生: ブディさん、 最近 顔色 が 悪くて やせました ね。 どう した ん です か。 ブディ: アルバイト を 増やし すぎて、 ちょっと 寝 すぎない ように 頑張っていたら 疲れました。",
+        ro: "せんせい: ブディさん、 さいきん かおいろ が わるくて やせました ね。 どう した ん です か。 ブディ: アルバイト を ふやし すぎて、 ちょっと ね すぎない ように がんばっていたら つかれました。",
+        id: "Guru: Budi, belakangan ini wajahmu pucat dan menjadi kurus ya. Ada apa? | Budi: Saya terlalu banyak menambah kerja paruh waktu, dan ketika berusaha agar tidak terlalu banyak tidur malah kelelahan.",
+        slots: [
+          { target: "悪くて", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪かった|わるかった"] },
+          { target: "増やし", opts: ["増やす|ふやす", "増やし|ふやし", "増やして|ふやして", "増やした|ふやした"] },
+          { target: "すぎない", opts: ["すぎる|すぎる", "すぎない|すぎない", "すぎた|すぎた", "すぎて|すぎて"] }
+        ],
+        u: "アルバイト を 増やし すぎて",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu banyak menambah kerja paruh waktu"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 この 町 は どうして いつも こんな に 静か な ん でしょう。 ユミ: 店 も 少ない し 人 も いない ので、 夜 は 静か すぎます ね。 少し 寂しい くらい です。",
+        ro: "さくら: ユミさん、 この まち は どうして いつも こんな に しずか な ん でしょう。 ユミ: みせ も すくない し ひと も いない ので、 よる は しずか すぎます ね。 すこし さびしい くらい です。",
+        id: "Sakura: Yumi, kenapa kota ini selalu tenang seperti ini ya. | Yumi: Karena tokonya sedikit dan orang juga tidak ada, malamnya terlalu sepi ya. Sampai agak terasa kesepian.",
+        slots: [
+          { target: "静か な", opts: ["静か|しずか", "静かな|しずかな", "静かで|しずかで", "静かだ|しずかだ"] },
+          { target: "静か", opts: ["静か|しずか", "静かな|しずかな", "静かで|しずかで", "静かだ|しずかだ"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "夜 は 静か すぎます ね。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "malamnya terlalu sepi ya"
+      })
+    ],
+
+    kuisExtra: [
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 昨日 は 夜 の 三時 まで スマホ を 見て いました ね。 ケンジ: ええ、 動画 が おもしろくて つい 見 すぎました。 目 が 痛い です。",
+        ro: "ブディ: ケンジさん、 きのう は よる の さんじ まで スマホ を みて いました ね。 ケンジ: ええ、 どうが が おもしろくて つい み すぎました。 め が いたい です。",
+        id: "Budi: Kenji, kemarin kamu menonton ponsel sampai jam tiga malam ya. | Kenji: Ya, videonya menarik sehingga tanpa sadar saya terlalu banyak menonton. Mata saya sakit.",
+        slots: [
+          { target: "おもしろくて", opts: ["おもしろい|おもしろい", "おもしろく|おもしろく", "おもしろくて|おもしろくて", "おもしろかった|おもしろかった"] },
+          { target: "見", opts: ["見る|みる", "見|み", "見て|みて", "見た|みた"] },
+          { target: "すぎました", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "つい 見 すぎました。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tanpa sadar saya terlalu banyak menonton"
+      }),
+      buildN4Item({
+        jp: "アユ: シタさん、 今日 の テスト の 時間 は 何分 です か。 シタ: 二十分 だけ です！ 問題 が 二十問 も あって、 時間 が 短 すぎます よ。",
+        ro: "アユ: シタさん、 きょう の テスト の じかん は なんぷん です か。 シタ: にじゅっぷん だけ です！ もんだい が にじゅうもん も あって、 じかん が みじか すぎます よ。",
+        id: "Ayu: Sita, waktu ujian hari ini berapa menit? | Sita: Cuma dua puluh menit! Soalnya ada dua puluh nomor juga, waktunya terlalu singkat lho.",
+        slots: [
+          { target: "あって", opts: ["ある|ある", "あり|あり", "あって|あって", "あった|あった"] },
+          { target: "短", opts: ["短い|みじかい", "短|みじか", "短く|みじかく", "短くて|みじかくて"] },
+          { target: "すぎます", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] }
+        ],
+        u: "時間 が 短 すぎます よ。",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "waktunya terlalu singkat lho"
+      }),
+      buildN4Item({
+        jp: "タロウ: リナさん、 お母さん に 注意 されました か。 リナ: はい、 お菓子 を 買い すぎては いけません と 言われました。",
+        ro: "タロウ: リナさん、 おかあさん に ちゅうい されました か。 リナ: はい、 おかし を かい すぎては いけません と いわれました。",
+        id: "Taro: Rina, apakah kamu ditegur oleh ibu? | Rina: Ya, saya dibilang tidak boleh terlalu banyak membeli camilan.",
+        slots: [
+          { target: "買い", opts: ["買う|かう", "買い|かい", "買って|かって", "買った|かった"] },
+          { target: "すぎては", opts: ["すぎます|すぎます", "すぎました|すぎました", "すぎないで|すぎないで", "すぎては|すぎては"] },
+          { target: "いけません", opts: ["いけません|いけません", "ください|ください", "みます|みます", "ほしいです|ほしいです"] }
+        ],
+        u: "お菓子 を 買い すぎては いけません",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "tidak boleh terlalu banyak membeli camilan"
+      }),
+      buildN4Item({
+        jp: "さくら: ユミさん、 ケンジさん の 部屋 は どうして こんな に 荷物 が 多い ん です か。 ユミ: 本 も 服 も 大切 に し すぎて、 捨てられない みたいです よ。",
+        ro: "さくら: ユミさん、 ケンジさん の へや は どうして こんな に にもつ が おおい ん です か。 ユミ: ほん も ふく も たいせつ に し すぎて、 すてられない みたいです よ。",
+        id: "Sakura: Yumi, kenapa kamar Kenji barangnya sebanyak ini ya. | Yumi: Buku maupun baju terlalu dijaganya sehingga rupanya tidak bisa dibuang lho.",
+        slots: [
+          { target: "多い", opts: ["多い|おおい", "多く|おおく", "多くて|おおくて", "多かった|おおかった"] },
+          { target: "し", opts: ["する|する", "し|し", "して|して", "した|した"] },
+          { target: "すぎて", opts: ["すぎる|すぎる", "すぎて|すぎて", "すぎます|すぎます", "すぎた|すぎた"] }
+        ],
+        u: "大切 に し すぎて",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "terlalu dijaganya"
+      }),
+      buildN4Item({
+        jp: "ブディ: ケンジさん、 最近 甘い ジュース ばかり 飲んで います ね。 ケンジ: ええ、 飲みすぎ は 健康 に 悪い です から、 今日 から 控えよう と 思います。",
+        ro: "ブディ: ケンジさん、 さいきん あまい ジュース ばかり のんで います ね。 ケンジ: ええ、 のみすぎ は けんこう に わるい です から、 きょう から ひかえよう と おもいます。",
+        id: "Budi: Kenji, belakangan ini kamu minum jus manis terus ya. | Kenji: Ya, karena terlalu banyak minum buruk bagi kesehatan, saya berniat menguranginya mulai hari ini.",
+        slots: [
+          { target: "甘い", opts: ["甘い|あまい", "甘|あま", "甘く|あまく", "甘くて|あまくて"] },
+          { target: "飲みすぎ", opts: ["飲む|のむ", "飲んで|のんで", "飲みすぎ|のみすぎ", "飲みます|のみます"] },
+          { target: "悪い です", opts: ["悪い|わるい", "悪く|わるく", "悪くて|わるくて", "悪いです|わるいです"] }
+        ],
+        u: "飲みすぎ は 健康 に 悪い です から",
+        qA: "Apa arti frasa yang digaris bawah pada percakapan di atas?",
+        ansA: "karena terlalu banyak minum buruk bagi kesehatan"
+      })
+    ],
+
+    tips: [
+      {
+        title: "1. Menyatakan 'Terlalu / Berlebihan': KK / KS + すぎます (N4-019)",
+        content: "Digunakan untuk keadaan atau perbuatan yang kelewatan/berlebihan dan umumnya bermakna negatif atau kurang baik:\n\n• KK(Bentuk Masu) + すぎます:\n  タバコを吸いすぎました (Terlalu banyak merokok) / 寝すぎました (Terlalu banyak tidur).\n• KS-i(hapus い!) + すぎます:\n  このコーヒーは甘すぎます (Kopi ini terlalu manis) / 高すぎます (Terlalu mahal).\n• KS-na + すぎます:\n  複雑すぎます (Terlalu rumit) / 生意気すぎます (Terlalu sombong)."
+      },
+      {
+        title: "2. Larangan Hal yang Berlebihan (~すぎないで / ~すぎては)",
+        content: "Kata すぎる berubah seperti KK Kelompok 2 (しみる / すぎる) sehingga mudah digabung dengan pola larangan:\n\n• KK(Masu) + すぎないでください → Jangan terlalu banyak KK\n  Contoh: 食べすぎないでください / タバコを吸いすぎないでください.\n• KK(Masu) + すぎてはいけません → Tidak boleh terlalu banyak KK\n  Contoh: 遊びすぎてはいけません."
+      },
+      {
+        title: "3. Akhiran Kata Benda (~すぎ + です / に注意)",
+        content: "Bentuk KK(Bentuk Masu) + すぎ tanpa ます berfungsi sebagai Kata Benda (atau KS-na):\n\n• 彼はやせすぎです (Dia terlalu kurus).\n• 食べすぎ、飲みすぎに注意しましょう (Mari perhatikan jangan sampai terlalu banyak makan dan minum)."
       }
     ]
   }
