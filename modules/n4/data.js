@@ -25,7 +25,18 @@ const N4_SYLLABUS = [
   "Materi Tambahan Kutipan II: KB1 という KB2 & Kalimat(Biasa) という KB2", // Day 19
   "Introduksi Aspek (アスペクト) & KK(Masu) + 始めます / 終わります / だします", // Day 20
   "KK(Bentuk Te) + います I (Sedang Berlangsung & Kegiatan Rutin)", // Day 21
-  "継続動詞 vs 瞬間動詞 & KK(Bentuk Te) + います II (Keadaan Akibat Perubahan)" // Day 22
+  "継続動詞 vs 瞬間動詞 & KK(Bentuk Te) + います II (Keadaan Akibat Perubahan)", // Day 22
+  "Keadaan Hasil Sengaja & Persiapan: KK(Te) + あります vs おきます", // Day 23
+  "KK(Bentuk Te) + きます / いきます (Cara, Arah Perpindahan & Aspek Waktu)", // Day 24
+  "KK(Bentuk Te) + しまいます / しまいました (Selesai Total & Penyesalan)", // Day 25
+  "Kata Kerja + ところです (Baru Mau / Sedang / Baru Selesai di Titik Waktu)", // Day 26
+  "KK(Biasa Lampau) + ばかりです (Baru Saja Secara Subjektif vs ところです)", // Day 27
+  "KK(Kamus / Nai) + ことにします vs ことになります (Keputusan & Eksternal)", // Day 28
+  "KK(Kamus / Nai / Potensial) + ようにします vs ようになります", // Day 29
+  "Pengalaman & Kebiasaan Sesekali: ことがあります / ことがありません", // Day 30
+  "Kata Keterangan もう & まだ (Sudah, Masih & Belum)", // Day 31
+  "Kata Kerja Potensial (可能形) & Partikel が vs を", // Day 32
+  "KB が 見えます / 聞こえます vs Potensial 見られます / 聞けます" // Day 33
 ];
 
 function _n4CleanTok(tok) {
